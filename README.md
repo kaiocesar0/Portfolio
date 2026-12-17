@@ -89,7 +89,7 @@ frase: {
 **Número de pessoas da Confraria.** Em `src/content/projetos.ts`, troque `null` pelo número:
 
 ```ts
-export const PESSOAS_NA_CONFRARIA: number | null = 12;
+export const PESSOAS_NA_CONFRARIA: number | null = 15;
 ```
 
 Enquanto for `null`, a página mostra `[Nº de pessoas]` destacado em amarelo.
