@@ -1,0 +1,62 @@
+/*
+ * Tokens por universo. Os componentes só usam estas variáveis; cada tema
+ * define os valores no seu bloco [data-theme].
+ *
+ * Convenção:
+ *   --f-*   famílias de fonte
+ *   --c-*   cores (pares fundo/texto conferidos para contraste ≥ 4,5:1)
+ *   --r-*   raios
+ *   --s-*   sombras
+ *   --sec-* cores específicas de uma seção
+ */
+
+:root,
+[data-theme="sutil"] {
+  --f-display: var(--ff-unbounded), sans-serif;
+  --f-texto: var(--ff-figtree), sans-serif;
+
+  --c-fundo: #ffffff;
+  --c-texto: #0d0d0d;
+  --c-suave: #4a4a4a;
+  --c-suave-2: #2b2b2b;
+  --c-linha: #0d0d0d;
+  --c-foco: #0d0d0d;
+  --c-selecao: #ffc72c;
+  --c-selecao-texto: #0d0d0d;
+
+  --c-cta: #0d0d0d;
+  --c-cta-texto: #ffffff;
+  --c-selo: #ffc72c;
+  --c-selo-texto: #0d0d0d;
+
+  --c-ph: #f0f0f0;
+  --c-ph-texto: #0d0d0d;
+
+  --r-botao: 999px;
+  --r-cartao: 16px;
+  --r-celular: 28px;
+
+  /* Topo: faixa do calçadão com os prints. */
+  --sec-vitrine-ph: #ffffff;
+  --sec-vitrine-sol: #ffc72c;
+  --s-vitrine: 0 18px 40px rgba(0, 0, 0, 0.25);
+
+  /* Sobre */
+  --sec-sobre: #f5f7fb;
+  --sec-sobre-texto: #0d1f45;
+  --sec-sobre-foto: #dfe7f5;
+
+  /* Experiência */
+  --sec-exp: #0f5f73;
+  --sec-exp-texto: #ffffff;
+  --sec-exp-data: #ffd2bd;
+  --sec-exp-linha: #5f9cab;
+  --sec-exp-topo: #ff7a3d;
+  --sec-exp-foco: #ffc72c;
+
+  /* Contato */
+  --sec-contato: #ff7a3d;
+  --sec-contato-texto: #0d2a33;
+  --sec-contato-cta: #0d2a33;
+  --sec-contato-cta-texto: #ffffff;
+}

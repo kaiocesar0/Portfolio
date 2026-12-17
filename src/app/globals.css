@@ -1,1 +1,65 @@
 @import "tailwindcss";
+@import "../themes/tokens.css";
+
+@theme inline {
+  --font-display: var(--f-display);
+  --font-texto: var(--f-texto);
+  --font-unbounded: var(--ff-unbounded), sans-serif;
+  --font-figtree: var(--ff-figtree), sans-serif;
+  --font-saira: var(--ff-saira), sans-serif;
+  --font-public: var(--ff-public), sans-serif;
+  --font-marcellus: var(--ff-marcellus), serif;
+  --font-alegreya: var(--ff-alegreya), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-fundo);
+    color: var(--c-texto);
+    font-family: var(--f-texto);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--c-selecao);
+    color: var(--c-selecao-texto);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-foco);
+    outline-offset: 3px;
+  }
+}
+
+@utility sem-sublinhado {
+  text-decoration-line: none;
+}
+
+/* Trecho de conteúdo ainda não preenchido: precisa saltar aos olhos. */
+@utility pendente {
+  background: #fff3a8;
+  color: #3a2a00;
+  outline: 2px dashed #b45309;
+  outline-offset: 1px;
+  padding: 0 4px;
+  font-weight: 700;
+}

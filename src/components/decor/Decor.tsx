@@ -1,0 +1,30 @@
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import type { TemaId } from "@/themes/ids";
+
+/**
+ * Lugares da página que recebem arte própria de cada universo.
+ * - vitrine: fundo da faixa com os prints, logo abaixo do topo
+ * - sobre: painel ao lado do texto "Sobre"
+ * - experiencia: faixa acima da Experiência
+ * - contato: ornamento do contato (no Sutil, a igrejinha)
+ */
+export type Peca = "vitrine" | "sobre" | "experiencia" | "contato";
+
+type Pecas = Partial<Record<Peca, ComponentType>>;
+
+// Cada peça é carregada com next/dynamic: só a arte do tema ativo entra
+// na renderização.
+const artes: Partial<Record<TemaId, Pecas>> = {
+  sutil: {
+    vitrine: dynamic(() => import("./sutil/Ondas")),
+    sobre: dynamic(() => import("./sutil/Azulejo")),
+    experiencia: dynamic(() => import("./sutil/Ponte")),
+    contato: dynamic(() => import("./sutil/Igrejinha")),
+  },
+};
+
+export function Decor({ tema, peca }: { tema: TemaId; peca: Peca }) {
+  const Arte = artes[tema]?.[peca];
+  return Arte ? <Arte /> : null;
+}
