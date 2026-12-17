@@ -13,7 +13,7 @@ function tokensDo(tema: string): Record<string, string> {
   if (!bloco) return {};
   const tokens: Record<string, string> = {};
   for (const [, nome, valor] of bloco.matchAll(
-    /(--[\w-]+):\s*(#[0-9a-fA-F]{3,6})\s*;/g,
+    /(--[\w-]+):\s*(#[0-9a-fA-F]{3,6}|inherit|currentColor)\s*;/g,
   )) {
     tokens[nome!] = valor!;
   }
@@ -37,9 +37,26 @@ const pares: ReadonlyArray<readonly [string, string, number]> = [
   // Foco precisa de 3:1 contra o fundo onde aparece.
   ["--c-foco", "--c-fundo", 3],
   ["--sec-exp-foco", "--sec-exp", 3],
+  ["--c-link-hover", "--c-fundo", 4.5],
+  ["--cab-cta-texto", "--cab-cta", 4.5],
+  ["--u-texto", "--u-fundo", 4.5],
+  ["--uni-selo-texto", "--uni-selo", 4.5],
 ];
 
-const temasProntos = ["sutil"];
+// Pares próprios de cada tema, além dos comuns.
+const paresDoTema: Record<
+  string,
+  ReadonlyArray<readonly [string, string, number]>
+> = {
+  lote: [
+    ["--lote-azul-kraft", "--c-fundo", 4.5],
+    ["--lote-azul", "--lote-papel", 4.5],
+    ["--lote-tinta", "--lote-papel", 4.5],
+    ["--lote-papel", "--lote-tinta", 4.5],
+  ],
+};
+
+const temasProntos = ["sutil", "lote"];
 
 describe("contraste dos tokens", () => {
   it("calcula como a WCAG", () => {
@@ -53,14 +70,20 @@ describe("contraste dos tokens", () => {
 
   for (const tema of temasProntos) {
     describe(tema, () => {
-      const tokens = tokensDo(tema);
-      it.each(pares)("%s sobre %s", (texto, fundo, minimo) => {
-        const a = tokens[texto];
-        const b = tokens[fundo];
-        expect(a, `${texto} não definido`).toBeDefined();
-        expect(b, `${fundo} não definido`).toBeDefined();
-        expect(contraste(a!, b!)).toBeGreaterThanOrEqual(minimo);
-      });
+      // Tokens que o tema não define vêm do Sutil (:root).
+      const tokens = { ...tokensDo("sutil"), ...tokensDo(tema) };
+      it.each([...pares, ...(paresDoTema[tema] ?? [])])(
+        "%s sobre %s",
+        (texto, fundo, minimo) => {
+          const a = tokens[texto];
+          const b = tokens[fundo];
+          expect(a, `${texto} não definido`).toBeDefined();
+          expect(b, `${fundo} não definido`).toBeDefined();
+          // "inherit" mantém a cor do texto, que já é testada.
+          if (!a!.startsWith("#")) return;
+          expect(contraste(a!, b!)).toBeGreaterThanOrEqual(minimo);
+        },
+      );
     });
   }
 });

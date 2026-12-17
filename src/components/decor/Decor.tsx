@@ -4,12 +4,13 @@ import type { TemaId } from "@/themes/ids";
 
 /**
  * Lugares da página que recebem arte própria de cada universo.
+ * - topo: ornamento ao lado do nome (no Lote, o carimbo)
  * - vitrine: fundo da faixa com os prints, logo abaixo do topo
  * - sobre: painel ao lado do texto "Sobre"
  * - experiencia: faixa acima da Experiência
  * - contato: ornamento do contato (no Sutil, a igrejinha)
  */
-export type Peca = "vitrine" | "sobre" | "experiencia" | "contato";
+export type Peca = "topo" | "vitrine" | "sobre" | "experiencia" | "contato";
 
 type Pecas = Partial<Record<Peca, ComponentType>>;
 
@@ -21,6 +22,9 @@ const artes: Partial<Record<TemaId, Pecas>> = {
     sobre: dynamic(() => import("./sutil/Azulejo")),
     experiencia: dynamic(() => import("./sutil/Ponte")),
     contato: dynamic(() => import("./sutil/Igrejinha")),
+  },
+  lote: {
+    topo: dynamic(() => import("./lote/Selo")),
   },
 };
 

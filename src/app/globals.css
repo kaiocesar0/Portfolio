@@ -26,7 +26,8 @@
 
   body {
     margin: 0;
-    background: var(--c-fundo);
+    background-color: var(--c-fundo);
+    background-image: var(--fundo-textura);
     color: var(--c-texto);
     font-family: var(--f-texto);
     -webkit-font-smoothing: antialiased;
@@ -40,8 +41,13 @@
   a {
     color: inherit;
     text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    text-decoration-color: var(--c-sublinhado);
+    text-decoration-thickness: var(--sublinhado-espessura);
+    text-underline-offset: var(--sublinhado-offset);
+  }
+
+  a:hover {
+    color: var(--c-link-hover);
   }
 
   :focus-visible {
@@ -82,6 +88,69 @@
 
 /* Seção Universos: nome fatiado (copiado dos designs). */
 @layer components {
+  /* Cabeçalho: um só componente, desenhado pelos tokens --cab-*. */
+  .cabecalho {
+    position: var(--cab-posicao);
+    top: 0;
+    z-index: 10;
+    background: var(--cab-fundo);
+    border-bottom: var(--cab-borda);
+  }
+
+  .cabecalho-barra {
+    max-width: var(--cab-largura);
+    margin: 0 auto;
+    padding: var(--cab-py) clamp(12px, 4vw, 32px);
+    border-bottom: var(--cab-barra-borda);
+  }
+
+  .cabecalho-faixa {
+    height: var(--cab-faixa-altura);
+    background: var(--cab-faixa);
+  }
+
+  .cabecalho-marca {
+    font-family: var(--f-display);
+    font-size: var(--cab-marca-tamanho);
+    font-weight: var(--cab-marca-peso);
+    text-transform: var(--cab-marca-caixa);
+    letter-spacing: var(--cab-marca-espaco);
+    color: var(--cab-marca-cor);
+    text-shadow: var(--cab-marca-sombra);
+    text-decoration: none;
+  }
+
+  .cabecalho-nav {
+    font-size: var(--cab-nav-tamanho);
+    font-weight: var(--cab-nav-peso);
+    text-transform: var(--cab-nav-caixa);
+    letter-spacing: var(--cab-nav-espaco);
+  }
+
+  @media (max-width: 400px) {
+    .cabecalho-nav {
+      font-size: 14px;
+    }
+  }
+
+  .cabecalho-nav a {
+    text-decoration: none;
+  }
+
+  .cabecalho-nav a:not(.cabecalho-cta):hover {
+    text-decoration: underline;
+  }
+
+  .cabecalho-cta {
+    background: var(--cab-cta);
+    color: var(--cab-cta-texto);
+    border-radius: var(--cab-cta-raio);
+  }
+
+  .cabecalho-cta:hover {
+    color: var(--cab-cta-texto);
+  }
+
   .titulo-universos {
     margin: 0;
     font-family: var(--f-display);

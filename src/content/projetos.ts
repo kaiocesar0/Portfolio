@@ -105,6 +105,7 @@ export const projetos: readonly Projeto[] = [
   {
     id: "defensoria",
     nome: "Site da Defensoria Pública de SC",
+    nomeCurto: "Site da Defensoria",
     principal: false,
     selo: { padrao: null },
     etiquetaLote: ["Lote 02 · Safra 2026"],

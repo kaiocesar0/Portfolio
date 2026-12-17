@@ -53,6 +53,8 @@ export type Destaque = {
 export type Projeto = {
   id: string;
   nome: string;
+  /** Nome curto, para temas com títulos grandes (ex.: Lote). */
+  nomeCurto?: string;
   /** Linha curta do projeto (ex.: "App interno · em uso desde 2026"). */
   selo: PorTema<string | null>;
   /** Etiqueta de lote/safra do tema Lote. */

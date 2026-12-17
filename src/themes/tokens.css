@@ -8,6 +8,9 @@
  *   --r-*   raios
  *   --s-*   sombras
  *   --sec-* cores específicas de uma seção
+ *   --cab-* cabeçalho; --u-* botão "Trocar universo"; --uni-* seção Universos
+ *
+ * Temas que não definem um token herdam o valor do Sutil (:root).
  */
 
 :root,
@@ -23,6 +26,13 @@
   --c-foco: #0d0d0d;
   --c-selecao: #ffc72c;
   --c-selecao-texto: #0d0d0d;
+  --fundo-textura: none;
+
+  /* Links */
+  --c-sublinhado: currentColor;
+  --c-link-hover: inherit;
+  --sublinhado-offset: 6px;
+  --sublinhado-espessura: 2px;
 
   --c-cta: #0d0d0d;
   --c-cta-texto: #ffffff;
@@ -35,6 +45,29 @@
   --r-botao: 999px;
   --r-cartao: 16px;
   --r-celular: 28px;
+
+  /* Cabeçalho */
+  --cab-posicao: sticky;
+  --cab-fundo: #ffffff;
+  --cab-borda: 2px solid #0d0d0d;
+  --cab-barra-borda: none;
+  --cab-largura: 1280px;
+  --cab-py: 8px;
+  --cab-marca-tamanho: 16px;
+  --cab-marca-peso: 700;
+  --cab-marca-caixa: lowercase;
+  --cab-marca-cor: inherit;
+  --cab-marca-espaco: 0;
+  --cab-marca-sombra: none;
+  --cab-nav-tamanho: 15px;
+  --cab-nav-peso: 600;
+  --cab-nav-caixa: none;
+  --cab-nav-espaco: 0;
+  --cab-cta: #0d0d0d;
+  --cab-cta-texto: #ffffff;
+  --cab-cta-raio: 999px;
+  --cab-faixa: none;
+  --cab-faixa-altura: 0;
 
   /* Botão "Trocar universo", painel e aviso. */
   --u-fundo: #0d0d0d;
@@ -81,4 +114,105 @@
   --sec-contato-texto: #0d2a33;
   --sec-contato-cta: #0d2a33;
   --sec-contato-cta-texto: #ffffff;
+}
+
+/* Lote de café: saca de juta, kraft, carimbos e estêncil. */
+[data-theme="lote"] {
+  --f-display: var(--ff-saira), sans-serif;
+  --f-texto: var(--ff-public), sans-serif;
+
+  --c-fundo: #c8a46e;
+  --c-texto: #2a1a0f;
+  --c-suave: #3d2a1a;
+  --c-suave-2: #3d2a1a;
+  --c-linha: #2a1a0f;
+  --c-foco: #1d3a8a;
+  --c-selecao: #1d3a8a;
+  --c-selecao-texto: #f2e6cf;
+  --fundo-textura:
+    repeating-linear-gradient(
+      0deg,
+      rgba(42, 26, 15, 0.07) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(42, 26, 15, 0.06) 0 1px,
+      transparent 1px 5px
+    );
+
+  /* Azul de carimbo. O #1d3a8a do design dá 4,4:1 no kraft; este passa
+     de 4,5:1 até no ponto mais escuro da juta. No papel claro, o original. */
+  --lote-azul-kraft: #152b6b;
+  --lote-azul: #1d3a8a;
+  --lote-papel: #f2e6cf;
+  --lote-tinta: #2a1a0f;
+  --lote-vermelho: #a3221a;
+  --lote-carimbo: #7d1a13;
+
+  --c-sublinhado: #a3221a;
+  --c-link-hover: #152b6b;
+  --sublinhado-offset: 5px;
+
+  --c-cta: #2a1a0f;
+  --c-cta-texto: #f2e6cf;
+  --c-selo: #a3221a;
+  --c-selo-texto: #f2e6cf;
+  --c-ph: #4a3220;
+  --c-ph-texto: #f2e6cf;
+
+  --r-botao: 0;
+  --r-cartao: 0;
+  --r-celular: 0;
+
+  --cab-posicao: static;
+  --cab-fundo: transparent;
+  --cab-borda: none;
+  --cab-barra-borda: 3px double #2a1a0f;
+  --cab-largura: 1240px;
+  --cab-py: 16px;
+  --cab-marca-tamanho: 22px;
+  --cab-marca-peso: 400;
+  --cab-marca-caixa: uppercase;
+  --cab-nav-tamanho: 14px;
+  --cab-nav-peso: 700;
+  --cab-nav-caixa: uppercase;
+  --cab-nav-espaco: 0.08em;
+  --cab-cta: #a3221a;
+  --cab-cta-texto: #f2e6cf;
+  --cab-cta-raio: 0;
+
+  --u-fundo: #2a1a0f;
+  --u-texto: #f2e6cf;
+  --u-borda: #f2e6cf;
+  --u-hover: #4a3220;
+  --u-raio: 0;
+  --u-raio-painel: 0;
+  --u-sombra: 4px 4px 0 #7d1a13;
+  --u-foco-a: #2a1a0f;
+  --u-foco-b: #f2e6cf;
+
+  --uni-titulo-peso: 400;
+  --uni-titulo-tamanho: clamp(48px, 7vw, 96px);
+  --uni-titulo-espaco: 0;
+  --uni-titulo-caixa: uppercase;
+  --uni-rotulo-fonte: var(--ff-public), sans-serif;
+  --uni-selo: #2a1a0f;
+  --uni-selo-texto: #c8a46e;
+
+  --sec-sobre: #2a1a0f;
+  --sec-sobre-texto: #f2e6cf;
+  --sec-sobre-foto: #4a3220;
+
+  --sec-exp: #c8a46e;
+  --sec-exp-texto: #2a1a0f;
+  --sec-exp-data: #2a1a0f;
+  --sec-exp-linha: #2a1a0f;
+  --sec-exp-topo: #2a1a0f;
+  --sec-exp-foco: #1d3a8a;
+
+  --sec-contato: #a3221a;
+  --sec-contato-texto: #f2e6cf;
+  --sec-contato-cta: #f2e6cf;
+  --sec-contato-cta-texto: #2a1a0f;
 }
