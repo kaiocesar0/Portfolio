@@ -44,7 +44,10 @@ test.describe("tema Sutil", () => {
   test("alvos de toque têm pelo menos 44 px", async ({ page }) => {
     const pequenos = await page.locator("a, button").evaluateAll((els) =>
       els
-        .map((e) => ({ t: e.textContent?.trim(), r: e.getBoundingClientRect() }))
+        .map((e) => ({
+          t: e.textContent?.trim(),
+          r: e.getBoundingClientRect(),
+        }))
         .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 24))
         .map(({ t }) => t),
     );
