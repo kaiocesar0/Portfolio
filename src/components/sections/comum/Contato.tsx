@@ -4,6 +4,7 @@ import { perfil, SECOES, titulos } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
 import { proximoTema, registro } from "@/themes/registry";
 import { cn } from "@/lib/cn";
+import { LinkExterno } from "@/components/LinkExterno";
 
 export type EstiloContato = {
   /** Fundo, cor e bordas do bloco todo (contato + rodapé). */
@@ -71,20 +72,20 @@ export function ContatoComum({
           <p>{porTema(perfil.contato.assinatura, tema)}</p>
           <ul className="flex flex-wrap gap-x-5">
             <li>
-              <a
+              <LinkExterno
                 href={perfil.links.linkedin.href}
                 className="inline-flex min-h-11 items-center"
               >
                 {perfil.links.linkedin.rotulo}
-              </a>
+              </LinkExterno>
             </li>
             <li>
-              <a
+              <LinkExterno
                 href={perfil.links.github.href}
                 className="inline-flex min-h-11 items-center"
               >
                 {perfil.links.github.rotulo}
-              </a>
+              </LinkExterno>
             </li>
             <li>
               <a

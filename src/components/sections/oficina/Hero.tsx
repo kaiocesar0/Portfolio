@@ -2,6 +2,7 @@ import { Decor } from "@/components/decor/Decor";
 import { perfil, SECOES, titulos } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
 import { Vitrine } from "../comum/Vitrine";
+import { LinkExterno } from "@/components/LinkExterno";
 
 export function Hero({ tema }: { tema: TemaId }) {
   return (
@@ -31,18 +32,18 @@ export function Hero({ tema }: { tema: TemaId }) {
           >
             {porTema<string>(titulos.verProjetos, tema)}
           </a>
-          <a
+          <LinkExterno
             href={perfil.links.github.href}
             className="inline-flex min-h-11 items-center font-bold"
           >
             {perfil.links.github.rotulo}
-          </a>
-          <a
+          </LinkExterno>
+          <LinkExterno
             href={perfil.links.linkedin.href}
             className="inline-flex min-h-11 items-center font-bold"
           >
             {perfil.links.linkedin.rotulo}
-          </a>
+          </LinkExterno>
         </div>
       </div>
       <Vitrine

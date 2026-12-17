@@ -3,6 +3,7 @@ import { Barra } from "@/components/decor/multiverso/Barra";
 import { perfil, SECOES, titulos } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
 import { Vitrine } from "../comum/Vitrine";
+import { LinkExterno } from "@/components/LinkExterno";
 
 export function Hero({ tema }: { tema: TemaId }) {
   return (
@@ -31,18 +32,18 @@ export function Hero({ tema }: { tema: TemaId }) {
               >
                 {porTema<string>(titulos.verProjetos, tema)}
               </a>
-              <a
+              <LinkExterno
                 href={perfil.links.github.href}
                 className="inline-flex min-h-11 items-center font-extrabold"
               >
                 {perfil.links.github.rotulo}
-              </a>
-              <a
+              </LinkExterno>
+              <LinkExterno
                 href={perfil.links.linkedin.href}
                 className="inline-flex min-h-11 items-center font-extrabold"
               >
                 {perfil.links.linkedin.rotulo}
-              </a>
+              </LinkExterno>
             </div>
           </div>
           <div className="relative min-h-[520px] min-w-0 flex-[1_1_420px]">

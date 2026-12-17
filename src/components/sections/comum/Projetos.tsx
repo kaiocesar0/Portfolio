@@ -4,6 +4,7 @@ import { projetos, SECOES, titulos, type Projeto } from "@/content";
 import { cn } from "@/lib/cn";
 import { listaPorExtenso } from "@/lib/texto";
 import { porTema, type TemaId } from "@/themes/ids";
+import { LinkExterno } from "@/components/LinkExterno";
 
 /** Classes de cada parte da seção. Cada universo passa as suas. */
 export type EstiloProjetos = {
@@ -88,12 +89,12 @@ function Principal({ projeto, tema, estilo }: { projeto: Projeto } & Props) {
           ))}
         </ul>
         <p className={e.stack}>{listaPorExtenso(projeto.stack)}</p>
-        <a
+        <LinkExterno
           href={link.href}
           className={cn("inline-flex min-h-11 items-center self-start", e.link)}
         >
           {link.rotulo}
-        </a>
+        </LinkExterno>
       </div>
       <div className={cn("flex min-w-0 flex-[1_1_340px]", e.celulares)}>
         {projeto.imagens.map((img, i) => (
@@ -128,12 +129,12 @@ function Secundario({ projeto, tema, estilo }: { projeto: Projeto } & Props) {
       )}
       <h3 className={e.h3}>{projeto.nome}</h3>
       <p className={e.descricao}>{porTema(projeto.descricao, tema)}</p>
-      <a
+      <LinkExterno
         href={link.href}
         className={cn("inline-flex min-h-11 items-center self-start", e.link)}
       >
         {link.rotulo}
-      </a>
+      </LinkExterno>
     </article>
   );
 }
