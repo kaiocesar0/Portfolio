@@ -61,9 +61,20 @@ const paresDoTema: Record<
     ["--c-texto", "--of-cartao", 4.5],
     ["--c-ph-texto", "--c-ph", 4.5],
   ],
+  multiverso: [
+    ["--mv-amarelo", "--c-fundo", 4.5],
+    ["--mv-lilas", "--c-fundo", 4.5],
+    // Fim do degradê do topo e do contato, onde ainda há texto.
+    ["--mv-claro", "--mv-crepusculo", 4.5],
+    ["--c-texto", "--mv-por-do-sol", 4.5],
+    ["--mv-tinta-clara", "--mv-pastel-rosa", 4.5],
+    ["--mv-tinta-clara", "--mv-pastel-lilas", 4.5],
+    ["--mv-tinta-clara", "--mv-pastel-ciano", 4.5],
+    ["--c-selo-texto", "--mv-ciano", 4.5],
+  ],
 };
 
-const temasProntos = ["sutil", "lote", "oficina"];
+const temasProntos = ["sutil", "lote", "oficina", "multiverso"];
 
 describe("contraste dos tokens", () => {
   it("calcula como a WCAG", () => {

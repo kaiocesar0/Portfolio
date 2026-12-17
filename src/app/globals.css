@@ -33,6 +33,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Palavras longas em títulos grandes quebram só se não couberem. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
   ::selection {
     background: var(--c-selecao);
     color: var(--c-selecao-texto);
@@ -77,6 +84,84 @@
   border: 2px solid var(--of-latao);
   outline: 1px solid var(--of-latao);
   outline-offset: 5px;
+}
+
+/* Multiverso: cores desalinhadas, quadros e a "travadinha" de quadro. */
+@utility desal {
+  text-shadow:
+    -2px 0 0 rgba(51, 214, 232, 0.55),
+    2px 0 0 rgba(232, 56, 79, 0.6);
+}
+
+@utility desal-p {
+  text-shadow:
+    -1.5px 0 0 rgba(51, 214, 232, 0.55),
+    1.5px 0 0 rgba(232, 56, 79, 0.6);
+}
+
+@utility desal-claro {
+  text-shadow:
+    -1.5px 0 0 rgba(51, 184, 200, 0.4),
+    1.5px 0 0 rgba(255, 93, 143, 0.45);
+}
+
+@utility quadro {
+  border: 3px solid #f6f0ff;
+  box-shadow:
+    -8px 6px 0 #33d6e8,
+    8px -6px 0 #e8384f;
+}
+
+@utility quadro-claro {
+  border: 3px solid #1b0f2e;
+  box-shadow:
+    -7px 6px 0 #33b8c8,
+    7px -6px 0 #ff5d8f;
+}
+
+@utility marca-texto {
+  background: linear-gradient(
+    transparent 62%,
+    rgba(232, 56, 79, 0.85) 62%,
+    rgba(232, 56, 79, 0.85) 88%,
+    transparent 88%
+  );
+}
+
+@keyframes trava {
+  0%,
+  88%,
+  100% {
+    transform: none;
+    text-shadow:
+      -2px 0 0 rgba(51, 214, 232, 0.55),
+      2px 0 0 rgba(232, 56, 79, 0.6);
+  }
+  90% {
+    transform: translate(6px, -2px) skewX(-6deg);
+    text-shadow:
+      -14px 0 0 rgba(51, 214, 232, 0.9),
+      12px 0 0 rgba(232, 56, 79, 0.95);
+  }
+  93% {
+    transform: translate(-4px, 1px);
+    text-shadow:
+      9px 0 0 rgba(51, 214, 232, 0.9),
+      -8px 0 0 rgba(255, 210, 63, 0.9);
+  }
+  96% {
+    transform: none;
+  }
+}
+
+/* O glitch fica parado para quem pede menos movimento. */
+@utility trava {
+  text-shadow:
+    -2px 0 0 rgba(51, 214, 232, 0.55),
+    2px 0 0 rgba(232, 56, 79, 0.6);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: trava 4.2s steps(1) infinite;
+  }
 }
 
 @utility sem-sublinhado {
@@ -137,6 +222,13 @@
   @media (max-width: 400px) {
     .cabecalho-nav {
       font-size: 14px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .cabecalho-nav {
+      font-size: 13px;
+      letter-spacing: min(var(--cab-nav-espaco), 0.03em);
     }
   }
 

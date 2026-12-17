@@ -31,6 +31,11 @@ const artes: Partial<Record<TemaId, Pecas>> = {
     experiencia: dynamic(() => import("./oficina/Divisor")),
     contato: dynamic(() => import("./oficina/Igrejinha")),
   },
+  multiverso: {
+    topo: dynamic(() => import("./multiverso/Cidade")),
+    sobre: dynamic(() => import("./multiverso/Spray")),
+    contato: dynamic(() => import("./multiverso/Igrejinha")),
+  },
 };
 
 export function temPeca(tema: TemaId, peca: Peca): boolean {

@@ -24,8 +24,8 @@ export function Cabecalho({ tema }: { tema: TemaId }) {
                 href={`#${SECOES[item.id]}`}
                 className={
                   ultimo
-                    ? "cabecalho-cta ml-1.5 inline-flex min-h-11 items-center px-3.5"
-                    : "inline-flex min-h-11 items-center px-2"
+                    ? "cabecalho-cta ml-1.5 inline-flex min-h-11 items-center px-3.5 max-[360px]:ml-1 max-[360px]:px-2.5"
+                    : "inline-flex min-h-11 items-center px-2 max-[360px]:px-1.5"
                 }
               >
                 {item.rotulo}

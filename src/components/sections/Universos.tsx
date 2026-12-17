@@ -36,7 +36,10 @@ export function Universos({ tema }: { tema: TemaId }) {
     >
       <div className="mx-auto max-w-[1280px] px-8 py-[104px]">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
-          <h2 id="titulo-universos" className="titulo-universos max-w-[16ch]">
+          <h2
+            id="titulo-universos"
+            className="titulo-universos max-w-[16ch] min-w-0"
+          >
             {porTema<string>(titulos.universos, tema)}
           </h2>
           <p className="max-w-[52ch] text-[19px] leading-[1.6] text-(--c-suave-2)">
