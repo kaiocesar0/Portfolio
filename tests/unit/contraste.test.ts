@@ -54,9 +54,16 @@ const paresDoTema: Record<
     ["--lote-tinta", "--lote-papel", 4.5],
     ["--lote-papel", "--lote-tinta", 4.5],
   ],
+  oficina: [
+    ["--of-latao", "--c-fundo", 4.5],
+    ["--of-latao", "--of-cartao", 4.5],
+    ["--of-latao", "--of-faixa", 4.5],
+    ["--c-texto", "--of-cartao", 4.5],
+    ["--c-ph-texto", "--c-ph", 4.5],
+  ],
 };
 
-const temasProntos = ["sutil", "lote"];
+const temasProntos = ["sutil", "lote", "oficina"];
 
 describe("contraste dos tokens", () => {
   it("calcula como a WCAG", () => {

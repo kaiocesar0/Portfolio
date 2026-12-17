@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { TemaId } from "@/themes/ids";
 import * as lote from "./lote";
+import * as oficina from "./oficina";
 import * as sutil from "./sutil";
 import { Universos } from "./Universos";
 
@@ -17,7 +18,7 @@ type Variante = Record<
 const variantes: Record<TemaId, Variante> = {
   sutil,
   lote,
-  oficina: sutil,
+  oficina,
   multiverso: sutil,
 };
 

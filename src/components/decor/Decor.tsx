@@ -26,6 +26,11 @@ const artes: Partial<Record<TemaId, Pecas>> = {
   lote: {
     topo: dynamic(() => import("./lote/Selo")),
   },
+  oficina: {
+    topo: dynamic(() => import("./oficina/Engrenagem")),
+    experiencia: dynamic(() => import("./oficina/Divisor")),
+    contato: dynamic(() => import("./oficina/Igrejinha")),
+  },
 };
 
 export function temPeca(tema: TemaId, peca: Peca): boolean {

@@ -72,6 +72,13 @@
   }
 }
 
+/* Moldura dupla de latão da Oficina. */
+@utility moldura {
+  border: 2px solid var(--of-latao);
+  outline: 1px solid var(--of-latao);
+  outline-offset: 5px;
+}
+
 @utility sem-sublinhado {
   text-decoration-line: none;
 }

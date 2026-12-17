@@ -216,3 +216,82 @@
   --sec-contato-cta: #f2e6cf;
   --sec-contato-cta-texto: #2a1a0f;
 }
+
+/* Oficina: latão, engrenagens, serifa, azul-petróleo escuro. */
+[data-theme="oficina"] {
+  --f-display: var(--ff-marcellus), serif;
+  --f-texto: var(--ff-alegreya), sans-serif;
+
+  --c-fundo: #10202a;
+  --c-texto: #efe3cf;
+  --c-suave: #d4a24c;
+  --c-suave-2: #d6cbb7;
+  --c-linha: #d4a24c;
+  --c-foco: #3fd0e0;
+  --c-selecao: #3fd0e0;
+  --c-selecao-texto: #10202a;
+  /* Grão de papel (o mesmo filtro do design), bem leve. */
+  --fundo-textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0 0.6 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+
+  --of-latao: #d4a24c;
+  --of-ciano: #3fd0e0;
+  --of-cartao: #162a36;
+  --of-faixa: #0c1820;
+
+  --c-sublinhado: #d4a24c;
+  --c-link-hover: #d4a24c;
+
+  --c-cta: #d4a24c;
+  --c-cta-texto: #10202a;
+  --c-selo: #3fd0e0;
+  --c-selo-texto: #10202a;
+  --c-ph: #1b3442;
+  --c-ph-texto: #efe3cf;
+
+  --cab-fundo: #0c1820;
+  --cab-borda: 1px solid #d4a24c;
+  --cab-marca-tamanho: 20px;
+  --cab-marca-peso: 400;
+  --cab-marca-caixa: none;
+  --cab-marca-cor: #d4a24c;
+  --cab-marca-espaco: 0.06em;
+  --cab-nav-tamanho: 16px;
+  --cab-nav-peso: 700;
+  --cab-cta: #d4a24c;
+  --cab-cta-texto: #10202a;
+  --cab-cta-raio: 0;
+
+  --u-fundo: #0c1820;
+  --u-texto: #efe3cf;
+  --u-borda: #d4a24c;
+  --u-hover: #1b3442;
+  --u-raio: 0;
+  --u-raio-painel: 0;
+  --u-sombra: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --u-foco-a: #3fd0e0;
+  --u-foco-b: #10202a;
+
+  --uni-titulo-peso: 400;
+  --uni-titulo-tamanho: clamp(42px, 5vw, 76px);
+  --uni-titulo-espaco: 0;
+  --uni-titulo-cor: #d4a24c;
+  --uni-rotulo-fonte: var(--ff-alegreya), sans-serif;
+  --uni-selo: #efe3cf;
+  --uni-selo-texto: #10202a;
+
+  --sec-sobre: #0c1820;
+  --sec-sobre-texto: #efe3cf;
+  --sec-sobre-foto: #1b3442;
+
+  --sec-exp: #10202a;
+  --sec-exp-texto: #efe3cf;
+  --sec-exp-data: #d4a24c;
+  --sec-exp-linha: #3d5463;
+  --sec-exp-topo: #d4a24c;
+  --sec-exp-foco: #3fd0e0;
+
+  --sec-contato: #0c1820;
+  --sec-contato-texto: #efe3cf;
+  --sec-contato-cta: #d4a24c;
+  --sec-contato-cta-texto: #10202a;
+}
