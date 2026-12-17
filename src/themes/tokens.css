@@ -36,6 +36,17 @@
   --r-cartao: 16px;
   --r-celular: 28px;
 
+  /* Botão "Trocar universo", painel e aviso. */
+  --u-fundo: #0d0d0d;
+  --u-texto: #ffffff;
+  --u-borda: #0d0d0d;
+  --u-hover: #2a2a2a;
+  --u-raio: 999px;
+  --u-raio-painel: 16px;
+  --u-sombra: 0 6px 18px rgba(0, 0, 0, 0.18);
+  --u-foco-a: #0d0d0d;
+  --u-foco-b: #ffffff;
+
   /* Topo: faixa do calçadão com os prints. */
   --sec-vitrine-ph: #ffffff;
   --sec-vitrine-sol: #ffc72c;

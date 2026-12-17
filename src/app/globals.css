@@ -50,6 +50,22 @@
   }
 }
 
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Foco em duas cores, para aparecer sobre qualquer seção da página. */
+@utility foco-duplo {
+  &:focus-visible {
+    outline: 3px solid var(--u-foco-a);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--u-foco-b);
+  }
+}
+
 @utility sem-sublinhado {
   text-decoration-line: none;
 }

@@ -24,6 +24,10 @@ const artes: Partial<Record<TemaId, Pecas>> = {
   },
 };
 
+export function temPeca(tema: TemaId, peca: Peca): boolean {
+  return Boolean(artes[tema]?.[peca]);
+}
+
 export function Decor({ tema, peca }: { tema: TemaId; peca: Peca }) {
   const Arte = artes[tema]?.[peca];
   return Arte ? <Arte /> : null;

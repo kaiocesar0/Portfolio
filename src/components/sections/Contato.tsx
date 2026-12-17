@@ -1,6 +1,8 @@
-import { Decor } from "@/components/decor/Decor";
+import { Decor, temPeca } from "@/components/decor/Decor";
+import { LinkUniverso } from "@/components/LinkUniverso";
 import { perfil, SECOES, titulos } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
+import { proximoTema, registro } from "@/themes/registry";
 
 /**
  * Contato e rodapé. A arte do tema fica numa coluna própria, ao lado do
@@ -28,9 +30,16 @@ export function Contato({ tema }: { tema: TemaId }) {
             {perfil.links.email.endereco}
           </a>
         </div>
-        <div className="w-[min(60vw,400px)] md:w-[min(34vw,400px)]">
-          <Decor tema={tema} peca="contato" />
-        </div>
+        {temPeca(tema, "contato") && (
+          // A igrejinha escondida: leva para o próximo universo.
+          <LinkUniverso
+            tema={proximoTema(tema)}
+            rotulo={`Igrejinha da Pampulha: ir para o universo ${registro[proximoTema(tema)].nome}`}
+            className="block w-[min(60vw,400px)] transition-transform hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:w-[min(34vw,400px)]"
+          >
+            <Decor tema={tema} peca="contato" />
+          </LinkUniverso>
+        )}
       </section>
       <footer className="mx-auto max-w-[1280px] px-8 pt-16 pb-24">
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-current pt-3 text-[15px] font-semibold">
