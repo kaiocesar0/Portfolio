@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as conteudo from "@/content";
 import {
@@ -109,5 +111,37 @@ describe("Confraria do Café", () => {
       expect(partes.every((p) => typeof p === "string")).toBe(true);
       expect(partes.join("")).toMatch(/^15 /);
     }
+  });
+});
+
+describe("imagens", () => {
+  it("todo src aponta para um arquivo em public/", () => {
+    const imagens = [
+      ...vitrine,
+      ...projetos.flatMap((p) => p.imagens),
+      perfil.foto,
+    ];
+    for (const img of imagens) {
+      if (!img.src) continue;
+      expect(img.src).toMatch(/^\/images\//);
+      expect(existsSync(join(process.cwd(), "public", img.src)), img.src).toBe(
+        true,
+      );
+    }
+  });
+});
+
+describe("destino dos links de imagem", () => {
+  it("descreve para onde o link leva", async () => {
+    const { destinoDoLink } = await import("@/lib/texto");
+    expect(destinoDoLink("https://github.com/kaiocesar0")).toBe(
+      "o perfil no GitHub",
+    );
+    expect(destinoDoLink("https://github.com/kaiocesar0/clone-tabnews")).toBe(
+      "o código no GitHub",
+    );
+    expect(destinoDoLink("https://defensoria.sc.def.br")).toBe(
+      "defensoria.sc.def.br",
+    );
   });
 });

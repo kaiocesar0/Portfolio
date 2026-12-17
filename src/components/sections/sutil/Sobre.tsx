@@ -15,6 +15,7 @@ export function Sobre({ tema }: { tema: TemaId }) {
         <Imagem
           imagem={perfil.foto}
           tema={tema}
+          href={perfil.links.github.href}
           sizes="(min-width: 920px) 400px, 56vw"
           style={{ position: "absolute" }}
           className="bottom-0 left-[14%] w-[56%] rounded-t-full border-10 border-b-0 border-white bg-(--sec-sobre-foto)"

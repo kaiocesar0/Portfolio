@@ -30,8 +30,8 @@ export const perfil = {
     { sigla: "SC", cidade: "São José, hoje" },
   ],
   foto: {
-    src: null,
-    alt: "Foto de Kaio Cabral",
+    src: "/images/fotoPerfil.jpg",
+    alt: "Kaio Cabral, de óculos e camisa azul-marinho, ao ar livre",
     rotulo: { padrao: "Foto do Kaio" },
     proporcao: "4/5",
   },

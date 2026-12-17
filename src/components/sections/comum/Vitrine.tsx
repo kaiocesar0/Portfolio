@@ -1,8 +1,8 @@
 import { Decor } from "@/components/decor/Decor";
 import { Imagem } from "@/components/Imagem";
-import { vitrine } from "@/content";
+import { projetos, vitrine, type Imagem as ImagemConteudo } from "@/content";
 import { cn } from "@/lib/cn";
-import type { TemaId } from "@/themes/ids";
+import { porTema, type TemaId } from "@/themes/ids";
 
 export type EstiloVitrine = {
   faixa: string;
@@ -20,6 +20,11 @@ export function Vitrine({
   estilo: EstiloVitrine;
 }) {
   const [print, celular] = vitrine;
+  // Cada print leva ao link do projeto dele.
+  const linkDe = (img: ImagemConteudo) => {
+    const projeto = projetos.find((p) => p.id === img.projeto);
+    return projeto ? porTema(projeto.link, tema).href : undefined;
+  };
   return (
     <div className={cn("relative overflow-hidden", estilo.faixa)}>
       <Decor tema={tema} peca="vitrine" />
@@ -33,6 +38,7 @@ export function Vitrine({
           <Imagem
             imagem={print}
             tema={tema}
+            href={linkDe(print)}
             sizes="(min-width: 1280px) 900px, 100vw"
             className={cn("min-w-0 flex-[3_1_520px]", estilo.print)}
           />
@@ -41,6 +47,7 @@ export function Vitrine({
           <Imagem
             imagem={celular}
             tema={tema}
+            href={linkDe(celular)}
             sizes="260px"
             className={cn(
               "max-w-[260px] min-w-0 flex-[1_1_180px]",

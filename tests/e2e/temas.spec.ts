@@ -107,6 +107,47 @@ for (const tema of TEMAS) {
       expect(sobreposicoes).toBe(0);
     });
 
+    test("títulos não partem palavras ao meio, nem em 320 px", async ({
+      page,
+    }) => {
+      const partidas = () =>
+        page.evaluate(() => {
+          const achadas: string[] = [];
+          for (const h of document.querySelectorAll("h1, h2, h3")) {
+            const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+              const n = walker.currentNode;
+              const re = /\S+/g;
+              let m: RegExpExecArray | null;
+              while ((m = re.exec(n.textContent ?? ""))) {
+                const r = document.createRange();
+                r.setStart(n, m.index);
+                r.setEnd(n, m.index + m[0].length);
+                const linhas = new Set(
+                  [...r.getClientRects()]
+                    .filter((b) => b.width > 0)
+                    .map((b) => Math.round(b.top)),
+                );
+                if (linhas.size > 1) achadas.push(m[0]);
+              }
+            }
+          }
+          return achadas;
+        });
+      expect(await partidas()).toEqual([]);
+      // Um celular de 320 px já carrega a página nessa largura.
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.reload();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await partidas()).toEqual([]);
+      const sobra = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(sobra).toBeLessThanOrEqual(0);
+    });
+
     test("alvos de toque com pelo menos 44 px", async ({ page }) => {
       const pequenos = await page.locator("a, button").evaluateAll((els) =>
         els
@@ -142,10 +183,50 @@ for (const tema of TEMAS) {
       );
     });
 
-    test("placeholders de imagem bem visíveis", async ({ page }) => {
-      const imagens = page.locator('[data-pendente="imagem"]');
-      expect(await imagens.count()).toBeGreaterThanOrEqual(5);
-      await expect(imagens.first()).toContainText("Imagem pendente");
+    test("prints e foto carregam, sem imagem pendente", async ({ page }) => {
+      const imagens = page.locator("main img");
+      expect(await imagens.count()).toBeGreaterThanOrEqual(4);
+      for (const img of await imagens.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toHaveJSProperty("complete", true);
+        expect(
+          await img.evaluate((e: HTMLImageElement) => e.naturalWidth),
+        ).toBeGreaterThan(0);
+        expect(await img.getAttribute("alt")).toBeTruthy();
+      }
+      await expect(page.locator('[data-pendente="imagem"]')).toHaveCount(0);
+    });
+
+    test("imagens levam ao projeto; a foto, ao GitHub", async ({ page }) => {
+      const links = await page
+        .locator("main a[data-imagem-link]")
+        .evaluateAll((els) =>
+          els.map((e) => ({
+            href: e.getAttribute("href") ?? "",
+            nome: e.getAttribute("aria-label") ?? "",
+          })),
+        );
+      // 2 telas da Confraria, 2 prints e a foto; fora o Lote, mais os 2
+      // prints da faixa do topo.
+      expect(links).toHaveLength(tema === "lote" ? 5 : 7);
+      for (const { href, nome } of links) {
+        expect(href).toMatch(
+          /^https:\/\/(defensoria\.sc\.def\.br|github\.com\/kaiocesar0)/,
+        );
+        expect(nome).toMatch(
+          /\(abre (o perfil no GitHub|o código no GitHub|defensoria\.sc\.def\.br)\)$/,
+        );
+      }
+      const foto = page.locator("#sobre a[data-imagem-link]");
+      await expect(foto).toHaveAttribute(
+        "href",
+        "https://github.com/kaiocesar0",
+      );
+      await expect(foto).toHaveAccessibleName(/abre o perfil no GitHub/);
+      const defensoria = page.locator(
+        '#projetos a[data-imagem-link][href="https://defensoria.sc.def.br"]',
+      );
+      await expect(defensoria).toHaveCount(1);
     });
 
     test("cabeçalho: no celular some o nome e o menu fica numa linha", async ({

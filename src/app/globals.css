@@ -33,11 +33,14 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Palavras longas em títulos grandes quebram só se não couberem. */
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: break-word;
+  /* Em telas estreitas, palavra longa em título grande quebra se não couber
+     (evita rolagem horizontal). No desktop, nunca quebra no meio. */
+  @media (max-width: 480px) {
+    h1,
+    h2,
+    h3 {
+      overflow-wrap: break-word;
+    }
   }
 
   ::selection {
@@ -321,6 +324,20 @@
     }
     .fatia-nome span {
       font-size: var(--fzm) !important;
+    }
+  }
+
+  /* Em 320–360px a coluna tem ~62px: o rótulo encolhe e, se precisar,
+     quebra (com hífen onde o navegador souber), sem alargar a página. */
+  @media (max-width: 360px) {
+    .fatias > li,
+    .fatia {
+      min-width: 0;
+    }
+    .fatia-rotulo {
+      font-size: 11px;
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
   }
 }

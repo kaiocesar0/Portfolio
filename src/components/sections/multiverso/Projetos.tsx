@@ -3,7 +3,7 @@ import { ProjetosComum, type EstiloProjetos } from "../comum/Projetos";
 
 const estilo: EstiloProjetos = {
   secao: "mx-auto flex max-w-[1280px] flex-col gap-16 px-8 pt-24 pb-28",
-  h2: "desal font-display text-[clamp(48px,7vw,104px)] leading-none font-black tracking-[-0.02em]",
+  h2: "desal font-display text-[clamp(44px,7vw,104px)] leading-none font-black tracking-[-0.02em]",
   principal: {
     artigo: "flex flex-wrap items-center gap-x-16 gap-y-10",
     h3: "font-display text-[clamp(32px,3.6vw,48px)] leading-[1.05] font-bold",

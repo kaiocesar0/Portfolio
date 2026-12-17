@@ -13,13 +13,14 @@ export function Sobre({ tema }: { tema: TemaId }) {
         <Imagem
           imagem={perfil.foto}
           tema={tema}
+          href={perfil.links.github.href}
           sizes="360px"
           className="max-w-[360px] min-w-[240px] flex-[0_1_360px] border-3 border-[#c8a46e] bg-(--sec-sobre-foto) text-(--lote-papel)"
         />
         <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
           <h2
             id="titulo-sobre"
-            className="font-display text-[clamp(44px,6vw,84px)] leading-[0.95] font-normal uppercase"
+            className="font-display text-[clamp(36px,6vw,84px)] leading-[0.95] font-normal uppercase"
           >
             {porTema<string>(titulos.sobre, tema)}
           </h2>

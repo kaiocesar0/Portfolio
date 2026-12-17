@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Imagem as ImagemConteudo, Proporcao } from "@/content";
 import { cn } from "@/lib/cn";
+import { destinoDoLink } from "@/lib/texto";
 import { porTema, type TemaId } from "@/themes/ids";
 
 const proporcoes: Record<Proporcao, string> = {
@@ -17,26 +18,26 @@ type Props = {
   style?: CSSProperties;
   /** Valor de `sizes` do next/image quando houver arquivo. */
   sizes: string;
+  /** Torna a imagem um link (ex.: o projeto ou o GitHub). */
+  href?: string;
 };
 
 /**
  * Mostra a imagem quando `src` existe. Sem arquivo, mostra um placeholder
  * hachurado com a etiqueta amarela "Imagem pendente", na proporção final.
  */
-export function Imagem({ imagem, tema, className, style, sizes }: Props) {
+export function Imagem({ imagem, tema, className, style, sizes, href }: Props) {
   const rotulo = porTema(imagem.rotulo, tema);
-  return (
-    <div
-      className={cn("relative overflow-hidden", className)}
-      style={{ aspectRatio: proporcoes[imagem.proporcao], ...style }}
-    >
+  const estilo = { aspectRatio: proporcoes[imagem.proporcao], ...style };
+  const conteudo = (
+    <>
       {imagem.src ? (
         <Image
           src={imagem.src}
           alt={imagem.alt}
           fill
           sizes={sizes}
-          className="object-cover"
+          className="object-cover object-top"
         />
       ) : (
         <div
@@ -53,6 +54,30 @@ export function Imagem({ imagem, tema, className, style, sizes }: Props) {
           </span>
         </div>
       )}
+    </>
+  );
+
+  if (href) {
+    // O nome do link junta a descrição da imagem e para onde ela leva.
+    return (
+      <a
+        href={href}
+        aria-label={`${imagem.alt} (abre ${destinoDoLink(href)})`}
+        data-imagem-link=""
+        className={cn(
+          "relative block overflow-hidden no-underline transition-[filter] hover:brightness-[1.04]",
+          className,
+        )}
+        style={estilo}
+      >
+        {conteudo}
+      </a>
+    );
+  }
+
+  return (
+    <div className={cn("relative overflow-hidden", className)} style={estilo}>
+      {conteudo}
     </div>
   );
 }
