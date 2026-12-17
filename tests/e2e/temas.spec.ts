@@ -1,0 +1,186 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const TEMAS = ["sutil", "lote", "oficina", "multiverso"] as const;
+type Tema = (typeof TEMAS)[number];
+
+const ORDEM_DAS_SECOES = [
+  "topo",
+  "projetos",
+  "sobre",
+  "universos",
+  "experiencia",
+  "contato",
+];
+
+/** Títulos que mudam por tema (os do Lote vêm do design). */
+const TITULO_PROJETOS: Record<Tema, string> = {
+  sutil: "Projetos",
+  lote: "Lotes selecionados",
+  oficina: "Projetos",
+  multiverso: "Projetos",
+};
+
+async function abrirNoTema(page: Page, tema: Tema) {
+  await page
+    .context()
+    .addCookies([
+      { name: "universo", value: tema, url: "http://localhost:3100" },
+    ]);
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", tema);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+for (const tema of TEMAS) {
+  test.describe(`universo ${tema}`, () => {
+    test.beforeEach(async ({ page }) => {
+      await abrirNoTema(page, tema);
+    });
+
+    test("seções na ordem do design, com os títulos do tema", async ({
+      page,
+    }) => {
+      const ids = await page
+        .locator("main section[id]")
+        .evaluateAll((s) => s.map((e) => e.id));
+      expect(ids).toEqual(ORDEM_DAS_SECOES);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        /Kaio\s*Cabral/i,
+      );
+      await expect(page.locator("#titulo-projetos")).toHaveText(
+        new RegExp(TITULO_PROJETOS[tema], "i"),
+      );
+    });
+
+    test("axe sem violações sérias", async ({ page }) => {
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      const serias = violations.filter(
+        (v) => v.impact === "serious" || v.impact === "critical",
+      );
+      expect(
+        serias.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`),
+      ).toEqual([]);
+    });
+
+    test("nada de arte atrás de texto", async ({ page }) => {
+      const sobreposicoes = await page.evaluate(() => {
+        const artes = [
+          ...document.querySelectorAll(
+            'main svg[aria-hidden="true"], main div[aria-hidden="true"]',
+          ),
+        ]
+          .filter(
+            (e) =>
+              !e.closest("a, button, [data-pendente], .fatia-quadro") &&
+              !e.parentElement?.closest('svg[aria-hidden="true"]'),
+          )
+          .map((e) => e.getBoundingClientRect())
+          .filter((b) => b.width > 0 && b.height > 0);
+        const textos: DOMRect[] = [];
+        const walker = document.createTreeWalker(
+          document.querySelector("main")!,
+          NodeFilter.SHOW_TEXT,
+        );
+        while (walker.nextNode()) {
+          const n = walker.currentNode;
+          if (!n.textContent?.trim()) continue;
+          if (
+            n.parentElement?.closest(
+              'svg, [aria-hidden="true"], [data-pendente], .sr-only',
+            )
+          )
+            continue;
+          const r = document.createRange();
+          r.selectNodeContents(n);
+          for (const b of r.getClientRects()) if (b.width > 0) textos.push(b);
+        }
+        let total = 0;
+        for (const a of artes)
+          for (const b of textos) {
+            const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            if (x > 2 && y > 2) total++;
+          }
+        return total;
+      });
+      expect(sobreposicoes).toBe(0);
+    });
+
+    test("alvos de toque com pelo menos 44 px", async ({ page }) => {
+      const pequenos = await page.locator("a, button").evaluateAll((els) =>
+        els
+          .map((e) => ({
+            t: e.textContent?.trim().slice(0, 30),
+            r: e.getBoundingClientRect(),
+          }))
+          .filter(({ r }) => r.width > 0 && r.height < 44)
+          .map(({ t }) => t),
+      );
+      expect(pequenos).toEqual([]);
+    });
+
+    test("sem rolagem horizontal", async ({ page }) => {
+      const sobra = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(sobra).toBeLessThanOrEqual(0);
+    });
+
+    test("não publica telefone", async ({ page }) => {
+      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+      const texto = await page.locator("body").innerText();
+      expect(texto).not.toMatch(/\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);
+    });
+
+    test("placeholders pendentes bem visíveis", async ({ page }) => {
+      await expect(page.locator('[data-pendente="texto"]')).toHaveText(
+        "[Nº de pessoas]",
+      );
+      const imagens = page.locator('[data-pendente="imagem"]');
+      expect(await imagens.count()).toBeGreaterThanOrEqual(5);
+      await expect(imagens.first()).toContainText("Imagem pendente");
+    });
+
+    test("cabeçalho: no celular some o nome e o menu fica numa linha", async ({
+      page,
+      isMobile,
+    }) => {
+      const marca = page.locator(".cabecalho-marca");
+      const nav = page.getByRole("navigation", { name: "Seções" });
+      if (isMobile) {
+        await expect(marca).toBeHidden();
+        const altura = await nav.evaluate(
+          (e) => e.getBoundingClientRect().height,
+        );
+        expect(altura).toBeLessThanOrEqual(48);
+      } else {
+        await expect(marca).toBeVisible();
+      }
+    });
+  });
+}
+
+test.describe("movimento reduzido", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("o glitch do Multiverso fica parado", async ({ page }) => {
+    await abrirNoTema(page, "multiverso");
+    const animacoes = await page
+      .locator(".trava")
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
+    expect(animacoes.length).toBeGreaterThan(0);
+    expect(new Set(animacoes)).toEqual(new Set(["none"]));
+  });
+});
+
+test("com movimento liberado, o glitch roda", async ({ page }) => {
+  await abrirNoTema(page, "multiverso");
+  const animacao = await page
+    .locator(".trava")
+    .first()
+    .evaluate((e) => getComputedStyle(e).animationName);
+  expect(animacao).toBe("trava");
+});
