@@ -23,6 +23,7 @@ test.describe("tema Sutil", () => {
       "topo",
       "projetos",
       "sobre",
+      "universos",
       "experiencia",
       "contato",
     ]);

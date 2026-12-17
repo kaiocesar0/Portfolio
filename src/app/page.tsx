@@ -4,6 +4,7 @@ import { Experiencia } from "@/components/sections/Experiencia";
 import { Hero } from "@/components/sections/Hero";
 import { Projetos } from "@/components/sections/Projetos";
 import { Sobre } from "@/components/sections/Sobre";
+import { Universos } from "@/components/sections/Universos";
 import { TrocarUniverso } from "@/components/TrocarUniverso";
 import { lerTema } from "@/themes/servidor";
 
@@ -16,6 +17,7 @@ export default async function Home() {
         <Hero tema={tema} />
         <Projetos tema={tema} />
         <Sobre tema={tema} />
+        <Universos tema={tema} />
         <Experiencia tema={tema} />
         <Contato tema={tema} />
       </main>

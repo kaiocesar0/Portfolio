@@ -68,4 +68,24 @@ test.describe("troca de universo", () => {
     await page.waitForTimeout(1500);
     await expect(aviso).toHaveText("");
   });
+
+  test("seção Universos: 4 fatias, a atual marcada, e cada uma troca o tema", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const secao = page.locator("#universos");
+    await expect(
+      secao.getByRole("heading", { name: "4 universos, pensados por mim." }),
+    ).toBeVisible();
+    const fatias = secao.getByRole("link");
+    await expect(fatias).toHaveCount(4);
+    const atual = secao.locator('a[aria-current="true"]');
+    await expect(atual).toHaveAccessibleName(/^Sutil/);
+    await expect(atual).toContainText("você está aqui");
+    await secao.getByRole("link", { name: /Entrar no universo Lote/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "lote");
+    await expect(secao.locator('a[aria-current="true"]')).toHaveAccessibleName(
+      /^Lote de café/,
+    );
+  });
 });

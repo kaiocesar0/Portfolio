@@ -3,9 +3,9 @@ import {
   Figtree,
   Marcellus,
   Public_Sans,
-  Saira_Stencil,
   Unbounded,
 } from "next/font/google";
+import localFont from "next/font/local";
 
 // Sutil e Multiverso: Unbounded + Figtree (pré-carregadas, Sutil é o padrão).
 const unbounded = Unbounded({
@@ -20,8 +20,11 @@ const figtree = Figtree({
 });
 
 // Lote e Oficina. Também aparecem nas fatias da seção Universos.
-const saira = Saira_Stencil({
-  subsets: ["latin"],
+// Saira Stencil One saiu da lista do next/font/google (só existe a variável
+// "Saira Stencil", mais fina). O arquivo latin vem do Google Fonts (licença
+// OFL) e fica no projeto para o Lote ficar igual ao design.
+const saira = localFont({
+  src: "./fontes/SairaStencilOne-latin.woff2",
   weight: "400",
   variable: "--ff-saira",
   display: "swap",

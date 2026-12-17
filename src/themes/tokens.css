@@ -47,6 +47,17 @@
   --u-foco-a: #0d0d0d;
   --u-foco-b: #ffffff;
 
+  /* Seção Universos */
+  --uni-titulo-peso: 800;
+  --uni-titulo-tamanho: clamp(40px, 5vw, 72px);
+  --uni-titulo-espaco: -0.04em;
+  --uni-titulo-caixa: none;
+  --uni-titulo-cor: inherit;
+  --uni-titulo-sombra: none;
+  --uni-rotulo-fonte: var(--ff-unbounded), sans-serif;
+  --uni-selo: #0d0d0d;
+  --uni-selo-texto: #ffffff;
+
   /* Topo: faixa do calçadão com os prints. */
   --sec-vitrine-ph: #ffffff;
   --sec-vitrine-sol: #ffc72c;

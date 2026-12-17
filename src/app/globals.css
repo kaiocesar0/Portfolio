@@ -79,3 +79,80 @@
   padding: 0 4px;
   font-weight: 700;
 }
+
+/* Seção Universos: nome fatiado (copiado dos designs). */
+@layer components {
+  .titulo-universos {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: var(--uni-titulo-peso);
+    font-size: var(--uni-titulo-tamanho);
+    line-height: 1;
+    letter-spacing: var(--uni-titulo-espaco);
+    text-transform: var(--uni-titulo-caixa);
+    color: var(--uni-titulo-cor);
+    text-shadow: var(--uni-titulo-sombra);
+  }
+
+  .fatias {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .fatia {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 44px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fatia-quadro {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+  }
+
+  .fatia-nome {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 400%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fatia-rotulo {
+    font-size: 20px;
+  }
+
+  .fatia:hover .fatia-rotulo,
+  .fatia:focus-visible .fatia-rotulo {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  @media (max-width: 760px) {
+    .fatias {
+      gap: 3px;
+    }
+    .fatia-quadro {
+      height: 180px;
+    }
+    .fatia-desc,
+    .fatia-motivo,
+    .fatia-aqui-texto {
+      display: none;
+    }
+    .fatia-rotulo {
+      font-size: 13px;
+    }
+    .fatia-nome span {
+      font-size: var(--fzm) !important;
+    }
+  }
+}
