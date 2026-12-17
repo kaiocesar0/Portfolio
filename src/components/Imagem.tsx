@@ -36,7 +36,7 @@ export function Imagem({ imagem, tema, className, style, sizes }: Props) {
           alt={imagem.alt}
           fill
           sizes={sizes}
-          className="object-cover"
+          className="object-cover object-top"
         />
       ) : (
         <div

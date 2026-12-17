@@ -14,14 +14,14 @@ const pessoas =
 /** Prints que aparecem no topo da página, abaixo do hero. */
 export const vitrine: readonly Imagem[] = [
   {
-    src: null,
-    alt: "Página inicial do novo site da Defensoria Pública de SC",
+    src: "/images/defensoria-home.png",
+    alt: "Página inicial do site da Defensoria Pública de SC, com o menu principal, o carrossel de destaques e os atalhos de atendimento",
     rotulo: { padrao: "Print do site da Defensoria" },
     proporcao: "16/10",
   },
   {
-    src: null,
-    alt: "Confraria do Café aberta no celular",
+    src: "/images/confraria-celular.png",
+    alt: "Painel da Confraria do Café no celular: itens cadastrados, estoque baixo e itens sem estoque",
     rotulo: { padrao: "Confraria · celular" },
     proporcao: "9/19",
   },
@@ -89,14 +89,14 @@ export const projetos: readonly Projeto[] = [
     },
     imagens: [
       {
-        src: null,
-        alt: "Tela de estoque da Confraria do Café",
+        src: "/images/confraria-estoque.png",
+        alt: "Tela de estoque da Confraria do Café: café e leite em nível crítico, filtro em dia, com o próximo da vez de cada item",
         rotulo: { padrao: "Tela de estoque" },
         proporcao: "9/19",
       },
       {
-        src: null,
-        alt: "Tela com o próximo da vez para repor cada item",
+        src: "/images/confraria-proximo.png",
+        alt: "Fila de contribuição do café, ordenada por quem trouxe menos e, no empate, por quem está há mais tempo sem trazer",
         rotulo: { padrao: "Próximo da vez" },
         proporcao: "9/19",
       },
@@ -124,8 +124,8 @@ export const projetos: readonly Projeto[] = [
     },
     imagens: [
       {
-        src: null,
-        alt: "Página interna do site da Defensoria Pública de SC",
+        src: "/images/defensoria-interna.png",
+        alt: "Página “Quem pode ser atendido” do site da Defensoria Pública de SC, com os critérios de renda e patrimônio",
         rotulo: {
           padrao: "Print de uma página interna",
           lote: "Print do site",
@@ -154,8 +154,8 @@ export const projetos: readonly Projeto[] = [
     },
     imagens: [
       {
-        src: null,
-        alt: "Testes de integração do clone do TabNews",
+        src: "/images/tabnews.png",
+        alt: "Testes do clone do TabNews no GitHub Actions: 14 suítes e 58 testes passando",
         rotulo: {
           padrao: "Print da API ou dos testes",
           lote: "Print do projeto",

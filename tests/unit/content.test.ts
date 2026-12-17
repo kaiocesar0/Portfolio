@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as conteudo from "@/content";
 import {
@@ -108,6 +110,23 @@ describe("Confraria do Café", () => {
       const partes = porTema(uso!.texto, tema);
       expect(partes.every((p) => typeof p === "string")).toBe(true);
       expect(partes.join("")).toMatch(/^15 /);
+    }
+  });
+});
+
+describe("imagens", () => {
+  it("todo src aponta para um arquivo em public/", () => {
+    const imagens = [
+      ...vitrine,
+      ...projetos.flatMap((p) => p.imagens),
+      perfil.foto,
+    ];
+    for (const img of imagens) {
+      if (!img.src) continue;
+      expect(img.src).toMatch(/^\/images\//);
+      expect(existsSync(join(process.cwd(), "public", img.src)), img.src).toBe(
+        true,
+      );
     }
   });
 });

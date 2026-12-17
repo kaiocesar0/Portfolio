@@ -12,7 +12,7 @@ export function Hero({ tema }: { tema: TemaId }) {
           <div className="relative z-[1] flex min-w-0 flex-[1_1_560px] flex-col gap-[26px] pt-24 pb-[88px]">
             <h1
               id="titulo-topo"
-              className="trava font-display text-[clamp(52px,9.2vw,116px)] leading-[0.9] font-black tracking-[-0.02em] uppercase"
+              className="trava font-display text-[clamp(46px,9.2vw,116px)] leading-[0.9] font-black tracking-[-0.02em] uppercase"
             >
               Kaio
               <br />

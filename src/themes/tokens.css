@@ -193,7 +193,7 @@
   --u-foco-b: #f2e6cf;
 
   --uni-titulo-peso: 400;
-  --uni-titulo-tamanho: clamp(48px, 7vw, 96px);
+  --uni-titulo-tamanho: clamp(40px, 7vw, 96px);
   --uni-titulo-espaco: 0;
   --uni-titulo-caixa: uppercase;
   --uni-rotulo-fonte: var(--ff-public), sans-serif;

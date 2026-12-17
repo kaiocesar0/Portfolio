@@ -21,7 +21,7 @@ export function Experiencia({ tema }: { tema: TemaId }) {
       >
         <h2
           id="titulo-experiencia"
-          className="font-display text-[clamp(40px,7vw,104px)] leading-none font-black tracking-[-0.02em] desal"
+          className="font-display text-[clamp(32px,7vw,104px)] leading-none font-black tracking-[-0.02em] desal"
         >
           {porTema<string>(titulos.experiencia, tema)}
         </h2>

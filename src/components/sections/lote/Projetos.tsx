@@ -19,7 +19,7 @@ export function Projetos({ tema }: Props) {
     >
       <h2
         id="titulo-projetos"
-        className="font-display text-[clamp(48px,7vw,96px)] leading-none font-normal uppercase"
+        className="font-display text-[clamp(32px,7vw,96px)] leading-none font-normal uppercase"
       >
         {porTema<string>(titulos.projetos, tema)}
       </h2>
