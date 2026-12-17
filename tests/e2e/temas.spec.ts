@@ -183,7 +183,7 @@ for (const tema of TEMAS) {
       );
     });
 
-    test("prints carregam e só a foto segue pendente", async ({ page }) => {
+    test("prints e foto carregam, sem imagem pendente", async ({ page }) => {
       const imagens = page.locator("main img");
       expect(await imagens.count()).toBeGreaterThanOrEqual(4);
       for (const img of await imagens.all()) {
@@ -194,10 +194,7 @@ for (const tema of TEMAS) {
         ).toBeGreaterThan(0);
         expect(await img.getAttribute("alt")).toBeTruthy();
       }
-      const pendentes = page.locator('[data-pendente="imagem"]');
-      await expect(pendentes).toHaveCount(1);
-      await expect(pendentes).toContainText("Imagem pendente");
-      await expect(pendentes).toContainText("Foto do Kaio");
+      await expect(page.locator('[data-pendente="imagem"]')).toHaveCount(0);
     });
 
     test("cabeçalho: no celular some o nome e o menu fica numa linha", async ({

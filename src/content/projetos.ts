@@ -15,7 +15,7 @@ const pessoas =
 export const vitrine: readonly Imagem[] = [
   {
     src: "/images/defensoria-home.png",
-    alt: "Página inicial do site da Defensoria Pública de SC, com o menu principal, o carrossel de destaques e os atalhos de atendimento",
+    alt: "Página inicial do novo site da Defensoria Pública de SC, com o destaque “Estamos de cara nova!” e os atalhos de atendimento",
     rotulo: { padrao: "Print do site da Defensoria" },
     proporcao: "16/10",
   },
