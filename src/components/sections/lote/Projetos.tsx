@@ -78,6 +78,7 @@ function LotePrincipal({ projeto, tema }: { projeto: Projeto } & Props) {
             key={img.alt}
             imagem={img}
             tema={tema}
+            href={link.href}
             sizes="(min-width: 1024px) 220px, 45vw"
             className="min-w-0 flex-[1_1_0] bg-(--c-ph) text-(--c-ph-texto)"
           />
@@ -96,6 +97,7 @@ function LoteSecundario({ projeto, tema }: { projeto: Projeto } & Props) {
         <Imagem
           imagem={imagem}
           tema={tema}
+          href={link.href}
           sizes="(min-width: 1240px) 590px, (min-width: 720px) 50vw, 100vw"
           className="w-full border-b-3 border-(--lote-tinta) bg-(--lote-tinta) text-(--lote-papel)"
         />

@@ -15,12 +15,14 @@ const pessoas =
 export const vitrine: readonly Imagem[] = [
   {
     src: "/images/defensoria-home.png",
+    projeto: "defensoria",
     alt: "Página inicial do novo site da Defensoria Pública de SC, com o destaque “Estamos de cara nova!” e os atalhos de atendimento",
     rotulo: { padrao: "Print do site da Defensoria" },
     proporcao: "16/10",
   },
   {
     src: "/images/confraria-celular.png",
+    projeto: "confraria",
     alt: "Painel da Confraria do Café no celular: itens cadastrados, estoque baixo e itens sem estoque",
     rotulo: { padrao: "Confraria · celular" },
     proporcao: "9/19",

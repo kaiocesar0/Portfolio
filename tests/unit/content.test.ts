@@ -130,3 +130,18 @@ describe("imagens", () => {
     }
   });
 });
+
+describe("destino dos links de imagem", () => {
+  it("descreve para onde o link leva", async () => {
+    const { destinoDoLink } = await import("@/lib/texto");
+    expect(destinoDoLink("https://github.com/kaiocesar0")).toBe(
+      "o perfil no GitHub",
+    );
+    expect(destinoDoLink("https://github.com/kaiocesar0/clone-tabnews")).toBe(
+      "o código no GitHub",
+    );
+    expect(destinoDoLink("https://defensoria.sc.def.br")).toBe(
+      "defensoria.sc.def.br",
+    );
+  });
+});

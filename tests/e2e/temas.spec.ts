@@ -197,6 +197,38 @@ for (const tema of TEMAS) {
       await expect(page.locator('[data-pendente="imagem"]')).toHaveCount(0);
     });
 
+    test("imagens levam ao projeto; a foto, ao GitHub", async ({ page }) => {
+      const links = await page
+        .locator("main a[data-imagem-link]")
+        .evaluateAll((els) =>
+          els.map((e) => ({
+            href: e.getAttribute("href") ?? "",
+            nome: e.getAttribute("aria-label") ?? "",
+          })),
+        );
+      // 2 telas da Confraria, 2 prints e a foto; fora o Lote, mais os 2
+      // prints da faixa do topo.
+      expect(links).toHaveLength(tema === "lote" ? 5 : 7);
+      for (const { href, nome } of links) {
+        expect(href).toMatch(
+          /^https:\/\/(defensoria\.sc\.def\.br|github\.com\/kaiocesar0)/,
+        );
+        expect(nome).toMatch(
+          /\(abre (o perfil no GitHub|o código no GitHub|defensoria\.sc\.def\.br)\)$/,
+        );
+      }
+      const foto = page.locator("#sobre a[data-imagem-link]");
+      await expect(foto).toHaveAttribute(
+        "href",
+        "https://github.com/kaiocesar0",
+      );
+      await expect(foto).toHaveAccessibleName(/abre o perfil no GitHub/);
+      const defensoria = page.locator(
+        '#projetos a[data-imagem-link][href="https://defensoria.sc.def.br"]',
+      );
+      await expect(defensoria).toHaveCount(1);
+    });
+
     test("cabeçalho: no celular some o nome e o menu fica numa linha", async ({
       page,
       isMobile,

@@ -101,6 +101,7 @@ function Principal({ projeto, tema, estilo }: { projeto: Projeto } & Props) {
             key={img.alt}
             imagem={img}
             tema={tema}
+            href={link.href}
             sizes="(min-width: 1024px) 260px, 45vw"
             className={cn("min-w-0 flex-[1_1_0]", e.celular(i))}
           />
@@ -120,6 +121,7 @@ function Secundario({ projeto, tema, estilo }: { projeto: Projeto } & Props) {
         <Imagem
           imagem={imagem}
           tema={tema}
+          href={link.href}
           sizes="(min-width: 1280px) 600px, (min-width: 720px) 50vw, 100vw"
           className={cn("w-full", e.imagem)}
         />

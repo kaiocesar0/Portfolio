@@ -20,6 +20,8 @@ export type Imagem = {
   /** Texto mostrado no placeholder enquanto não há imagem. */
   rotulo: PorTema<string>;
   proporcao: Proporcao;
+  /** Projeto a que o print pertence (a imagem leva ao link dele). */
+  projeto?: string;
 };
 
 export type Perfil = {
