@@ -214,7 +214,7 @@ for (const tema of TEMAS) {
           /^https:\/\/(defensoria\.sc\.def\.br|github\.com\/kaiocesar0)/,
         );
         expect(nome).toMatch(
-          /\(abre (o perfil no GitHub|o código no GitHub|defensoria\.sc\.def\.br)\)$/,
+          /\(abre (o perfil no GitHub|o código no GitHub|defensoria\.sc\.def\.br) em nova guia\)$/,
         );
       }
       const foto = page.locator("#sobre a[data-imagem-link]");
@@ -227,6 +227,23 @@ for (const tema of TEMAS) {
         '#projetos a[data-imagem-link][href="https://defensoria.sc.def.br"]',
       );
       await expect(defensoria).toHaveCount(1);
+    });
+
+    test("links externos abrem em nova guia, com aviso", async ({ page }) => {
+      const externos = page.locator('a[href^="http"]');
+      expect(await externos.count()).toBeGreaterThan(0);
+      for (const link of await externos.all()) {
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        await expect(link).toHaveAccessibleName(/nova guia/);
+      }
+      // E-mail, âncoras e trocas de universo continuam na mesma guia.
+      const internos = page.locator(
+        'a[href^="#"], a[href^="mailto:"], a[href^="/universo/"]',
+      );
+      for (const link of await internos.all()) {
+        await expect(link).not.toHaveAttribute("target", "_blank");
+      }
     });
 
     test("cabeçalho: no celular some o nome e o menu fica numa linha", async ({

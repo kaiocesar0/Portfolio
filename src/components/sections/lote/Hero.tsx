@@ -1,6 +1,7 @@
 import { Decor } from "@/components/decor/Decor";
 import { perfil, SECOES, titulos } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
+import { LinkExterno } from "@/components/LinkExterno";
 
 const botao =
   "inline-flex min-h-[52px] items-center px-5 text-sm font-bold tracking-[0.08em] uppercase no-underline";
@@ -45,18 +46,18 @@ export function Hero({ tema }: { tema: TemaId }) {
               >
                 {porTema<string>(titulos.verProjetos, tema)}
               </a>
-              <a
+              <LinkExterno
                 href={perfil.links.github.href}
                 className={`${botao} border-2 border-(--lote-tinta)`}
               >
                 {perfil.links.github.rotulo}
-              </a>
-              <a
+              </LinkExterno>
+              <LinkExterno
                 href={perfil.links.linkedin.href}
                 className={`${botao} border-2 border-(--lote-tinta)`}
               >
                 {perfil.links.linkedin.rotulo}
-              </a>
+              </LinkExterno>
             </div>
           </div>
         </div>

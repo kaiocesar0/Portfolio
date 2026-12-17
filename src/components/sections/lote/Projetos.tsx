@@ -2,6 +2,7 @@ import { Imagem } from "@/components/Imagem";
 import { TextoRico } from "@/components/TextoRico";
 import { projetos, SECOES, titulos, type Projeto } from "@/content";
 import { porTema, type TemaId } from "@/themes/ids";
+import { LinkExterno } from "@/components/LinkExterno";
 
 type Props = { tema: TemaId };
 
@@ -65,12 +66,12 @@ function LotePrincipal({ projeto, tema }: { projeto: Projeto } & Props) {
           ))}
         </dl>
         <p className="text-[15px]">{projeto.stack.join(" · ")}</p>
-        <a
+        <LinkExterno
           href={link.href}
           className="inline-flex min-h-11 items-center self-start font-bold"
         >
           {link.rotulo}
-        </a>
+        </LinkExterno>
       </div>
       <div className="flex min-w-0 items-start gap-4 bg-(--lote-tinta) p-[clamp(20px,3vw,32px)]">
         {projeto.imagens.map((img) => (
@@ -110,12 +111,12 @@ function LoteSecundario({ projeto, tema }: { projeto: Projeto } & Props) {
         <p className="text-[17px] leading-[1.6]">
           {porTema(projeto.descricao, tema)}
         </p>
-        <a
+        <LinkExterno
           href={link.href}
           className="inline-flex min-h-11 items-center self-start font-bold"
         >
           {link.rotulo}
-        </a>
+        </LinkExterno>
       </div>
     </article>
   );

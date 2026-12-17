@@ -62,7 +62,9 @@ export function Imagem({ imagem, tema, className, style, sizes, href }: Props) {
     return (
       <a
         href={href}
-        aria-label={`${imagem.alt} (abre ${destinoDoLink(href)})`}
+        aria-label={`${imagem.alt} (abre ${destinoDoLink(href)} em nova guia)`}
+        target="_blank"
+        rel="noopener noreferrer"
         data-imagem-link=""
         className={cn(
           "relative block overflow-hidden no-underline transition-[filter] hover:brightness-[1.04]",
