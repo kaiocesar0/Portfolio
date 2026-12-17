@@ -27,6 +27,24 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
   const atualRef = useRef<HTMLAnchorElement>(null);
   const idPainel = useId();
 
+  // Quem chegou por /?universo=x já está no tema do link (o proxy gravou o
+  // cookie). Tira o parâmetro da URL para a próxima troca não ser desfeita.
+  // Fica para depois da hidratação, quando o roteador do Next já acompanha
+  // o histórico (os efeitos dos filhos rodam antes dos do roteador).
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("universo")) return;
+    url.searchParams.delete("universo");
+    const t = setTimeout(() => {
+      window.history.replaceState(
+        null,
+        "",
+        url.pathname + url.search + url.hash,
+      );
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
   // Aviso da primeira visita: aparece uma vez e fica guardado no localStorage.
   useEffect(() => {
     let visto = true;

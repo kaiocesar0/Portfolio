@@ -1,0 +1,3 @@
+Fontes usadas só nas imagens de prévia (Open Graph).
+Unbounded, Figtree, Saira Stencil One, Marcellus, Public Sans e Alegreya Sans:
+SIL Open Font License 1.1 (https://openfontlicense.org). Subconjunto latin, de fonts.gstatic.com.
