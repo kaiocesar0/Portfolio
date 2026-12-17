@@ -98,3 +98,16 @@ describe("conteúdo", () => {
     expect(atual?.organizacao).toBe("Defensoria Pública de SC");
   });
 });
+
+describe("Confraria do Café", () => {
+  it("mostra o número de pessoas, sem placeholder", () => {
+    const confraria = projetos.find((p) => p.id === "confraria");
+    const uso = confraria?.destaques.find((d) => d.rotulo === "Uso");
+    expect(uso).toBeDefined();
+    for (const tema of TEMAS) {
+      const partes = porTema(uso!.texto, tema);
+      expect(partes.every((p) => typeof p === "string")).toBe(true);
+      expect(partes.join("")).toMatch(/^15 /);
+    }
+  });
+});

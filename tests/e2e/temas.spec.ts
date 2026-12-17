@@ -135,10 +135,14 @@ for (const tema of TEMAS) {
       expect(texto).not.toMatch(/\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);
     });
 
-    test("placeholders pendentes bem visíveis", async ({ page }) => {
-      await expect(page.locator('[data-pendente="texto"]')).toHaveText(
-        "[Nº de pessoas]",
+    test("número de pessoas da Confraria preenchido", async ({ page }) => {
+      await expect(page.locator('[data-pendente="texto"]')).toHaveCount(0);
+      await expect(page.locator("#projetos")).toContainText(
+        /15 (usando )?no dia a dia/,
       );
+    });
+
+    test("placeholders de imagem bem visíveis", async ({ page }) => {
       const imagens = page.locator('[data-pendente="imagem"]');
       expect(await imagens.count()).toBeGreaterThanOrEqual(5);
       await expect(imagens.first()).toContainText("Imagem pendente");

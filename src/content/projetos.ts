@@ -4,7 +4,7 @@ import type { Imagem, Projeto } from "./types";
  * Quantas pessoas usam a Confraria no dia a dia.
  * `null` mostra o placeholder "[Nº de pessoas]" destacado na página.
  */
-export const PESSOAS_NA_CONFRARIA: number | null = null;
+export const PESSOAS_NA_CONFRARIA: number | null = 15;
 
 const pessoas =
   PESSOAS_NA_CONFRARIA === null
