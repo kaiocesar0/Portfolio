@@ -5,14 +5,12 @@ export const readme: Readme = {
     {
       icone: "bandeira",
       rotulo: "Construindo",
-      texto: ["a Confraria do Café, o app da copa do setor"],
+      texto: ["o Portal da Transparência da Defensoria"],
     },
     {
       icone: "casa",
       rotulo: "Cuidando",
-      texto: [
-        "do site oficial, dos designs, do PROEX e do SIES, tudo na Defensoria, e da minha carreira",
-      ],
+      texto: ["do site, PROEX, SIES e designs da Defensoria"],
     },
     {
       icone: "livro",
