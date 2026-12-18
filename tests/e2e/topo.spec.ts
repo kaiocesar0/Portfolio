@@ -113,6 +113,7 @@ for (const tema of TEMAS)
     // A foto carrega de verdade, e o selo não passa do quadro.
     const foto = retrato.getByRole("img");
     await expect(foto).toHaveCount(1);
+    await expect(foto).toHaveAttribute("src", new RegExp(`topo-${tema}`));
     await expect
       .poll(() => foto.evaluate((i: HTMLImageElement) => i.naturalWidth))
       .toBeGreaterThan(0);

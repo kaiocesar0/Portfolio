@@ -1,3 +1,4 @@
+import type { TemaId } from "@/themes/ids";
 /** Trecho ainda não enviado. Aparece destacado em amarelo até ser trocado. */
 export type Pendente = { pendente: string };
 
@@ -49,11 +50,8 @@ export type Perfil = {
   texto: string;
   pilulas: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
   principios: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
-  foto: Imagem;
-  /** A mesma foto sem o fundo: Lote e Oficina. */
-  fotoRecorte: Imagem;
-  /** A foto se desfazendo em poeira, no quadro de 16:11: Multiverso. */
-  fotoPoeira: Imagem;
+  /** O retrato do topo em cada universo, sem fundo. */
+  retratos: Record<TemaId, Imagem>;
   /** Selo sobre o retrato. */
   disponibilidade: string;
   /** Frase do rodapé. */

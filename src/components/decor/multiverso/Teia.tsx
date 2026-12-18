@@ -1,6 +1,6 @@
 /** Centro da teia: atrás da cabeça, para os fios puxarem o olhar ao rosto. */
-const CX = 462;
-const CY = 168;
+const CX = 478;
+const CY = 160;
 
 /** Fios que partem do centro, em graus; irregulares, como uma teia real. */
 const RAIOS = [

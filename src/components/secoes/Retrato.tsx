@@ -12,20 +12,21 @@ import { Imagem } from "../ui/Imagem";
 const px = (v: number) => `${((v / 640) * 100).toFixed(3)}%`;
 const py = (v: number) => `${((v / 440) * 100).toFixed(3)}%`;
 
-/** Onde o recorte (1000 x 1251) entra no desenho, pela largura. */
+/** Onde o recorte (1000 x 1250) entra no desenho, pela largura. */
 function encaixe(x: number, y: number, largura: number): CSSProperties {
   return {
     left: px(x),
     top: py(y),
     width: px(largura),
-    height: py(largura * 1.251),
+    height: py(largura * 1.25),
   };
 }
 
 /**
  * Retrato com o selo "Aberto a conversas". O enquadramento é o mesmo nos
- * quatro universos; a arte em volta é de cada um: calçadão, café com
- * leite, moldura de latão e, no Multiverso, a foto virando poeira na teia.
+ * quatro universos; o personagem e a arte em volta são de cada um:
+ * calçadão, café com leite, moldura de latão e, no Multiverso, o ombro
+ * virando poeira diante da teia.
  */
 export function Retrato({
   tema,
@@ -69,11 +70,11 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
         data-decor="sol"
         className="absolute -top-10 -right-[30px] size-[150px] rounded-full bg-(--sutil-sol)"
       />
-      <div className="absolute top-[12%] right-[30%] bottom-0 left-[10%] overflow-hidden rounded-t-[18px] border-[10px] border-b-0 border-white bg-white">
+      <div className="absolute top-[12%] right-[32%] bottom-0 left-[10%] overflow-hidden rounded-t-[18px] border-[10px] border-b-0 border-white bg-[linear-gradient(180deg,#bfe0f5,#5fa3cf)]">
         <Imagem
-          imagem={perfil.foto}
+          imagem={perfil.retratos.sutil}
           sizes="(min-width: 1024px) 330px, 60vw"
-          className="object-[center_22%]"
+          className="top-[4%]! object-top"
           prioridade
         />
       </div>
@@ -92,10 +93,10 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
       </div>
       <div
         className="absolute"
-        style={{ ...encaixe(46, 34, 372), clipPath: "inset(0 7.5% 0 7.5%)" }}
+        style={{ ...encaixe(66, 62, 332), clipPath: "inset(0 2.4% 0 2.4%)" }}
       >
         <Imagem
-          imagem={perfil.fotoRecorte}
+          imagem={perfil.retratos.lote}
           sizes="(min-width: 1024px) 330px, 60vw"
           prioridade
         />
@@ -121,9 +122,9 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
           className="absolute inset-0"
           style={{ clipPath: `polygon(${pontos.join(",")})` }}
         >
-          <div className="absolute" style={encaixe(148, 50, 362)}>
+          <div className="absolute" style={encaixe(166, 62, 308)}>
             <Imagem
-              imagem={perfil.fotoRecorte}
+              imagem={perfil.retratos.oficina}
               sizes="(min-width: 1024px) 320px, 58vw"
               prioridade
             />
@@ -137,7 +138,7 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
     <>
       <Teia className="absolute inset-0" />
       <Imagem
-        imagem={perfil.fotoPoeira}
+        imagem={perfil.retratos.multiverso}
         sizes="(min-width: 1024px) 560px, 100vw"
         prioridade
       />

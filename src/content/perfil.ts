@@ -19,20 +19,27 @@ export const perfil = {
     { icone: "olho", texto: "Olhar de quem gosta de arte" },
     { icone: "bandeira", texto: "Do problema à entrega" },
   ],
-  foto: {
-    src: "/images/fotoPerfil.jpg",
-    alt: "Kaio Cabral, de óculos e camisa azul-marinho, ao ar livre",
-    rotulo: "Retrato ilustrado",
-  },
-  fotoRecorte: {
-    src: "/images/kaio-recorte.webp",
-    alt: "Kaio Cabral, de óculos e camisa azul-marinho",
-    rotulo: "Retrato sem fundo",
-  },
-  fotoPoeira: {
-    src: "/images/kaio-poeira.webp",
-    alt: "Kaio Cabral, de óculos e camisa azul-marinho, com o ombro se desfazendo em poeira",
-    rotulo: "Retrato virando poeira",
+  retratos: {
+    sutil: {
+      src: "/images/topo-sutil.webp",
+      alt: "Retrato ilustrado de Kaio Cabral, de óculos e camisa de linho branca",
+      rotulo: "Retrato do Sutil",
+    },
+    lote: {
+      src: "/images/topo-lote.webp",
+      alt: "Retrato em gravura de Kaio Cabral como barista, com uma xícara de café na mão",
+      rotulo: "Retrato do Lote",
+    },
+    oficina: {
+      src: "/images/topo-oficina.webp",
+      alt: "Retrato pintado de Kaio Cabral como inventor, de jaqueta de couro e lenço mostarda",
+      rotulo: "Retrato da Oficina",
+    },
+    multiverso: {
+      src: "/images/topo-multiverso.webp",
+      alt: "Retrato de Kaio Cabral em traje tecnológico preto, com o ombro virando poeira",
+      rotulo: "Retrato do Multiverso",
+    },
   },
   disponibilidade: "Aberto a conversas",
   frase: "Software de ponta a ponta, do problema à entrega. São José, SC.",
