@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 export const TEMAS = ["sutil", "lote", "oficina", "multiverso"] as const;
 export type Tema = (typeof TEMAS)[number];
@@ -39,4 +39,9 @@ export async function esperarAnimacoes(page: Page) {
         .map((a) => a.finished.catch(() => undefined)),
     ),
   );
+}
+
+/** Toca com o dedo no celular e clica com o mouse no computador. */
+export function acionar(alvo: Locator, celular: boolean) {
+  return celular ? alvo.tap() : alvo.click();
 }

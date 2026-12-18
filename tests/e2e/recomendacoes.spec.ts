@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { TEMAS, abrirNoTema } from "./ajuda";
+import { TEMAS, abrirNoTema, acionar } from "./ajuda";
 
 for (const tema of TEMAS) {
   test.describe(`recomendações, canais e estudos no universo ${tema}`, () => {
@@ -65,28 +65,32 @@ test.describe("carrossel de recomendações", () => {
     await abrirNoTema(page, "sutil");
   });
 
-  test("os avatares trocam a recomendação", async ({ page }) => {
-    const secao = page.locator("#recomendacoes");
-    const dp = secao.getByRole("button", {
-      name: "Ver recomendação 1 de Defensoria Pública de SC",
-    });
-    const fl = secao.getByRole("button", {
-      name: "Ver recomendação 1 de Fivelabs",
-    });
-    await expect(dp).toHaveAttribute("aria-pressed", "true");
-    // O anel em volta da foto é um círculo, não uma oval.
-    const anel = (await dp.boundingBox())!;
-    expect(Math.abs(anel.width - anel.height)).toBeLessThan(1);
+  test(
+    "os avatares trocam a recomendação",
+    { tag: "@iphone" },
+    async ({ page, isMobile }) => {
+      const secao = page.locator("#recomendacoes");
+      const dp = secao.getByRole("button", {
+        name: "Ver recomendação 1 de Defensoria Pública de SC",
+      });
+      const fl = secao.getByRole("button", {
+        name: "Ver recomendação 1 de Fivelabs",
+      });
+      await expect(dp).toHaveAttribute("aria-pressed", "true");
+      // O anel em volta da foto é um círculo, não uma oval.
+      const anel = (await dp.boundingBox())!;
+      expect(Math.abs(anel.width - anel.height)).toBeLessThan(1);
 
-    // O mouse vira mãozinha: dá para ver que a foto é clicável.
-    await expect(fl).toHaveCSS("cursor", "pointer");
-    await fl.click();
-    await expect(fl).toHaveAttribute("aria-pressed", "true");
-    await expect(dp).toHaveAttribute("aria-pressed", "false");
-    await expect(secao.getByRole("figure")).toContainText("Thales Salazar");
-    // Sem setas nem pausa: só os cinco avatares.
-    await expect(secao.getByRole("button")).toHaveCount(5);
-  });
+      // O mouse vira mãozinha: dá para ver que a foto é clicável.
+      await expect(fl).toHaveCSS("cursor", "pointer");
+      await acionar(fl, isMobile);
+      await expect(fl).toHaveAttribute("aria-pressed", "true");
+      await expect(dp).toHaveAttribute("aria-pressed", "false");
+      await expect(secao.getByRole("figure")).toContainText("Thales Salazar");
+      // Sem setas nem pausa: só os cinco avatares.
+      await expect(secao.getByRole("button")).toHaveCount(5);
+    },
+  );
 });
 
 /** Qual item o carrossel mostra, a partir de 0. */
@@ -106,31 +110,32 @@ test.describe("troca automática", () => {
     ["recomendações", "#recomendacoes", 5],
     ["projetos", "#projetos", 3],
   ] as const) {
-    test(`${nome}: quando a barrinha acaba, passa para o próximo`, async ({
-      page,
-      isMobile,
-    }) => {
-      test.skip(
-        id === "#projetos" && !isMobile,
-        "no computador os três projetos já aparecem juntos",
-      );
-      await abrirNoTema(page, "sutil");
-      const barra = page.locator(id).getByTestId("barra");
-      const estado = () =>
-        barra.evaluate((el) => el.getAnimations()[0]?.playState);
+    test(
+      `${nome}: quando a barrinha acaba, passa para o próximo`,
+      { tag: "@iphone" },
+      async ({ page, isMobile }) => {
+        test.skip(
+          id === "#projetos" && !isMobile,
+          "no computador os três projetos já aparecem juntos",
+        );
+        await abrirNoTema(page, "sutil");
+        const barra = page.locator(id).getByTestId("barra");
+        const estado = () =>
+          barra.evaluate((el) => el.getAnimations()[0]?.playState);
 
-      // Fora da tela, o tempo não corre.
-      expect(await estado()).toBe("paused");
-      await barra.evaluate((el) => el.scrollIntoView({ block: "center" }));
-      await expect.poll(estado).toBe("running");
-
-      // Ao acabar, passa para o próximo e recomeça; do último, volta ao 1º.
-      for (let i = 1; i <= total; i++) {
-        await barra.evaluate((el) => el.getAnimations()[0]!.finish());
-        await expect.poll(() => itemAtual(page, id)).toBe(i % total);
+        // Fora da tela, o tempo não corre.
+        expect(await estado()).toBe("paused");
+        await barra.evaluate((el) => el.scrollIntoView({ block: "center" }));
         await expect.poll(estado).toBe("running");
-      }
-    });
+
+        // Ao acabar, passa para o próximo e recomeça; do último, volta ao 1º.
+        for (let i = 1; i <= total; i++) {
+          await barra.evaluate((el) => el.getAnimations()[0]!.finish());
+          await expect.poll(() => itemAtual(page, id)).toBe(i % total);
+          await expect.poll(estado).toBe("running");
+        }
+      },
+    );
   }
 
   test("o foco do teclado num avatar para o tempo", async ({ page }) => {
@@ -147,20 +152,21 @@ test.describe("troca automática", () => {
     await expect.poll(estado).toBe("paused");
   });
 
-  test("os projetos trocam sozinhos, sem ninguém tocar", async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(!isMobile, "só no celular");
-    await abrirNoTema(page, "sutil");
-    const atual = () => itemAtual(page, "#projetos");
-    await page
-      .locator("#projetos")
-      .getByTestId("barra")
-      .evaluate((el) => el.scrollIntoView({ block: "center" }));
-    expect(await atual()).toBe(0);
-    await expect.poll(atual, { timeout: 12_000 }).toBe(1);
-  });
+  test(
+    "os projetos trocam sozinhos, sem ninguém tocar",
+    { tag: "@iphone" },
+    async ({ page, isMobile }) => {
+      test.skip(!isMobile, "só no celular");
+      await abrirNoTema(page, "sutil");
+      const atual = () => itemAtual(page, "#projetos");
+      await page
+        .locator("#projetos")
+        .getByTestId("barra")
+        .evaluate((el) => el.scrollIntoView({ block: "center" }));
+      expect(await atual()).toBe(0);
+      await expect.poll(atual, { timeout: 12_000 }).toBe(1);
+    },
+  );
 
   test("a altura da seção não muda de uma recomendação para outra", async ({
     page,

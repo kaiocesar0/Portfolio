@@ -22,16 +22,20 @@ for (const tema of TEMAS) {
       );
     });
 
-    test('"Mais detalhes" abre e fecha o card', async ({ page }) => {
-      const card = page.locator("#experiencia details").nth(1);
-      const resumo = card.getByText("Comecei na operação");
-      await expect(resumo).toBeHidden();
-      await card.locator("summary").click();
-      await expect(card).toHaveAttribute("open", "");
-      await expect(resumo).toBeVisible();
-      await card.locator("summary").click();
-      await expect(card).not.toHaveAttribute("open", "");
-    });
+    test(
+      '"Mais detalhes" abre e fecha o card',
+      { tag: "@iphone" },
+      async ({ page }) => {
+        const card = page.locator("#experiencia details").nth(1);
+        const resumo = card.getByText("Comecei na operação");
+        await expect(resumo).toBeHidden();
+        await card.locator("summary").click();
+        await expect(card).toHaveAttribute("open", "");
+        await expect(resumo).toBeVisible();
+        await card.locator("summary").click();
+        await expect(card).not.toHaveAttribute("open", "");
+      },
+    );
 
     test("abre pelo teclado", async ({ page }) => {
       const card = page.locator("#experiencia details").nth(2);
