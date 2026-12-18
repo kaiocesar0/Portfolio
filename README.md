@@ -76,7 +76,7 @@ Todo o texto está em arquivos TypeScript tipados em [`src/content/`](src/conten
 | Arquivo            | O que tem                                                                |
 | ------------------ | ------------------------------------------------------------------------ |
 | `perfil.ts`        | Nome, cargo, texto do topo, princípios, foto, links e os números do topo |
-| `trajetoria.ts`    | Marcos da linha do tempo, de 2018 a hoje                                 |
+| `trajetoria.ts`    | Marcos da linha do tempo, de 2022 a hoje                                 |
 | `experiencias.ts`  | Experiências com resumo, itens e tecnologias                             |
 | `organizacoes.ts`  | Empresas (nome, sigla e cor do selo)                                     |
 | `readme.ts`        | O cartão README, a stack e o link do currículo                           |

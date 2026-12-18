@@ -168,6 +168,29 @@ test.describe("trocar universo", () => {
   );
 
   test(
+    "no iPhone, tocar num universo troca mesmo sem o link ganhar foco",
+    { tag: "@iphone" },
+    async ({ page }) => {
+      await abrirNoTema(page, "sutil");
+      const botao = page.getByRole("button", { name: /^Trocar universo/ });
+      await botao.click();
+      const painel = page.getByRole("navigation", { name: "Universos" });
+      await expect(painel.locator("a:focus")).toHaveCount(1);
+      // O Safari do iOS não dá foco ao link tocado: o foco só se perde, antes
+      // do clique. A lista precisa continuar aberta para o clique valer.
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+      await expect(painel).toBeVisible();
+      await painel
+        .getByRole("link", { name: /Multiverso/ })
+        .click({ timeout: 5000 });
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "multiverso",
+      );
+    },
+  );
+
+  test(
     "depois do link /?universo=, a troca pelo botão não é desfeita",
     { tag: "@iphone" },
     async ({ page }) => {

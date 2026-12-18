@@ -7,7 +7,7 @@ export const perfil = {
   cargo:
     "Dev Full Stack e Assessor de Tecnologia na Defensoria Pública de Santa Catarina.",
   texto:
-    "Comecei como jovem aprendiz, passei por suporte e QA e hoje construo o Design System e os sistemas da Defensoria. Escrevo a spec, registro as decisões e entrego coisas que as pessoas usam.",
+    "Comecei no suporte, passei por QA e hoje construo o Design System e os sistemas da Defensoria. Escrevo a spec, registro as decisões e entrego coisas que as pessoas usam.",
   pilulas: [
     { icone: "local", texto: "São José, SC" },
     { icone: "maleta", texto: "Full Stack" },

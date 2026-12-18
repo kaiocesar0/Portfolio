@@ -100,8 +100,12 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
     }
   }
 
+  // Fecha quando o foco vai para outro ponto da página (Tab). Sem destino, o
+  // foco só se perdeu: é o que o Safari do iOS faz ao tocar num link, e fechar
+  // ali sumiria com a lista antes do clique. O toque fora é tratado acima.
   function aoSairDoFoco(e: FocusEvent) {
-    if (aberto && !raiz.current?.contains(e.relatedTarget as Node | null)) {
+    const destino = e.relatedTarget as Node | null;
+    if (aberto && destino && !raiz.current?.contains(destino)) {
       setAberto(false);
     }
   }
