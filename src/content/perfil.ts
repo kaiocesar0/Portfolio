@@ -41,7 +41,7 @@ export const perfil = {
       rotulo: "Retrato do Multiverso",
     },
   },
-  disponibilidade: "Aberto a conversas",
+  disponibilidade: "Sempre pronto",
   frase: "Software de ponta a ponta, do problema à entrega. São José, SC.",
   local: "São José",
   links: {
