@@ -16,10 +16,10 @@ const origemPendente = { pendente: "instituição · ano" };
 
 export const certificados: readonly Certificado[] = [
   { nome: "Desenvolvimento Web Full Stack", origem: "curso.dev · 2026" },
-  { nome: "JavaScript e HTML: lógica de programação", origem: origemPendente },
+  { nome: "JavaScript e HTML: lógica de programação", origem: "Alura · 2024" },
   {
     nome: "PHP: conceitos, lidando com dados, loops e mais",
-    origem: origemPendente,
+    origem: "Alura · 2024",
   },
   { nome: "Fundamentos de Python 3 · Mundo 01", origem: origemPendente },
   { nome: "Algoritmo", origem: origemPendente },

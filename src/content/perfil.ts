@@ -1,4 +1,4 @@
-import { TOTAL_RECOMENDACOES } from "./recomendacoes";
+import { recomendacoes } from "./recomendacoes";
 import type { Numero, Perfil } from "./types";
 
 export const perfil = {
@@ -55,7 +55,7 @@ export const perfil = {
   },
 } as const satisfies Perfil;
 
-/** Números do topo. O de recomendações espera as recomendações reais. */
+/** Números do topo. */
 export const numeros: readonly Numero[] = [
   {
     valor: "4+",
@@ -76,10 +76,7 @@ export const numeros: readonly Numero[] = [
     ornamento: "azulejo",
   },
   {
-    valor:
-      TOTAL_RECOMENDACOES === null
-        ? { pendente: "Nº" }
-        : String(TOTAL_RECOMENDACOES),
+    valor: String(recomendacoes.length),
     rotulo: "recomendações",
     ancora: "recomendacoes",
     ornamento: "arcos",

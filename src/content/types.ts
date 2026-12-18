@@ -121,10 +121,10 @@ export type Projeto = {
 
 export type Recomendacao = {
   empresa: Organizacao;
-  texto: TextoComPendencia;
-  nome: TalvezPendente<string>;
-  /** Cargo · empresa · data · relação. */
-  detalhe: TalvezPendente<string>;
+  texto: string;
+  nome: string;
+  /** Cargo · relação · data. */
+  detalhe: string;
   foto: string | null;
 };
 

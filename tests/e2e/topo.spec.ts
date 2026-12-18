@@ -53,10 +53,9 @@ for (const tema of TEMAS) {
       await expect(
         numeros.getByRole("link", { name: /4\+ anos em tecnologia/ }),
       ).toHaveAttribute("href", "#experiencia");
-      // Sem número real de recomendações ainda: espaço reservado visível.
       await expect(
-        numeros.getByRole("link", { name: /recomendações/ }).locator("mark"),
-      ).toHaveText("[Nº]");
+        numeros.getByRole("link", { name: /5 recomendações/ }),
+      ).toHaveAttribute("href", "#recomendacoes");
     });
 
     test("números ficam em duas colunas, inclusive no celular", async ({

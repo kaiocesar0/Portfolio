@@ -7,9 +7,7 @@ for (const tema of TEMAS) {
       await abrirNoTema(page, tema);
     });
 
-    test("recomendações por empresa, com espaços reservados", async ({
-      page,
-    }) => {
+    test("recomendações reais, por empresa", async ({ page }) => {
       const secao = page.locator("#recomendacoes");
       await expect(
         secao.getByRole("heading", {
@@ -19,8 +17,12 @@ for (const tema of TEMAS) {
       await expect(
         secao.getByRole("link", { name: /Ver todas no LinkedIn/ }),
       ).toHaveAttribute("href", "https://www.linkedin.com/in/kaioc");
-      await expect(secao.getByText("[Nº]").first()).toBeVisible();
-      await expect(secao.getByText(/\[Cole aqui o texto/)).toBeVisible();
+      await expect(secao.getByText("4 pessoas recomendam")).toBeVisible();
+      await expect(secao.getByRole("blockquote")).toContainText(
+        "postura de dono",
+      );
+      await expect(secao.getByRole("figure")).toContainText("Conan Torres");
+      await expect(secao.locator("mark")).toHaveCount(0);
       await expect(
         secao.getByRole("group", { name: "Defensoria Pública de SC" }),
       ).toBeVisible();
@@ -69,15 +71,17 @@ test.describe("carrossel de recomendações", () => {
     });
     const contador = secao.getByTestId("contador");
     await expect(dp).toHaveAttribute("aria-pressed", "true");
-    await expect(contador).toHaveText(/^1 \//);
+    await expect(contador).toHaveText("1 / 5");
 
     await fl.click();
     await expect(fl).toHaveAttribute("aria-pressed", "true");
     await expect(dp).toHaveAttribute("aria-pressed", "false");
-    await expect(contador).toHaveText(/^2 \//);
+    await expect(contador).toHaveText("3 / 5");
+
+    await expect(secao.getByRole("figure")).toContainText("Thales Salazar");
 
     await secao.getByRole("button", { name: "Próxima recomendação" }).click();
-    await expect(dp).toHaveAttribute("aria-pressed", "true");
+    await expect(contador).toHaveText("4 / 5");
     await secao.getByRole("button", { name: "Recomendação anterior" }).click();
     await expect(fl).toHaveAttribute("aria-pressed", "true");
   });

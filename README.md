@@ -43,7 +43,7 @@ Para ver um universo direto: http://localhost:3000/?universo=lote (ou `sutil`, `
 
 ### Testes
 
-- **Vitest** (`tests/unit`): conteúdo (sem telefone, links válidos, imagens que existem, números do topo batendo com as listas, recomendações reservadas), registro de temas, cookie, arquivos do kit da marca iguais aos originais, contraste dos pares de cor de cada tema (lidos do `tokens.css`), proxy, robots e sitemap.
+- **Vitest** (`tests/unit`): conteúdo (sem telefone, links válidos, imagens que existem, números do topo batendo com as listas), registro de temas, cookie, arquivos do kit da marca iguais aos originais, contraste dos pares de cor de cada tema (lidos do `tokens.css`), proxy, robots e sitemap.
 - **Playwright** (`tests/e2e`), em 1440 px e 390 px:
   - Para cada universo: ordem das seções, axe sem violações sérias, alvos de toque de pelo menos 44 px, sem rolagem horizontal, sem telefone e espaços reservados visíveis.
   - Marca: favicon, ícone da Apple e manifest do universo ativo; `/favicon.ico` igual ao do kit.
@@ -78,7 +78,7 @@ Todo o texto está em arquivos TypeScript tipados em [`src/content/`](src/conten
 | `organizacoes.ts`  | Empresas (nome, sigla e cor do selo)                                     |
 | `readme.ts`        | O cartão README, a stack e o link do currículo                           |
 | `projetos.ts`      | Os projetos, os prints e o número de pessoas da Confraria                |
-| `recomendacoes.ts` | Recomendações do LinkedIn e o total                                      |
+| `recomendacoes.ts` | Recomendações do LinkedIn                                                |
 | `canais.ts`        | Canais que me formaram                                                   |
 | `estudos.ts`       | "Como estou estudando" e os certificados                                 |
 | `secoes.ts`        | Ícones do dock e o texto da seção de universos                           |
@@ -92,7 +92,7 @@ curriculo: { pendente: "PDF do currículo" },
 curriculo: { rotulo: "Meu currículo em PDF", href: "/curriculo.pdf" },
 ```
 
-**Recomendações.** Cada item de `recomendacoes` tem empresa, texto, nome, detalhe e foto; os avatares são agrupados por empresa na ordem da lista. Quando estiverem todas, troque `TOTAL_RECOMENDACOES = null` pelo número: ele aparece no topo e no contador.
+**Recomendações.** Cada item de `recomendacoes` tem empresa, texto, nome, detalhe e foto; os avatares são agrupados por empresa na ordem da lista. O número do topo, o contador e o "pessoas recomendam" saem da lista. Nas longas, use só frases originais e marque o corte com "[…]".
 
 **Telefone:** não publique. Um teste falha se aparecer um número com cara de telefone ou um link `tel:`.
 

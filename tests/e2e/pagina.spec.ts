@@ -53,7 +53,6 @@ for (const tema of TEMAS) {
 
     test("o que falta aparece como espaço reservado", async ({ page }) => {
       for (const texto of [
-        "[Nº]",
         "[o que está estudando]",
         "[hobby]",
         "[PDF do currículo]",

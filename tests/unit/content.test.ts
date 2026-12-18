@@ -107,9 +107,9 @@ describe("topo", () => {
     expect(n?.valor).toBe(String(projetos.length));
   });
 
-  it("recomendações ficam pendentes até haver recomendações reais", () => {
+  it("o número de recomendações bate com a lista", () => {
     const rec = numeros.find((n) => n.rotulo === "recomendações");
-    expect(rec?.valor).toEqual({ pendente: "Nº" });
+    expect(rec?.valor).toBe(String(recomendacoes.length));
   });
 });
 
@@ -162,15 +162,6 @@ describe("projetos", () => {
 });
 
 describe("conteúdo que ainda não chegou fica reservado", () => {
-  it("recomendações não têm texto, nome nem cargo inventados", () => {
-    expect(recomendacoes.length).toBeGreaterThan(0);
-    for (const r of recomendacoes) {
-      expect(r.texto.every((p) => typeof p !== "string")).toBe(true);
-      expect(r.nome).toHaveProperty("pendente");
-      expect(r.detalhe).toHaveProperty("pendente");
-    }
-  });
-
   it("agrupa as recomendações por Defensoria e Fivelabs", () => {
     expect([...new Set(recomendacoes.map((r) => r.empresa.nome))]).toEqual([
       "Defensoria Pública de SC",

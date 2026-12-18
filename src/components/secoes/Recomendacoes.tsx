@@ -2,13 +2,11 @@
 
 import { useId, useState } from "react";
 import { perfil } from "@/content/perfil";
-import { TOTAL_RECOMENDACOES, recomendacoes } from "@/content/recomendacoes";
+import { PESSOAS_QUE_RECOMENDAM, recomendacoes } from "@/content/recomendacoes";
 import type { Organizacao, Recomendacao } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { LinkExterno } from "../LinkExterno";
-import { TextoRico } from "../TextoRico";
 import { Icone } from "../ui/Icone";
-import { Pendente, Talvez } from "../ui/Pendente";
 import { Sigla } from "../ui/Sigla";
 
 type Grupo = {
@@ -33,15 +31,6 @@ function agrupar(lista: readonly Recomendacao[]): Grupo[] {
 }
 
 const GRUPOS = agrupar(recomendacoes);
-
-/** O total, ou o espaço reservado enquanto não há recomendações reais. */
-function Total() {
-  return TOTAL_RECOMENDACOES === null ? (
-    <Pendente texto="Nº" />
-  ) : (
-    <>{TOTAL_RECOMENDACOES}</>
-  );
-}
 
 /**
  * Recomendações do LinkedIn: avatares agrupados por empresa à esquerda e a
@@ -77,7 +66,7 @@ export function Recomendacoes() {
       <div className="grid items-start gap-8 md:grid-cols-[300px_minmax(0,1fr)] md:gap-12">
         <div className="flex flex-col gap-[22px] rounded-[18px] border border-linha bg-superficie p-[22px]">
           <span className="font-mono text-[13px] text-texto-2">
-            <Total /> pessoas recomendam
+            {PESSOAS_QUE_RECOMENDAM} pessoas recomendam
           </span>
           {GRUPOS.map((g) => (
             <Empresa
@@ -101,16 +90,14 @@ export function Recomendacoes() {
             className="motion-safe:animate-[aparecer_320ms_ease-out_both]"
           >
             <blockquote className="m-0 text-[clamp(19px,1.9vw,24px)] leading-relaxed">
-              <TextoRico texto={rec.texto} />
+              {rec.texto}
             </blockquote>
             <figcaption className="mt-7 flex items-center gap-3.5 border-t border-linha pt-5">
               <Foto recomendacao={rec} tamanho="size-[52px]" />
               <span className="flex min-w-0 flex-col gap-0.5">
-                <strong>
-                  <Talvez valor={rec.nome}>{(n) => n}</Talvez>
-                </strong>
+                <strong>{rec.nome}</strong>
                 <span className="font-mono text-[12.5px] text-texto-2">
-                  <Talvez valor={rec.detalhe}>{(d) => d}</Talvez>
+                  {rec.detalhe}
                 </span>
               </span>
             </figcaption>
@@ -126,9 +113,7 @@ export function Recomendacoes() {
               data-testid="contador"
               className="ml-2 font-mono text-[12.5px] text-texto-2"
             >
-              {atual + 1} /{" "}
-              {/* As setas percorrem a lista: o contador conta a lista. */}
-              {TOTAL_RECOMENDACOES === null ? <Pendente texto="Nº" /> : total}
+              {atual + 1} / {total}
             </span>
           </div>
         </figure>
@@ -166,16 +151,18 @@ function Empresa({
             <button
               key={indice}
               type="button"
-              aria-label={`Ver recomendação ${n + 1} de ${grupo.empresa.nome}`}
               aria-pressed={ativo}
               onClick={() => ir(indice)}
               className={cn(
-                "rounded-full border-2 p-0 transition-[box-shadow,border-color] motion-reduce:transition-none",
+                "relative rounded-full border-2 p-0 transition-[box-shadow,border-color] motion-reduce:transition-none",
                 ativo
                   ? "border-destaque shadow-[0_0_0_3px_color-mix(in_srgb,var(--c-destaque)_33%,transparent)]"
                   : "border-linha hover:border-texto-2",
               )}
             >
+              <span className="sr-only">
+                {`Ver recomendação ${n + 1} de ${grupo.empresa.nome}, por ${recomendacao.nome}`}
+              </span>
               <Foto recomendacao={recomendacao} tamanho="size-10" />
             </button>
           );
@@ -185,7 +172,7 @@ function Empresa({
   );
 }
 
-/** Foto de quem recomenda; sem ela, as iniciais ou um "?" no lugar. */
+/** Foto de quem recomenda; sem ela, as iniciais. */
 function Foto({
   recomendacao: r,
   tamanho,
@@ -193,14 +180,8 @@ function Foto({
   recomendacao: Recomendacao;
   tamanho: string;
 }) {
-  const iniciais =
-    typeof r.nome === "string"
-      ? r.nome
-          .split(" ")
-          .map((p) => p[0])
-          .slice(0, 2)
-          .join("")
-      : "?";
+  const partes = r.nome.split(" ");
+  const iniciais = `${partes[0]![0]}${partes.at(-1)![0]}`;
   return (
     <span
       aria-hidden="true"
