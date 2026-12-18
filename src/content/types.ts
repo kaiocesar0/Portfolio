@@ -12,10 +12,12 @@ export type Link = {
   href: string;
 };
 
-/** Nome dos ícones de traço usados no conteúdo (ver components/ui/Icone). */
+/** Ícones de traço dos designs (ver components/ui/Icone). */
 export type NomeIcone =
   | "local"
   | "maleta"
+  | "experiencia"
+  | "grade"
   | "medalha"
   | "documento"
   | "check"
@@ -23,7 +25,12 @@ export type NomeIcone =
   | "bandeira"
   | "casa"
   | "livro"
-  | "balao";
+  | "balao"
+  | "copiar"
+  | "externo"
+  | "seta-baixo"
+  | "seta"
+  | "play";
 
 export type Proporcao = "16/10" | "4/3" | "16/7" | "4/5";
 

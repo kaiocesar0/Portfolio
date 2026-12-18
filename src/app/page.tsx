@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { TrocarUniverso } from "@/components/TrocarUniverso";
+import { Dock } from "@/components/dock/Dock";
 import { Logo } from "@/components/marca/Logo";
+import { Contato } from "@/components/secoes/Contato";
+import { Rodape } from "@/components/secoes/Rodape";
 import { perfil } from "@/content";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
 import { pastaDosIcones, registro } from "@/themes/registry";
@@ -70,6 +74,7 @@ const pessoa = {
 };
 
 export default async function Home() {
+  const tema = await lerTema();
   return (
     <>
       <script
@@ -78,13 +83,19 @@ export default async function Home() {
           __html: JSON.stringify(pessoa).replace(/</g, "\\u003c"),
         }}
       />
-      {/* As seções da v2 entram nas próximas etapas. */}
-      <main id="topo" className="mx-auto max-w-[1240px] px-8 py-16">
-        <Logo tamanho={64} className="text-texto" />
-        <h1 className="mt-6 titulo text-[clamp(52px,6.2vw,84px)] leading-[.96]">
-          {perfil.nome}
-        </h1>
+      <Dock />
+      {/* As seções do meio entram nas próximas etapas. */}
+      <main>
+        <section id="topo" className="mx-auto max-w-[1240px] px-8 py-16">
+          <Logo tamanho={64} className="text-texto" />
+          <h1 className="mt-6 titulo text-[clamp(52px,6.2vw,84px)] leading-[.96]">
+            {perfil.nome}
+          </h1>
+        </section>
+        {tema === "sutil" && <Contato />}
       </main>
+      <Rodape tema={tema} />
+      <TrocarUniverso tema={tema} />
     </>
   );
 }

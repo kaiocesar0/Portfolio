@@ -17,9 +17,9 @@ export type SecaoId = keyof typeof SECOES;
 export const navegacao: ReadonlyArray<{
   id: SecaoId;
   rotulo: string;
-  icone: NomeIcone | "grade";
+  icone: NomeIcone;
 }> = [
-  { id: "experiencia", rotulo: "Experiência", icone: "maleta" },
+  { id: "experiencia", rotulo: "Experiência", icone: "experiencia" },
   { id: "projetos", rotulo: "Projetos", icone: "grade" },
   { id: "recomendacoes", rotulo: "Recomendações", icone: "balao" },
   { id: "certificados", rotulo: "Certificados", icone: "medalha" },
