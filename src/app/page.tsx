@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TrocarUniverso } from "@/components/TrocarUniverso";
 import { Dock } from "@/components/dock/Dock";
+import { Paleta } from "@/components/dock/Paleta";
 import { Canais } from "@/components/secoes/Canais";
 import { Contato } from "@/components/secoes/Contato";
 import { Estudos } from "@/components/secoes/Estudos";
@@ -91,7 +92,7 @@ export default async function Home() {
           __html: JSON.stringify(pessoa).replace(/</g, "\\u003c"),
         }}
       />
-      <Dock />
+      <Dock atalho={<Paleta tema={tema} />} />
       <main>
         <Topo tema={tema} />
         <Trajetoria />

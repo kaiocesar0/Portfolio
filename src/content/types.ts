@@ -30,7 +30,8 @@ export type NomeIcone =
   | "externo"
   | "seta-baixo"
   | "seta"
-  | "play";
+  | "play"
+  | "busca";
 
 export type Imagem = {
   /** Caminho em /public. `null` mostra o espaço reservado. */

@@ -33,7 +33,7 @@ export function Canais() {
 
 function Cartao({ canal: c }: { canal: Canal }) {
   return (
-    <article className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-[18px] border border-linha bg-superficie p-3.5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5">
+    <article className="grid grid-cols-1 items-center gap-4 rounded-[18px] border border-linha bg-superficie p-3.5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5">
       <div
         aria-hidden="true"
         className="flex aspect-video items-center justify-center rounded-xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--c-destaque)_27%,transparent),var(--c-fundo))] text-texto"

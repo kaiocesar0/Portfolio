@@ -67,6 +67,11 @@
     outline-offset: 3px;
   }
 
+  /* Seções recebem foco ao chegar pela paleta; o contorno fica nos controles. */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+
   summary {
     list-style: none;
     cursor: pointer;

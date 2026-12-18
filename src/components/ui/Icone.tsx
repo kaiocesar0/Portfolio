@@ -63,6 +63,12 @@ const desenhos: Record<NomeIcone, ReactNode> = {
   externo: <path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" />,
   "seta-baixo": <path d="M10 4v12M5 11l5 5 5-5" />,
   seta: <path d="M3 10h13M11 5l5 5-5 5" />,
+  busca: (
+    <>
+      <circle cx="9" cy="9" r="5.5" />
+      <path d="M13 13l4 4" />
+    </>
+  ),
   play: (
     <>
       <rect x="2" y="4" width="16" height="12" rx="3" />

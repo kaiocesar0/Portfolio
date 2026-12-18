@@ -1,5 +1,6 @@
 import { perfil } from "@/content";
 import { IgrejinhaSilhueta } from "../decor/Igrejinha";
+import { BotaoCopiar } from "../ui/BotaoCopiar";
 
 /**
  * Contato do Sutil: a seção laranja do café, com a igrejinha ao fundo.
@@ -27,6 +28,13 @@ export function Contato() {
         >
           {email.endereco}
         </a>
+        <BotaoCopiar
+          texto={email.endereco}
+          iconeAntes
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-current bg-transparent px-5 font-bold text-inherit"
+        >
+          Copiar e-mail
+        </BotaoCopiar>
       </div>
     </section>
   );
