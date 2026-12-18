@@ -9,7 +9,7 @@ Portfólio pessoal de dev full stack: quem eu sou, onde trabalhei, o que constru
 | **Oficina**        | Azul-petróleo escuro, latão e serifa                                                             |
 | **Multiverso**     | Noite urbana com cores desalinhadas                                                              |
 
-O visitante troca de universo pelo botão fixo "Trocar universo", pelos quadros da seção "4 universos, pensados por mim." ou pela paleta ⌘K. A escolha fica num cookie lido no servidor, então a página já chega no tema certo, sem piscar.
+O visitante troca de universo pelo botão fixo "Trocar universo" (no celular, só o ícone do universo atual, que abre os outros três), pelos quadros da seção "4 universos, pensados por mim." ou pela paleta ⌘K. A escolha fica num cookie lido no servidor, então a página já chega no tema certo, sem piscar.
 
 A especificação e os protótipos de referência estão em [`portfolio-v2/`](portfolio-v2/) (`SPEC-v2.md`, `design/` e o kit da marca em `marca/`).
 

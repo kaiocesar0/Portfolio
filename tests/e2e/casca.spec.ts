@@ -96,26 +96,36 @@ for (const tema of TEMAS) {
 }
 
 test.describe("trocar universo", () => {
-  test("botão com os 4 avatares; o atual marcado", async ({ page }) => {
+  test("botão com os avatares; no celular, só o atual", async ({
+    page,
+    isMobile,
+  }) => {
     await abrirNoTema(page, "lote");
     const botao = page.getByRole("button", {
       name: "Trocar universo. Atual: Lote de café",
     });
     await expect(botao).toBeVisible();
-    await expect(botao.locator("[data-avatar]")).toHaveCount(4);
+    await expect(
+      botao.locator("[data-avatar]").filter({ visible: true }),
+    ).toHaveCount(isMobile ? 1 : 4);
     await expect(botao.locator('[data-avatar="lote"]')).toHaveAttribute(
       "data-atual",
       "true",
     );
   });
 
-  test("abre o painel, Esc fecha e devolve o foco", async ({ page }) => {
+  test("abre o painel, Esc fecha e devolve o foco", async ({
+    page,
+    isMobile,
+  }) => {
     await abrirNoTema(page, "sutil");
     const botao = page.getByRole("button", { name: /^Trocar universo/ });
     await botao.click();
     const painel = page.getByRole("navigation", { name: "Universos" });
     await expect(painel).toBeVisible();
-    await expect(painel.getByRole("link")).toHaveCount(4);
+    // No celular o atual já é o próprio botão: a lista traz os outros três.
+    await expect(painel.getByRole("link")).toHaveCount(isMobile ? 3 : 4);
+    await expect(painel.locator("a:focus")).toHaveCount(1);
     await page.keyboard.press("Escape");
     await expect(painel).toBeHidden();
     await expect(botao).toBeFocused();
@@ -155,6 +165,27 @@ test.describe("trocar universo", () => {
       "multiverso",
     );
   });
+
+  for (const tema of TEMAS) {
+    test(`no celular não cobre os botões do topo (${tema})`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(!isMobile, "só no celular");
+      await abrirNoTema(page, tema);
+      const botao = page.getByRole("button", { name: /^Trocar universo/ });
+      const fixo = (await botao.boundingBox())!;
+      expect(fixo.width).toBeLessThanOrEqual(48);
+      const topo = page.locator("#topo");
+      for (const acao of [
+        topo.getByRole("link", { name: "Ver recomendações" }),
+        topo.getByRole("button", { name: /Copiar e-mail/ }),
+      ]) {
+        const caixa = (await acao.boundingBox())!;
+        expect(caixa.x + caixa.width).toBeLessThanOrEqual(fixo.x);
+      }
+    });
+  }
 
   test("aviso da primeira visita aparece uma vez só", async ({ page }) => {
     await page.goto("/");
