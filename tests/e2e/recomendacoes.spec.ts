@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { TEMAS, abrirNoTema } from "./ajuda";
 
 for (const tema of TEMAS) {
@@ -65,7 +65,7 @@ test.describe("carrossel de recomendações", () => {
     await abrirNoTema(page, "sutil");
   });
 
-  test("avatares e setas trocam a recomendação", async ({ page }) => {
+  test("os avatares trocam a recomendação", async ({ page }) => {
     const secao = page.locator("#recomendacoes");
     const dp = secao.getByRole("button", {
       name: "Ver recomendação 1 de Defensoria Pública de SC",
@@ -73,9 +73,7 @@ test.describe("carrossel de recomendações", () => {
     const fl = secao.getByRole("button", {
       name: "Ver recomendação 1 de Fivelabs",
     });
-    const contador = secao.getByTestId("contador");
     await expect(dp).toHaveAttribute("aria-pressed", "true");
-    await expect(contador).toHaveText("1 / 5");
     // O anel em volta da foto é um círculo, não uma oval.
     const anel = (await dp.boundingBox())!;
     expect(Math.abs(anel.width - anel.height)).toBeLessThan(1);
@@ -83,23 +81,30 @@ test.describe("carrossel de recomendações", () => {
     await fl.click();
     await expect(fl).toHaveAttribute("aria-pressed", "true");
     await expect(dp).toHaveAttribute("aria-pressed", "false");
-    await expect(contador).toHaveText("3 / 5");
-
     await expect(secao.getByRole("figure")).toContainText("Thales Salazar");
-
-    await secao.getByRole("button", { name: "Próxima recomendação" }).click();
-    await expect(contador).toHaveText("4 / 5");
-    await secao.getByRole("button", { name: "Recomendação anterior" }).click();
-    await expect(fl).toHaveAttribute("aria-pressed", "true");
+    // Sem setas nem pausa: só os cinco avatares.
+    await expect(secao.getByRole("button")).toHaveCount(5);
   });
 });
+
+/** Qual item o carrossel mostra, a partir de 0. */
+function itemAtual(page: Page, id: "#recomendacoes" | "#projetos") {
+  const secao = page.locator(id);
+  return id === "#projetos"
+    ? secao.getByTestId("trilho").getAttribute("data-atual").then(Number)
+    : secao
+        .getByRole("button")
+        .evaluateAll((bs) =>
+          bs.findIndex((b) => b.getAttribute("aria-pressed") === "true"),
+        );
+}
 
 test.describe("troca automática", () => {
   for (const [nome, id, total] of [
     ["recomendações", "#recomendacoes", 5],
     ["projetos", "#projetos", 3],
   ] as const) {
-    test(`${nome}: a barrinha enche e troca; dá para pausar`, async ({
+    test(`${nome}: quando a barrinha acaba, passa para o próximo`, async ({
       page,
       isMobile,
     }) => {
@@ -108,32 +113,37 @@ test.describe("troca automática", () => {
         "no computador os três projetos já aparecem juntos",
       );
       await abrirNoTema(page, "sutil");
-      const secao = page.locator(id);
-      const barra = secao.getByTestId("barra");
-      const contador = secao.getByTestId("contador");
+      const barra = page.locator(id).getByTestId("barra");
       const estado = () =>
         barra.evaluate((el) => el.getAnimations()[0]?.playState);
 
       // Fora da tela, o tempo não corre.
       expect(await estado()).toBe("paused");
-      await contador.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await barra.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await expect.poll(estado).toBe("running");
 
-      // Ao encher, passa para o próximo e recomeça; do último, volta ao 1.
-      for (let i = 2; i <= total + 1; i++) {
+      // Ao acabar, passa para o próximo e recomeça; do último, volta ao 1º.
+      for (let i = 1; i <= total; i++) {
         await barra.evaluate((el) => el.getAnimations()[0]!.finish());
-        await expect(contador).toHaveText(
-          `${((i - 1) % total) + 1} / ${total}`,
-        );
+        await expect.poll(() => itemAtual(page, id)).toBe(i % total);
         await expect.poll(estado).toBe("running");
       }
-
-      await secao.getByRole("button", { name: "Pausar a troca" }).click();
-      await expect.poll(estado).toBe("paused");
-      await secao.getByRole("button", { name: "Retomar a troca" }).click();
-      await expect.poll(estado).toBe("running");
     });
   }
+
+  test("o foco do teclado num avatar para o tempo", async ({ page }) => {
+    await abrirNoTema(page, "sutil");
+    const secao = page.locator("#recomendacoes");
+    const barra = secao.getByTestId("barra");
+    const estado = () =>
+      barra.evaluate((el) => el.getAnimations()[0]?.playState);
+    await barra.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect.poll(estado).toBe("running");
+    await secao.getByRole("link", { name: /Ver todas/ }).focus();
+    await page.keyboard.press("Tab");
+    await expect(secao.getByRole("button").first()).toBeFocused();
+    await expect.poll(estado).toBe("paused");
+  });
 
   test("os projetos trocam sozinhos, sem ninguém tocar", async ({
     page,
@@ -141,10 +151,13 @@ test.describe("troca automática", () => {
   }) => {
     test.skip(!isMobile, "só no celular");
     await abrirNoTema(page, "sutil");
-    const contador = page.locator("#projetos").getByTestId("contador");
-    await contador.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(contador).toHaveText("1 / 3");
-    await expect(contador).toHaveText("2 / 3", { timeout: 12_000 });
+    const atual = () => itemAtual(page, "#projetos");
+    await page
+      .locator("#projetos")
+      .getByTestId("barra")
+      .evaluate((el) => el.scrollIntoView({ block: "center" }));
+    expect(await atual()).toBe(0);
+    await expect.poll(atual, { timeout: 12_000 }).toBe(1);
   });
 
   test("a altura da seção não muda de uma recomendação para outra", async ({
@@ -154,9 +167,9 @@ test.describe("troca automática", () => {
     const secao = page.locator("#recomendacoes");
     const altura = async () => (await secao.boundingBox())!.height;
     const antes = await altura();
-    for (let i = 2; i <= 5; i++) {
-      await secao.getByRole("button", { name: "Próxima recomendação" }).click();
-      await expect(secao.getByTestId("contador")).toHaveText(`${i} / 5`);
+    for (const avatar of await secao.getByRole("button").all()) {
+      await avatar.click();
+      await expect(avatar).toHaveAttribute("aria-pressed", "true");
       await expect(secao.getByRole("blockquote")).toHaveCount(1);
       expect(await altura()).toBeCloseTo(antes, 0);
     }
@@ -173,9 +186,6 @@ test.describe("troca automática", () => {
         .getByTestId("barra")
         .evaluate((el) => el.getAnimations().length),
     ).toBe(0);
-    await expect(
-      secao.getByRole("button", { name: "Pausar a troca" }),
-    ).toBeHidden();
   });
 });
 

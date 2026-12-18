@@ -34,7 +34,6 @@ export function Projetos() {
         </LinkExterno>
       </div>
       <Carrossel
-        item="projeto"
         total={projetos.length}
         className="md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-4"
       >

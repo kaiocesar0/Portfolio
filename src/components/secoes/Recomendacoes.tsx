@@ -7,7 +7,7 @@ import type { Organizacao, Recomendacao } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { LinkExterno } from "../LinkExterno";
 import { Icone } from "../ui/Icone";
-import { Controles } from "../ui/Controles";
+import { BarraDeTempo } from "../ui/BarraDeTempo";
 import { Sigla } from "../ui/Sigla";
 
 type Grupo = {
@@ -52,7 +52,7 @@ export function Recomendacoes() {
   const [sozinha, setSozinha] = useState(false);
   const mostrar = (indice: number, automatica = false) => {
     setSozinha(automatica);
-    setAtual((indice + total) % total);
+    setAtual(indice % total);
   };
 
   return (
@@ -117,7 +117,18 @@ export function Recomendacoes() {
                 <blockquote className="m-0 text-[clamp(19px,1.9vw,24px)] leading-relaxed">
                   {rec.texto}
                 </blockquote>
-                <figcaption className="mt-7 flex items-center gap-3.5 border-t border-linha pt-5">
+                {/* O espaço existe em todas, para a altura ser a mesma. */}
+                <div className="mx-auto mt-7 h-[3px] w-1/2">
+                  {i === atual && (
+                    <BarraDeTempo
+                      volta={i}
+                      duracao={tempoDeLeitura(rec.texto)}
+                      regiao={regiao}
+                      aoAcabar={() => mostrar(i + 1, true)}
+                    />
+                  )}
+                </div>
+                <figcaption className="mt-5 flex items-center gap-3.5 border-t border-linha pt-5">
                   <Foto recomendacao={rec} tamanho="size-[52px]" />
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <strong>{rec.nome}</strong>
@@ -129,19 +140,6 @@ export function Recomendacoes() {
               </figure>
             ))}
           </div>
-          <Controles
-            rotulos={{
-              anterior: "Recomendação anterior",
-              proximo: "Próxima recomendação",
-            }}
-            atual={atual}
-            total={total}
-            duracao={tempoDeLeitura(recomendacoes[atual]!.texto)}
-            regiao={regiao}
-            ir={(passo) => mostrar(atual + passo)}
-            aoAcabar={() => mostrar(atual + 1, true)}
-            className="mt-6"
-          />
         </div>
       </div>
     </section>

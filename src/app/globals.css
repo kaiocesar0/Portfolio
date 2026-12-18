@@ -297,18 +297,17 @@
   }
 }
 
-/* Barrinha de tempo dos carrosséis (ui/Controles): quando enche, troca. */
+/* Barrinha de tempo dos carrosséis (ui/BarraDeTempo): quando acaba, troca. */
 @layer components {
   .barra {
-    transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: right;
   }
   @media (prefers-reduced-motion: no-preference) {
     .barra {
       animation: barra 8s linear both;
     }
     .barra[data-parada="true"],
-    .troca-auto:has(:focus-visible:not([data-pausar])) .barra {
+    .troca-auto:has(:focus-visible) .barra {
       animation-play-state: paused;
     }
     @media (hover: hover) {
@@ -321,7 +320,7 @@
 
 @keyframes barra {
   to {
-    transform: scaleX(1);
+    transform: scaleX(0);
   }
 }
 

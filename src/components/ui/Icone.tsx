@@ -48,7 +48,6 @@ const desenhos: Record<NomeIcone, ReactNode> = {
       <circle cx="10" cy="10" r="2.5" />
     </>
   ),
-  pausa: <path d="M7 4.5v11M13 4.5v11" />,
   bandeira: <path d="M4 18V3M4 3h10l-2 3.5L14 10H4" />,
   casa: <path d="M3 9.5L10 4l7 5.5V17H3z" />,
   livro: (
@@ -63,7 +62,6 @@ const desenhos: Record<NomeIcone, ReactNode> = {
   ),
   externo: <path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" />,
   "seta-baixo": <path d="M10 4v12M5 11l5 5 5-5" />,
-  seta: <path d="M3 10h13M11 5l5 5-5 5" />,
   busca: (
     <>
       <circle cx="9" cy="9" r="5.5" />
