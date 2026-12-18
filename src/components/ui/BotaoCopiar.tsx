@@ -15,8 +15,11 @@ export function BotaoCopiar({
   children,
   className,
   rotulo,
+  iconeAntes = false,
 }: {
   texto: string;
+  /** Ícone antes do texto (no topo) em vez de depois (no rodapé). */
+  iconeAntes?: boolean;
   children: ReactNode;
   className?: string;
   /** Nome acessível quando o conteúdo visível não basta. */
@@ -38,6 +41,8 @@ export function BotaoCopiar({
     timer.current = setTimeout(() => setEstado("parado"), 2500);
   }
 
+  const icone = <Icone nome={estado === "copiado" ? "check" : "copiar"} />;
+
   return (
     <span className="relative inline-flex">
       <button
@@ -46,8 +51,9 @@ export function BotaoCopiar({
         aria-label={rotulo}
         className={cn("cursor-pointer", className)}
       >
+        {iconeAntes && icone}
         {children}
-        <Icone nome={estado === "copiado" ? "check" : "copiar"} />
+        {!iconeAntes && icone}
       </button>
       <span
         role="status"
