@@ -1,6 +1,7 @@
 import {
   Alegreya_Sans,
   Figtree,
+  JetBrains_Mono,
   Marcellus,
   Public_Sans,
   Unbounded,
@@ -16,6 +17,14 @@ const unbounded = Unbounded({
 const figtree = Figtree({
   subsets: ["latin"],
   variable: "--ff-figtree",
+  display: "swap",
+});
+
+// Detalhes em mono nos 4 universos (pílulas, datas, contadores).
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--ff-mono",
   display: "swap",
 });
 
@@ -54,6 +63,7 @@ const alegreya = Alegreya_Sans({
 export const variaveisDeFonte = [
   unbounded,
   figtree,
+  mono,
   saira,
   publicSans,
   marcellus,

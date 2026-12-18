@@ -1,390 +1,103 @@
 /*
- * Tokens por universo. Os componentes só usam estas variáveis; cada tema
- * define os valores no seu bloco [data-theme].
+ * Tokens por universo (tabela da spec v2). Os componentes usam só estas
+ * variáveis; cada universo define os valores no seu bloco [data-theme].
  *
- * Convenção:
- *   --f-*   famílias de fonte
- *   --c-*   cores (pares fundo/texto conferidos para contraste ≥ 4,5:1)
- *   --r-*   raios
- *   --s-*   sombras
- *   --sec-* cores específicas de uma seção
- *   --cab-* cabeçalho; --u-* botão "Trocar universo"; --uni-* seção Universos
+ *   --f-*      famílias de fonte
+ *   --c-*      cores (pares texto/fundo conferidos no teste de contraste)
+ *   --kc-c     cor do C do logo KC
+ *   --sutil-*  cores das seções ilustradas do Sutil
  *
- * Temas que não definem um token herdam o valor do Sutil (:root).
+ * Regra de contraste: texto na cor de destaque só vai sobre a superfície
+ * (cartões). No Lote, o destaque sobre o fundo kraft fica abaixo de 4,5:1.
  */
 
 :root,
 [data-theme="sutil"] {
-  --f-display: var(--ff-unbounded), sans-serif;
+  --f-titulo: var(--ff-unbounded), sans-serif;
   --f-texto: var(--ff-figtree), sans-serif;
+  --f-mono: var(--ff-mono), ui-monospace, monospace;
+  --peso-titulo: 800;
 
   --c-fundo: #ffffff;
+  --c-superficie: #ffffff;
   --c-texto: #0d0d0d;
-  --c-suave: #4a4a4a;
-  --c-suave-2: #2b2b2b;
-  --c-linha: #0d0d0d;
-  --c-foco: #0d0d0d;
-  --c-selecao: #ffc72c;
-  --c-selecao-texto: #0d0d0d;
-  --fundo-textura: none;
+  --c-texto-2: #4b4b4b;
+  --c-linha: #e4e4e4;
+  --c-destaque: #0f5f73;
+  --c-destaque-2: #ffc72c;
+  --c-sobre-destaque: #ffffff;
+  --kc-c: #0f5f73;
 
-  /* Links */
-  --c-sublinhado: currentColor;
-  --c-link-hover: inherit;
-  --sublinhado-offset: 6px;
-  --sublinhado-espessura: 2px;
+  --sombra-cartao: 0 24px 48px -24px rgba(17, 17, 17, 0.18);
 
-  --c-cta: #0d0d0d;
-  --c-cta-texto: #ffffff;
-  --c-selo: #ffc72c;
-  --c-selo-texto: #0d0d0d;
-
-  --c-ph: #f0f0f0;
-  --c-ph-texto: #0d0d0d;
-
-  --r-botao: 999px;
-  --r-cartao: 16px;
-  --r-celular: 28px;
-
-  /* Cabeçalho */
-  --cab-posicao: sticky;
-  --cab-fundo: #ffffff;
-  --cab-borda: 2px solid #0d0d0d;
-  --cab-barra-borda: none;
-  --cab-largura: 1280px;
-  --cab-py: 8px;
-  --cab-marca-tamanho: 16px;
-  --cab-marca-peso: 700;
-  --cab-marca-caixa: lowercase;
-  --cab-marca-cor: inherit;
-  --cab-marca-espaco: 0;
-  --cab-marca-sombra: none;
-  --cab-nav-tamanho: 15px;
-  --cab-nav-peso: 600;
-  --cab-nav-caixa: none;
-  --cab-nav-espaco: 0;
-  --cab-cta: #0d0d0d;
-  --cab-cta-texto: #ffffff;
-  --cab-cta-raio: 999px;
-  --cab-faixa: none;
-  --cab-faixa-altura: 0;
-
-  /* Botão "Trocar universo", painel e aviso. */
-  --u-fundo: #0d0d0d;
-  --u-texto: #ffffff;
-  --u-borda: #0d0d0d;
-  --u-hover: #2a2a2a;
-  --u-raio: 999px;
-  --u-raio-painel: 16px;
-  --u-sombra: 0 6px 18px rgba(0, 0, 0, 0.18);
-  --u-foco-a: #0d0d0d;
-  --u-foco-b: #ffffff;
-
-  /* Seção Universos */
-  --uni-titulo-peso: 800;
-  --uni-titulo-tamanho: clamp(40px, 5vw, 72px);
-  --uni-titulo-espaco: -0.04em;
-  --uni-titulo-caixa: none;
-  --uni-titulo-cor: inherit;
-  --uni-titulo-sombra: none;
-  --uni-rotulo-fonte: var(--ff-unbounded), sans-serif;
-  --uni-selo: #0d0d0d;
-  --uni-selo-texto: #ffffff;
-
-  /* Topo: faixa do calçadão com os prints. */
-  --sec-vitrine-ph: #ffffff;
-  --sec-vitrine-sol: #ffc72c;
-  --s-vitrine: 0 18px 40px rgba(0, 0, 0, 0.25);
-
-  /* Sobre */
-  --sec-sobre: #f5f7fb;
-  --sec-sobre-texto: #0d1f45;
-  --sec-sobre-foto: #dfe7f5;
-
-  /* Experiência */
-  --sec-exp: #0f5f73;
-  --sec-exp-texto: #ffffff;
-  --sec-exp-data: #ffd2bd;
-  --sec-exp-linha: #5f9cab;
-  --sec-exp-topo: #ff7a3d;
-  --sec-exp-foco: #ffc72c;
-
-  /* Contato */
-  --sec-contato: #ff7a3d;
-  --sec-contato-texto: #0d2a33;
-  --sec-contato-cta: #0d2a33;
-  --sec-contato-cta-texto: #ffffff;
+  /* Sutil: os lugares viram o fundo das seções. */
+  --sutil-sol: #ffc72c;
+  --sutil-sc: #0f5f73;
+  --sutil-sc-mar: #0c4e5f;
+  --sutil-sc-texto: #ffffff;
+  --sutil-sc-sol: #ff7a3d;
+  --sutil-mg: #f5f7fb;
+  --sutil-mg-linha: #c9d6ee;
+  --sutil-mg-azulejo: #1d4fa3;
+  --sutil-mg-foto: #dfe7f5;
+  --sutil-mg-texto: #0d1f45;
+  --sutil-cafe: #ff7a3d;
+  --sutil-cafe-sombra: #f0692c;
+  --sutil-cafe-texto: #0d2a33;
+  --sutil-cafe-cta: #0d2a33;
+  --sutil-cafe-cta-texto: #ffffff;
 }
 
-/* Lote de café: saca de juta, kraft, carimbos e estêncil. */
 [data-theme="lote"] {
-  --f-display: var(--ff-saira), sans-serif;
+  --f-titulo: var(--ff-saira), sans-serif;
   --f-texto: var(--ff-public), sans-serif;
+  --peso-titulo: 400;
 
   --c-fundo: #c8a46e;
+  --c-superficie: #dcc195;
   --c-texto: #2a1a0f;
-  --c-suave: #3d2a1a;
-  --c-suave-2: #3d2a1a;
-  --c-linha: #2a1a0f;
-  --c-foco: #1d3a8a;
-  --c-selecao: #1d3a8a;
-  --c-selecao-texto: #f2e6cf;
-  --fundo-textura:
-    repeating-linear-gradient(
-      0deg,
-      rgba(42, 26, 15, 0.07) 0 1px,
-      transparent 1px 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(42, 26, 15, 0.06) 0 1px,
-      transparent 1px 5px
-    );
+  --c-texto-2: #4a3320;
+  --c-linha: #a8855a;
+  --c-destaque: #7d1a13;
+  --c-destaque-2: #f3e2b8;
+  --c-sobre-destaque: #dcc195;
+  --kc-c: #7d1a13;
 
-  /* Azul de carimbo. O #1d3a8a do design dá 4,4:1 no kraft; este passa
-     de 4,5:1 até no ponto mais escuro da juta. No papel claro, o original. */
-  --lote-azul-kraft: #152b6b;
-  --lote-azul: #1d3a8a;
-  --lote-papel: #f2e6cf;
-  --lote-tinta: #2a1a0f;
-  --lote-vermelho: #a3221a;
-  --lote-carimbo: #7d1a13;
-
-  --c-sublinhado: #a3221a;
-  --c-link-hover: #152b6b;
-  --sublinhado-offset: 5px;
-
-  --c-cta: #2a1a0f;
-  --c-cta-texto: #f2e6cf;
-  --c-selo: #a3221a;
-  --c-selo-texto: #f2e6cf;
-  --c-ph: #4a3220;
-  --c-ph-texto: #f2e6cf;
-
-  --r-botao: 0;
-  --r-cartao: 0;
-  --r-celular: 0;
-
-  --cab-posicao: static;
-  --cab-fundo: transparent;
-  --cab-borda: none;
-  --cab-barra-borda: 3px double #2a1a0f;
-  --cab-largura: 1240px;
-  --cab-py: 16px;
-  --cab-marca-tamanho: 22px;
-  --cab-marca-peso: 400;
-  --cab-marca-caixa: uppercase;
-  --cab-nav-tamanho: 14px;
-  --cab-nav-peso: 700;
-  --cab-nav-caixa: uppercase;
-  --cab-nav-espaco: 0.08em;
-  --cab-cta: #a3221a;
-  --cab-cta-texto: #f2e6cf;
-  --cab-cta-raio: 0;
-
-  --u-fundo: #2a1a0f;
-  --u-texto: #f2e6cf;
-  --u-borda: #f2e6cf;
-  --u-hover: #4a3220;
-  --u-raio: 0;
-  --u-raio-painel: 0;
-  --u-sombra: 4px 4px 0 #7d1a13;
-  --u-foco-a: #2a1a0f;
-  --u-foco-b: #f2e6cf;
-
-  --uni-titulo-peso: 400;
-  --uni-titulo-tamanho: clamp(40px, 7vw, 96px);
-  --uni-titulo-espaco: 0;
-  --uni-titulo-caixa: uppercase;
-  --uni-rotulo-fonte: var(--ff-public), sans-serif;
-  --uni-selo: #2a1a0f;
-  --uni-selo-texto: #c8a46e;
-
-  --sec-sobre: #2a1a0f;
-  --sec-sobre-texto: #f2e6cf;
-  --sec-sobre-foto: #4a3220;
-
-  --sec-exp: #c8a46e;
-  --sec-exp-texto: #2a1a0f;
-  --sec-exp-data: #2a1a0f;
-  --sec-exp-linha: #2a1a0f;
-  --sec-exp-topo: #2a1a0f;
-  --sec-exp-foco: #1d3a8a;
-
-  --sec-contato: #a3221a;
-  --sec-contato-texto: #f2e6cf;
-  --sec-contato-cta: #f2e6cf;
-  --sec-contato-cta-texto: #2a1a0f;
+  --sombra-cartao: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
 }
 
-/* Oficina: latão, engrenagens, serifa, azul-petróleo escuro. */
 [data-theme="oficina"] {
-  --f-display: var(--ff-marcellus), serif;
+  --f-titulo: var(--ff-marcellus), serif;
   --f-texto: var(--ff-alegreya), sans-serif;
+  --peso-titulo: 400;
 
   --c-fundo: #10202a;
+  --c-superficie: #172c38;
   --c-texto: #efe3cf;
-  --c-suave: #d4a24c;
-  --c-suave-2: #d6cbb7;
-  --c-linha: #d4a24c;
-  --c-foco: #3fd0e0;
-  --c-selecao: #3fd0e0;
-  --c-selecao-texto: #10202a;
-  /* Grão de papel (o mesmo filtro do design), bem leve. */
-  --fundo-textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0 0.6 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+  --c-texto-2: #c2b6a2;
+  --c-linha: #2c4554;
+  --c-destaque: #d4a24c;
+  --c-destaque-2: #e8c27a;
+  --c-sobre-destaque: #172c38;
+  --kc-c: #d4a24c;
 
-  --of-latao: #d4a24c;
-  --of-ciano: #3fd0e0;
-  --of-cartao: #162a36;
-  --of-faixa: #0c1820;
-
-  --c-sublinhado: #d4a24c;
-  --c-link-hover: #d4a24c;
-
-  --c-cta: #d4a24c;
-  --c-cta-texto: #10202a;
-  --c-selo: #3fd0e0;
-  --c-selo-texto: #10202a;
-  --c-ph: #1b3442;
-  --c-ph-texto: #efe3cf;
-
-  --cab-fundo: #0c1820;
-  --cab-borda: 1px solid #d4a24c;
-  --cab-marca-tamanho: 20px;
-  --cab-marca-peso: 400;
-  --cab-marca-caixa: none;
-  --cab-marca-cor: #d4a24c;
-  --cab-marca-espaco: 0.06em;
-  --cab-nav-tamanho: 16px;
-  --cab-nav-peso: 700;
-  --cab-cta: #d4a24c;
-  --cab-cta-texto: #10202a;
-  --cab-cta-raio: 0;
-
-  --u-fundo: #0c1820;
-  --u-texto: #efe3cf;
-  --u-borda: #d4a24c;
-  --u-hover: #1b3442;
-  --u-raio: 0;
-  --u-raio-painel: 0;
-  --u-sombra: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --u-foco-a: #3fd0e0;
-  --u-foco-b: #10202a;
-
-  --uni-titulo-peso: 400;
-  --uni-titulo-tamanho: clamp(42px, 5vw, 76px);
-  --uni-titulo-espaco: 0;
-  --uni-titulo-cor: #d4a24c;
-  --uni-rotulo-fonte: var(--ff-alegreya), sans-serif;
-  --uni-selo: #efe3cf;
-  --uni-selo-texto: #10202a;
-
-  --sec-sobre: #0c1820;
-  --sec-sobre-texto: #efe3cf;
-  --sec-sobre-foto: #1b3442;
-
-  --sec-exp: #10202a;
-  --sec-exp-texto: #efe3cf;
-  --sec-exp-data: #d4a24c;
-  --sec-exp-linha: #3d5463;
-  --sec-exp-topo: #d4a24c;
-  --sec-exp-foco: #3fd0e0;
-
-  --sec-contato: #0c1820;
-  --sec-contato-texto: #efe3cf;
-  --sec-contato-cta: #d4a24c;
-  --sec-contato-cta-texto: #10202a;
+  --sombra-cartao: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
 }
 
-/* Multiverso: noite urbana, cores desalinhadas, glitch. Só atmosfera. */
 [data-theme="multiverso"] {
-  --f-display: var(--ff-unbounded), sans-serif;
+  --f-titulo: var(--ff-unbounded), sans-serif;
   --f-texto: var(--ff-figtree), sans-serif;
+  --peso-titulo: 900;
 
   --c-fundo: #140a26;
+  --c-superficie: #1f1238;
   --c-texto: #f6f0ff;
-  --c-suave: #e6ddf7;
-  --c-suave-2: #e6ddf7;
-  --c-linha: #f6f0ff;
-  --c-foco: #ffd23f;
-  --c-selecao: #ffd23f;
-  --c-selecao-texto: #140a26;
+  --c-texto-2: #cbbfe6;
+  --c-linha: #3a2a5c;
+  --c-destaque: #ff5068;
+  --c-destaque-2: #ffd23f;
+  --c-sobre-destaque: #1f1238;
+  --kc-c: #e8384f;
 
-  --mv-amarelo: #ffd23f;
-  --mv-ciano: #33d6e8;
-  --mv-vermelho: #e8384f;
-  --mv-lilas: #c9bde6;
-  --mv-claro: #e6ddf7;
-  --mv-crepusculo: #6a1c4a;
-  --mv-por-do-sol: #b8324a;
-  --mv-tinta-clara: #1b0f2e;
-  --mv-pastel-rosa: #f7d6e6;
-  --mv-pastel-lilas: #ddd4ff;
-  --mv-pastel-ciano: #cdeef2;
-
-  --c-sublinhado: #e8384f;
-  --sublinhado-espessura: 3px;
-  --sublinhado-offset: 5px;
-
-  --c-cta: #ffd23f;
-  --c-cta-texto: #140a26;
-  --c-selo: #33d6e8;
-  --c-selo-texto: #140a26;
-  --c-ph: #241140;
-  --c-ph-texto: #c9bde6;
-
-  --cab-fundo: #140a26;
-  --cab-borda: none;
-  --cab-py: 6px;
-  --cab-marca-tamanho: 20px;
-  --cab-marca-peso: 900;
-  --cab-marca-caixa: uppercase;
-  --cab-marca-sombra:
-    -1.5px 0 0 rgba(51, 214, 232, 0.55), 1.5px 0 0 rgba(232, 56, 79, 0.6);
-  --cab-nav-tamanho: 16px;
-  --cab-nav-peso: 700;
-  --cab-cta: #ffd23f;
-  --cab-cta-texto: #140a26;
-  --cab-cta-raio: 0;
-  --cab-faixa: linear-gradient(
-    90deg,
-    #33d6e8 0 22%,
-    #e8384f 22% 61%,
-    #ffd23f 61% 100%
-  );
-  --cab-faixa-altura: 4px;
-
-  --u-fundo: #140a26;
-  --u-texto: #f6f0ff;
-  --u-borda: #f6f0ff;
-  --u-hover: #2b1146;
-  --u-raio: 0;
-  --u-raio-painel: 0;
-  --u-sombra: -5px 4px 0 #33d6e8, 5px -4px 0 #e8384f;
-  --u-foco-a: #ffd23f;
-  --u-foco-b: #140a26;
-
-  --uni-titulo-peso: 900;
-  --uni-titulo-tamanho: clamp(36px, 7vw, 104px);
-  --uni-titulo-espaco: -0.02em;
-  --uni-titulo-sombra:
-    -2px 0 0 rgba(51, 214, 232, 0.55), 2px 0 0 rgba(232, 56, 79, 0.6);
-  --uni-selo: #f6f0ff;
-  --uni-selo-texto: #140a26;
-
-  --sec-sobre: #f7d6e6;
-  --sec-sobre-texto: #1b0f2e;
-  --sec-sobre-foto: #fffaf4;
-
-  --sec-exp: #140a26;
-  --sec-exp-texto: #f6f0ff;
-  --sec-exp-data: #ffd23f;
-  --sec-exp-linha: #c9bde6;
-  --sec-exp-topo: #e8384f;
-  --sec-exp-foco: #ffd23f;
-
-  --sec-contato: #140a26;
-  --sec-contato-texto: #f6f0ff;
-  --sec-contato-cta: #ffd23f;
-  --sec-contato-cta-texto: #140a26;
+  --sombra-cartao: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
 }

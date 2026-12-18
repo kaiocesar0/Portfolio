@@ -28,21 +28,6 @@ test.describe("prévia e SEO", () => {
     });
   }
 
-  test("depois do link, a troca pelo botão não é desfeita", async ({
-    page,
-  }) => {
-    await page.goto("/?universo=lote");
-    await expect(page).toHaveURL(/\/$/);
-    await page.getByRole("button", { name: /Trocar universo/ }).click();
-    await page
-      .getByRole("navigation", { name: "Universos" })
-      .getByRole("link", { name: /Oficina/ })
-      .click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
-  });
-
   test("robots.txt e sitemap.xml", async ({ request }) => {
     expect(await (await request.get("/robots.txt")).text()).toContain(
       "Sitemap:",

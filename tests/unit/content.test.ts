@@ -3,23 +3,26 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as conteudo from "@/content";
 import {
-  experiencia,
-  navegacao,
+  canais,
+  certificados,
+  experiencias,
+  numeros,
   perfil,
   projetos,
-  titulos,
-  vitrine,
+  readme,
+  recomendacoes,
+  trajetoria,
 } from "@/content";
-import { TEMAS, porTema } from "@/themes/ids";
+import { destinoDoLink } from "@/lib/texto";
 
 const tudo = JSON.stringify(conteudo);
 
-function coletarHrefs(valor: unknown, acc: string[] = []): string[] {
-  if (Array.isArray(valor)) valor.forEach((v) => coletarHrefs(v, acc));
+function coletar(valor: unknown, chave: string, acc: unknown[] = []) {
+  if (Array.isArray(valor)) valor.forEach((v) => coletar(v, chave, acc));
   else if (valor && typeof valor === "object") {
-    for (const [chave, v] of Object.entries(valor)) {
-      if (chave === "href" && typeof v === "string") acc.push(v);
-      else coletarHrefs(v, acc);
+    for (const [k, v] of Object.entries(valor)) {
+      if (k === chave) acc.push(v);
+      else coletar(v, chave, acc);
     }
   }
   return acc;
@@ -33,7 +36,7 @@ describe("conteúdo", () => {
     expect(tudo).not.toMatch(/\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);
   });
 
-  it("tem os links de contato do SPEC", () => {
+  it("tem os links de contato", () => {
     expect(perfil.links.github.href).toBe("https://github.com/kaiocesar0");
     expect(perfil.links.linkedin.href).toBe(
       "https://www.linkedin.com/in/kaioc",
@@ -44,12 +47,99 @@ describe("conteúdo", () => {
   });
 
   it("só usa links https, mailto ou âncoras", () => {
-    for (const href of coletarHrefs(conteudo)) {
+    for (const href of coletar(conteudo, "href")) {
       expect(href).toMatch(/^(https:\/\/|mailto:|#)/);
     }
   });
 
-  it("tem os três projetos na ordem do SPEC, com a Confraria como principal", () => {
+  it("todo src de imagem aponta para um arquivo em public/", () => {
+    for (const src of coletar(conteudo, "src")) {
+      if (src === null) continue;
+      expect(src).toMatch(/^\/images\//);
+      expect(
+        existsSync(join(process.cwd(), "public", src as string)),
+        String(src),
+      ).toBe(true);
+    }
+  });
+
+  it("toda imagem tem texto alternativo e rótulo de espaço reservado", () => {
+    const imagens = [
+      perfil.foto,
+      readme.foto,
+      ...projetos.map((p) => p.imagem),
+    ];
+    for (const img of imagens) {
+      expect(img.alt.length).toBeGreaterThan(0);
+      expect(img.rotulo.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("topo", () => {
+  it("tem as pílulas, os 4 princípios e os 4 números da spec", () => {
+    expect(perfil.pilulas.map((p) => p.texto)).toEqual([
+      "São José, SC",
+      "Full Stack",
+      "curso.dev 2026",
+    ]);
+    expect(perfil.principios.map((p) => p.texto)).toEqual([
+      "Spec antes do código",
+      "Testo o que construo",
+      "Olhar de quem gosta de arte",
+      "Do problema à entrega",
+    ]);
+    expect(numeros.map((n) => n.rotulo)).toEqual([
+      "anos em tecnologia",
+      "projetos em produção",
+      "certificados",
+      "recomendações",
+    ]);
+  });
+
+  it("o número de certificados bate com a lista", () => {
+    const certs = numeros.find((n) => n.rotulo === "certificados");
+    expect(certs?.valor).toBe(String(certificados.length));
+  });
+
+  it("o número de projetos bate com a lista", () => {
+    const n = numeros.find((n) => n.rotulo === "projetos em produção");
+    expect(n?.valor).toBe(String(projetos.length));
+  });
+
+  it("recomendações ficam pendentes até haver recomendações reais", () => {
+    const rec = numeros.find((n) => n.rotulo === "recomendações");
+    expect(rec?.valor).toEqual({ pendente: "Nº" });
+  });
+});
+
+describe("trajetória e experiências", () => {
+  it("vai de 2018 a 2026 e termina no cargo atual", () => {
+    expect(trajetoria[0]?.ano).toBe("2018");
+    expect(trajetoria.at(-1)).toEqual({
+      ano: "2026",
+      texto: "Assessor de Tecnologia",
+    });
+  });
+
+  it("Fivelabs é um item só, com a progressão de cargos", () => {
+    const fivelabs = experiencias.filter(
+      (e) => e.organizacao.nome === "Fivelabs",
+    );
+    expect(fivelabs).toHaveLength(1);
+    expect(fivelabs[0]?.cargo).toBe(
+      "Técnico de Operações → QA → Dev Full Stack",
+    );
+  });
+
+  it("começa no cargo atual", () => {
+    expect(experiencias[0]?.periodo).toBe("2026 – hoje");
+    expect(experiencias[0]?.organizacao.nome).toBe("Defensoria Pública de SC");
+  });
+});
+
+describe("projetos", () => {
+  it("tem os três projetos na ordem da spec, com a Confraria em destaque", () => {
     expect(projetos.map((p) => p.id)).toEqual([
       "confraria",
       "defensoria",
@@ -60,80 +150,42 @@ describe("conteúdo", () => {
     ]);
   });
 
-  it("usa as proporções fixas nas imagens", () => {
-    const imagens = [
-      ...vitrine,
-      ...projetos.flatMap((p) => p.imagens),
-      perfil.foto,
-    ];
-    for (const img of imagens) {
-      expect(["16/10", "9/19", "4/5"]).toContain(img.proporcao);
-      expect(img.alt.length).toBeGreaterThan(0);
-    }
-    expect(perfil.foto.proporcao).toBe("4/5");
-  });
-
-  it("resolve textos, títulos e navegação em todos os temas", () => {
-    for (const tema of TEMAS) {
-      for (const titulo of Object.values(titulos)) {
-        expect(porTema<string>(titulo, tema)).toBeTruthy();
-      }
-      expect(porTema(navegacao, tema)).toHaveLength(4);
-      expect(porTema(experiencia, tema).length).toBeGreaterThanOrEqual(4);
-      expect(porTema(perfil.frase, tema)).toBeTruthy();
-    }
-  });
-
-  it("usa os títulos do Lote", () => {
-    expect(porTema<string>(titulos.projetos, "lote")).toBe(
-      "Lotes selecionados",
-    );
-    expect(porTema<string>(titulos.sobre, "lote")).toBe("Origem controlada");
-    expect(porTema<string>(titulos.experiencia, "lote")).toBe(
-      "Histórico de safras",
-    );
-  });
-
-  it("experiência começa no cargo atual", () => {
-    const atual = porTema(experiencia, "sutil")[0];
-    expect(atual?.periodo).toBe("2026 – hoje");
-    expect(atual?.organizacao).toBe("Defensoria Pública de SC");
-  });
-});
-
-describe("Confraria do Café", () => {
-  it("mostra o número de pessoas, sem placeholder", () => {
+  it("a Confraria mostra 15 pessoas, sem espaço reservado", () => {
     const confraria = projetos.find((p) => p.id === "confraria");
-    const uso = confraria?.destaques.find((d) => d.rotulo === "Uso");
-    expect(uso).toBeDefined();
-    for (const tema of TEMAS) {
-      const partes = porTema(uso!.texto, tema);
-      expect(partes.every((p) => typeof p === "string")).toBe(true);
-      expect(partes.join("")).toMatch(/^15 /);
-    }
+    expect(confraria?.texto.every((p) => typeof p === "string")).toBe(true);
+    expect(confraria?.texto.join("")).toContain("15 pessoas usando");
   });
 });
 
-describe("imagens", () => {
-  it("todo src aponta para um arquivo em public/", () => {
-    const imagens = [
-      ...vitrine,
-      ...projetos.flatMap((p) => p.imagens),
-      perfil.foto,
-    ];
-    for (const img of imagens) {
-      if (!img.src) continue;
-      expect(img.src).toMatch(/^\/images\//);
-      expect(existsSync(join(process.cwd(), "public", img.src)), img.src).toBe(
-        true,
-      );
+describe("conteúdo que ainda não chegou fica reservado", () => {
+  it("recomendações não têm texto, nome nem cargo inventados", () => {
+    expect(recomendacoes.length).toBeGreaterThan(0);
+    for (const r of recomendacoes) {
+      expect(r.texto.every((p) => typeof p !== "string")).toBe(true);
+      expect(r.nome).toHaveProperty("pendente");
+      expect(r.detalhe).toHaveProperty("pendente");
     }
+  });
+
+  it("agrupa as recomendações por Defensoria e Fivelabs", () => {
+    expect([...new Set(recomendacoes.map((r) => r.empresa.nome))]).toEqual([
+      "Defensoria Pública de SC",
+      "Fivelabs",
+    ]);
+  });
+
+  it("o primeiro canal é o Filipe Deschamps; os outros são reservados", () => {
+    expect(canais[0]?.nome).toBe("Filipe Deschamps");
+    for (const c of canais.slice(1)) expect(c.nome).toHaveProperty("pendente");
+  });
+
+  it("o currículo em PDF fica reservado", () => {
+    expect(readme.curriculo).toHaveProperty("pendente");
   });
 });
 
-describe("destino dos links de imagem", () => {
-  it("descreve para onde o link leva", async () => {
-    const { destinoDoLink } = await import("@/lib/texto");
+describe("destino dos links", () => {
+  it("descreve para onde o link leva", () => {
     expect(destinoDoLink("https://github.com/kaiocesar0")).toBe(
       "o perfil no GitHub",
     );

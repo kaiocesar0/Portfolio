@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
+import { registro } from "@/themes/registry";
 import { lerTema } from "@/themes/servidor";
 import { variaveisDeFonte } from "./fonts";
 import "./globals.css";
@@ -28,16 +29,9 @@ export const metadata: Metadata = {
 };
 
 /** Cor da barra do navegador no celular acompanha o universo. */
-const corDoTema = {
-  sutil: { themeColor: "#ffffff", colorScheme: "light" },
-  lote: { themeColor: "#c8a46e", colorScheme: "light" },
-  oficina: { themeColor: "#0c1820", colorScheme: "dark" },
-  multiverso: { themeColor: "#140a26", colorScheme: "dark" },
-} as const satisfies Record<string, Viewport>;
-
 export async function generateViewport(): Promise<Viewport> {
-  const tema = await lerTema();
-  return corDoTema[tema];
+  const { corDaBarra, esquema } = registro[await lerTema()];
+  return { themeColor: corDaBarra, colorScheme: esquema };
 }
 
 export default async function RootLayout({

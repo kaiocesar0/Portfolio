@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { perfil } from "@/content";
-import { porTema, type TemaId } from "@/themes/ids";
+import type { TemaId } from "@/themes/ids";
 import { ORDEM, registro } from "@/themes/registry";
 
 export const size = { width: 1200, height: 630 };
@@ -100,7 +100,7 @@ function Bolinhas({ atual, anel }: { atual: TemaId; anel: string }) {
   return (
     <div style={{ display: "flex", gap: 12 }}>
       {ORDEM.map((id) => {
-        const [a, b] = registro[id].cores;
+        const { fundo: a, c: b } = registro[id].marca;
         return (
           <div
             key={id}
@@ -297,7 +297,7 @@ export default async function Image({ id }: { id: Promise<string> }) {
               color: v.destaque,
             }}
           >
-            {porTema(perfil.frase, tema)}
+            {perfil.frase}
           </div>
           <Bolinhas atual={tema} anel={v.texto} />
         </div>

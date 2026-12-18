@@ -29,6 +29,32 @@ describe("link compartilhável /?universo=", () => {
   });
 });
 
+describe("favicon por universo", () => {
+  it("/favicon.ico serve o ícone do universo do cookie", () => {
+    const res = proxy(
+      new NextRequest("http://localhost/favicon.ico", {
+        headers: { cookie: "universo=oficina" },
+      }),
+    );
+    expect(res.headers.get("x-middleware-rewrite")).toMatch(
+      /\/marca\/icones\/oficina\/favicon\.ico$/,
+    );
+  });
+
+  it("sem cookie (ou com valor inválido), serve o do Sutil", () => {
+    for (const cookie of ["", "universo=xpto"]) {
+      const res = proxy(
+        new NextRequest("http://localhost/favicon.ico", {
+          headers: { cookie },
+        }),
+      );
+      expect(res.headers.get("x-middleware-rewrite")).toMatch(
+        /\/marca\/icones\/sutil\/favicon\.ico$/,
+      );
+    }
+  });
+});
+
 describe("robots e sitemap", () => {
   it("libera o site, esconde as rotas de troca e aponta o sitemap", () => {
     const r = robots();

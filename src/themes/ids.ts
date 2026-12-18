@@ -9,10 +9,3 @@ export function ehTema(valor: unknown): valor is TemaId {
     typeof valor === "string" && (TEMAS as readonly string[]).includes(valor)
   );
 }
-
-/** Valor com um padrão e, opcionalmente, uma variação por tema. */
-export type PorTema<T> = { padrao: T } & Partial<Record<TemaId, T>>;
-
-export function porTema<T>(valor: PorTema<T>, tema: TemaId): T {
-  return valor[tema] ?? valor.padrao;
-}

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Cabecalho } from "@/components/Cabecalho";
-import { Secoes } from "@/components/sections/Secoes";
-import { TrocarUniverso } from "@/components/TrocarUniverso";
+import { Logo } from "@/components/marca/Logo";
 import { perfil } from "@/content";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
-import { registro } from "@/themes/registry";
+import { pastaDosIcones, registro } from "@/themes/registry";
 import { lerTema } from "@/themes/servidor";
 
 const TITULO = "Kaio Cabral · Dev Full Stack";
@@ -18,7 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
     height: 630,
     alt: `Kaio Cabral, dev full stack. Portfólio no universo ${registro[tema].nome}.`,
   };
+  const pasta = pastaDosIcones(tema);
   return {
+    // Favicon e ícones do universo ativo (kit da marca).
+    icons: {
+      icon: [
+        { url: `${pasta}/favicon.ico`, sizes: "48x48" },
+        { url: `${pasta}/favicon.svg`, type: "image/svg+xml" },
+      ],
+      apple: `${pasta}/apple-touch-icon.png`,
+    },
     openGraph: {
       type: "profile",
       locale: "pt_BR",
@@ -63,7 +70,6 @@ const pessoa = {
 };
 
 export default async function Home() {
-  const tema = await lerTema();
   return (
     <>
       <script
@@ -72,11 +78,13 @@ export default async function Home() {
           __html: JSON.stringify(pessoa).replace(/</g, "\\u003c"),
         }}
       />
-      <Cabecalho tema={tema} />
-      <main>
-        <Secoes tema={tema} />
+      {/* As seções da v2 entram nas próximas etapas. */}
+      <main id="topo" className="mx-auto max-w-[1240px] px-8 py-16">
+        <Logo tamanho={64} className="text-texto" />
+        <h1 className="mt-6 titulo text-[clamp(52px,6.2vw,84px)] leading-[.96]">
+          {perfil.nome}
+        </h1>
       </main>
-      <TrocarUniverso tema={tema} />
     </>
   );
 }
