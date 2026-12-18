@@ -176,6 +176,9 @@ test.describe("trocar universo", () => {
       const botao = page.getByRole("button", { name: /^Trocar universo/ });
       const fixo = (await botao.boundingBox())!;
       expect(fixo.width).toBeLessThanOrEqual(48);
+      // O ícone preenche o círculo, sem faixa em volta.
+      const icone = botao.locator("[data-avatar]").filter({ visible: true });
+      expect((await icone.boundingBox())!.width).toBeGreaterThan(fixo.width);
       const topo = page.locator("#topo");
       for (const acao of [
         topo.getByRole("link", { name: "Ver recomendações" }),

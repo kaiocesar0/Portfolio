@@ -200,12 +200,20 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
             setAviso(false);
             setAberto((v) => !v);
           }}
-          className="flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-destaque bg-texto p-0 text-[15px] font-bold text-fundo shadow-[0_10px_28px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 aria-busy:cursor-progress aria-busy:opacity-80 motion-reduce:transition-none sm:pr-2.5 sm:pl-[18px]"
+          className="flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-destaque bg-texto p-0 text-[15px] font-bold text-fundo shadow-[0_10px_28px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 aria-busy:cursor-progress aria-busy:opacity-80 motion-reduce:transition-none max-sm:size-12 max-sm:overflow-hidden max-sm:border-[1.5px] max-sm:bg-superficie sm:pr-2.5 sm:pl-[18px]"
         >
           <span className="hidden sm:inline">Trocar universo</span>
           <span className="flex gap-0.5">
             {ORDEM_AVATARES.map((id) => (
-              <span key={id} className={cn(id !== tema && "max-sm:hidden")}>
+              // No celular o ícone preenche o botão: 54 px porque o desenho
+              // tem uma folga em volta, que a borda redonda corta.
+              <span
+                key={id}
+                className={cn(
+                  "flex max-sm:[&>svg]:size-[54px]",
+                  id !== tema && "max-sm:hidden",
+                )}
+              >
                 <Avatar tema={id} atual={id === tema} />
               </span>
             ))}
