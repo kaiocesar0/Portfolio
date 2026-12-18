@@ -28,7 +28,7 @@ export const recomendacoes: readonly Recomendacao[] = [
     texto:
       "Kaio sempre demonstrou uma comunicação madura, direta e respeitosa, além de uma capacidade de adaptação acima da média — e isso ficou claro em cada transição que fez dentro da empresa. No desenvolvimento, destacou-se especialmente nas entregas em React, conduzindo desde demandas simples até funcionalidades mais complexas com foco e responsabilidade. […] Recomendo com confiança para qualquer equipe que valorize consistência técnica, boa comunicação e adaptabilidade.",
     nome: "Thales Salazar",
-    detalhe: "Tech Lead · colega sênior · mar/2026",
+    detalhe: "Tech Lead · mesma equipe · mar/2026",
     foto: "/images/recomendacoes/thales-salazar.jpg",
   },
   {
