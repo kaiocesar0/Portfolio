@@ -178,7 +178,7 @@ function Empresa({
               aria-pressed={ativo}
               onClick={() => ir(indice)}
               className={cn(
-                "relative inline-flex rounded-full border-2 p-0 transition-[box-shadow,border-color] motion-reduce:transition-none",
+                "relative inline-flex rounded-full border-2 p-0 transition-[box-shadow,border-color,scale] hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100",
                 ativo
                   ? "border-destaque shadow-[0_0_0_3px_color-mix(in_srgb,var(--c-destaque)_33%,transparent)]"
                   : "border-linha hover:border-texto-2",

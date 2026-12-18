@@ -72,6 +72,11 @@
     outline: none;
   }
 
+  /* O Tailwind 4 deixa a seta nos botões; aqui, todos mostram a mãozinha. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   summary {
     list-style: none;
     cursor: pointer;

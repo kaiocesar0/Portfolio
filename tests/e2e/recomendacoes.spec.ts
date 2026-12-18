@@ -78,6 +78,8 @@ test.describe("carrossel de recomendações", () => {
     const anel = (await dp.boundingBox())!;
     expect(Math.abs(anel.width - anel.height)).toBeLessThan(1);
 
+    // O mouse vira mãozinha: dá para ver que a foto é clicável.
+    await expect(fl).toHaveCSS("cursor", "pointer");
     await fl.click();
     await expect(fl).toHaveAttribute("aria-pressed", "true");
     await expect(dp).toHaveAttribute("aria-pressed", "false");
