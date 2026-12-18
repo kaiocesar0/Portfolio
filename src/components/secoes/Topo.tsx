@@ -1,15 +1,13 @@
 import type { CSSProperties } from "react";
 import { numeros, perfil } from "@/content";
-import { cn } from "@/lib/cn";
 import type { TemaId } from "@/themes/ids";
 import { Faixa } from "../decor/Faixa";
-import { Ondas } from "../decor/sutil/Ondas";
 import { BotaoCopiar } from "../ui/BotaoCopiar";
 import { Icone } from "../ui/Icone";
-import { Imagem } from "../ui/Imagem";
 import { Ornamento } from "../ui/Ornamento";
 import { Talvez } from "../ui/Pendente";
 import { Pilula } from "../ui/Pilula";
+import { Retrato } from "./Retrato";
 
 const atraso = (ms: number) => ({ "--atraso": `${ms}ms` }) as CSSProperties;
 
@@ -100,7 +98,7 @@ export function Topo({ tema }: { tema: TemaId }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-3">
-          <Retrato tema={tema} />
+          <Retrato tema={tema} atraso={atraso(120)} />
           <ul
             aria-label="Em números"
             className="m-0 grid list-none grid-cols-2 gap-3 p-0"
@@ -137,58 +135,5 @@ export function Topo({ tema }: { tema: TemaId }) {
         </div>
       )}
     </>
-  );
-}
-
-/**
- * Retrato com o selo "Aberto a conversas". No Sutil, a foto fica num arco
- * sobre as ondas do calçadão do Rio, com o sol no canto. Nos outros
- * universos, a foto preenche o quadro: 5:4 é o mais largo em que ela cabe
- * do cabelo ao queixo.
- */
-function Retrato({ tema }: { tema: TemaId }) {
-  const sutil = tema === "sutil";
-  return (
-    <div
-      data-testid="retrato"
-      className={cn(
-        "relative entrada overflow-hidden rounded-[20px] border border-linha bg-superficie",
-        sutil ? "aspect-[16/11]" : "aspect-[5/4]",
-      )}
-      style={atraso(120)}
-    >
-      {sutil ? (
-        <>
-          <Ondas className="absolute inset-0" />
-          <div
-            aria-hidden="true"
-            data-decor="sol"
-            className="absolute -top-10 -right-[30px] size-[150px] rounded-full bg-(--sutil-sol)"
-          />
-          <div className="absolute top-[12%] right-[30%] bottom-0 left-[10%] overflow-hidden rounded-t-[18px] border-[10px] border-b-0 border-white bg-white">
-            <Imagem
-              imagem={perfil.foto}
-              sizes="(min-width: 1024px) 330px, 60vw"
-              className="object-[center_22%]"
-              prioridade
-            />
-          </div>
-        </>
-      ) : (
-        <Imagem
-          imagem={perfil.foto}
-          sizes="(min-width: 1024px) 570px, 100vw"
-          className="object-[center_13%]"
-          prioridade
-        />
-      )}
-      <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-2 rounded-full border border-linha bg-superficie px-3 py-[7px] font-mono text-[12.5px] font-bold text-texto shadow-[0_4px_14px_rgba(0,0,0,.12)]">
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full bg-[#22c55e] motion-safe:animate-[pulso_1.8s_ease-out_infinite]"
-        />
-        {perfil.disponibilidade}
-      </span>
-    </div>
   );
 }

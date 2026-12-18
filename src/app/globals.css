@@ -124,6 +124,21 @@
   }
 }
 
+/* Grãos que se soltam do retrato no Multiverso. */
+@keyframes poeira {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-150px, -70px);
+  }
+}
+
 /* Títulos: a fonte, o peso e o espaçamento vêm do universo. */
 @utility titulo {
   font-family: var(--f-titulo);

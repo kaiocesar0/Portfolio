@@ -50,6 +50,10 @@ export type Perfil = {
   pilulas: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
   principios: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
   foto: Imagem;
+  /** A mesma foto sem o fundo: Lote e Oficina. */
+  fotoRecorte: Imagem;
+  /** A foto se desfazendo em poeira, no quadro de 16:11: Multiverso. */
+  fotoPoeira: Imagem;
   /** Selo sobre o retrato. */
   disponibilidade: string;
   /** Frase do rodapé. */

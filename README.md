@@ -121,6 +121,7 @@ As imagens passam pelo `next/image`, que gera tamanhos e formatos otimizados. Ex
 - **Tokens:** cores, fontes, pesos e sombras ficam em [`src/themes/tokens.css`](src/themes/tokens.css), um bloco por tema. A página tem uma estrutura só; os universos mudam os tokens. Texto na cor de destaque só vai sobre a superfície, onde o contraste passa de 4,5:1 em todos os temas.
 - **Registro:** [`src/themes/registry.ts`](src/themes/registry.ts) tem nome, descrição, as cores do kit da marca e a cor da barra do navegador de cada universo.
 - **Arte do Sutil:** ondas, ponte, azulejo e igrejinha são componentes SVG em `src/components/decor/`.
+- **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Sutil), café com leite (Lote), moldura de latão (Oficina) e teia com a foto virando poeira (Multiverso). Lote e Oficina usam `kaio-recorte.webp` (a foto sem fundo) e o Multiverso usa `kaio-poeira.webp`. As duas saem de `fotoPerfil.jpg`: se a foto mudar, refaça as duas.
 
 ## Marca
 

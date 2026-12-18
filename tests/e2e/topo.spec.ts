@@ -93,20 +93,31 @@ test("Sutil: o retrato fica sobre as ondas do calçadão, com o sol", async ({
   await expect(retrato.locator('[data-decor="sol"]')).toHaveCount(1);
 });
 
-for (const tema of TEMAS.filter((t) => t !== "sutil"))
-  test(`${tema}: a foto preenche o quadro, sem sobras`, async ({ page }) => {
+const ARTE = {
+  sutil: "ondas",
+  lote: "cafe",
+  oficina: "moldura",
+  multiverso: "teia",
+} as const;
+
+for (const tema of TEMAS)
+  test(`${tema}: o retrato tem a arte do universo, e só ela`, async ({
+    page,
+  }) => {
     await abrirNoTema(page, tema);
     const retrato = page.getByTestId("retrato");
+    for (const arte of Object.values(ARTE))
+      await expect(retrato.locator(`[data-decor="${arte}"]`)).toHaveCount(
+        arte === ARTE[tema] ? 1 : 0,
+      );
+    // A foto carrega de verdade, e o selo não passa do quadro.
+    const foto = retrato.getByRole("img");
+    await expect(foto).toHaveCount(1);
+    await expect
+      .poll(() => foto.evaluate((i: HTMLImageElement) => i.naturalWidth))
+      .toBeGreaterThan(0);
     const quadro = (await retrato.boundingBox())!;
-    const foto = (await retrato.getByRole("img").boundingBox())!;
-    // 2 px de folga: a borda de 1 px em cada lado.
-    expect(quadro.width - foto.width).toBeLessThanOrEqual(2.5);
-    expect(quadro.height - foto.height).toBeLessThanOrEqual(2.5);
+    const selo = (await retrato.getByText("Aberto a conversas").boundingBox())!;
+    expect(selo.x).toBeGreaterThan(quadro.x);
+    expect(selo.x + selo.width).toBeLessThan(quadro.x + quadro.width);
   });
-
-test("Lote: sem as ondas do Sutil", async ({ page }) => {
-  await abrirNoTema(page, "lote");
-  await expect(
-    page.getByTestId("retrato").locator('[data-decor="ondas"]'),
-  ).toHaveCount(0);
-});

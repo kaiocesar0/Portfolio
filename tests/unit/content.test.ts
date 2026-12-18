@@ -66,6 +66,8 @@ describe("conteúdo", () => {
   it("toda imagem tem texto alternativo e rótulo de espaço reservado", () => {
     const imagens = [
       perfil.foto,
+      perfil.fotoRecorte,
+      perfil.fotoPoeira,
       readme.foto,
       ...projetos.flatMap((p) => p.imagens),
     ];

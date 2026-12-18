@@ -24,6 +24,16 @@ export const perfil = {
     alt: "Kaio Cabral, de óculos e camisa azul-marinho, ao ar livre",
     rotulo: "Retrato ilustrado",
   },
+  fotoRecorte: {
+    src: "/images/kaio-recorte.webp",
+    alt: "Kaio Cabral, de óculos e camisa azul-marinho",
+    rotulo: "Retrato sem fundo",
+  },
+  fotoPoeira: {
+    src: "/images/kaio-poeira.webp",
+    alt: "Kaio Cabral, de óculos e camisa azul-marinho, com o ombro se desfazendo em poeira",
+    rotulo: "Retrato virando poeira",
+  },
   disponibilidade: "Aberto a conversas",
   frase: "Software de ponta a ponta, do problema à entrega. São José, SC.",
   local: "São José",
