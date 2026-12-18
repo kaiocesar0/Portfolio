@@ -3,3 +3,6 @@ pnpm-lock.yaml
 .next/
 playwright-report/
 test-results/
+
+portfolio-v2
+.impeccable
