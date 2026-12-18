@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Cabecalho } from "@/components/Cabecalho";
-import { Secoes } from "@/components/sections/Secoes";
 import { TrocarUniverso } from "@/components/TrocarUniverso";
-import { perfil } from "@/content";
+import { Dock } from "@/components/dock/Dock";
+import { Paleta } from "@/components/dock/Paleta";
+import { Canais } from "@/components/secoes/Canais";
+import { Contato } from "@/components/secoes/Contato";
+import { Estudos } from "@/components/secoes/Estudos";
+import { Experiencias } from "@/components/secoes/Experiencias";
+import { Projetos } from "@/components/secoes/Projetos";
+import { Readme } from "@/components/secoes/Readme";
+import { Recomendacoes } from "@/components/secoes/Recomendacoes";
+import { Rodape } from "@/components/secoes/Rodape";
+import { Topo } from "@/components/secoes/Topo";
+import { Trajetoria } from "@/components/secoes/Trajetoria";
+import { Universos } from "@/components/secoes/Universos";
+import { MOSTRAR_CANAIS, perfil } from "@/content";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
-import { registro } from "@/themes/registry";
+import { pastaDosIcones, registro } from "@/themes/registry";
 import { lerTema } from "@/themes/servidor";
 
 const TITULO = "Kaio Cabral · Dev Full Stack";
@@ -18,7 +29,16 @@ export async function generateMetadata(): Promise<Metadata> {
     height: 630,
     alt: `Kaio Cabral, dev full stack. Portfólio no universo ${registro[tema].nome}.`,
   };
+  const pasta = pastaDosIcones(tema);
   return {
+    // Favicon e ícones do universo ativo (kit da marca).
+    icons: {
+      icon: [
+        { url: `${pasta}/favicon.ico`, sizes: "48x48" },
+        { url: `${pasta}/favicon.svg`, type: "image/svg+xml" },
+      ],
+      apple: `${pasta}/apple-touch-icon.png`,
+    },
     openGraph: {
       type: "profile",
       locale: "pt_BR",
@@ -72,10 +92,20 @@ export default async function Home() {
           __html: JSON.stringify(pessoa).replace(/</g, "\\u003c"),
         }}
       />
-      <Cabecalho tema={tema} />
+      <Dock atalho={<Paleta tema={tema} />} />
       <main>
-        <Secoes tema={tema} />
+        <Topo tema={tema} />
+        <Trajetoria />
+        <Experiencias tema={tema} />
+        <Readme tema={tema} />
+        <Universos tema={tema} />
+        <Projetos />
+        <Recomendacoes />
+        {MOSTRAR_CANAIS && <Canais />}
+        <Estudos />
+        {tema === "sutil" && <Contato />}
       </main>
+      <Rodape tema={tema} />
       <TrocarUniverso tema={tema} />
     </>
   );

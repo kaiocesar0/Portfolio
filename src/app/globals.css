@@ -2,19 +2,30 @@
 @import "../themes/tokens.css";
 
 @theme inline {
-  --font-display: var(--f-display);
+  --font-titulo: var(--f-titulo);
   --font-texto: var(--f-texto);
+  --font-mono: var(--f-mono);
   --font-unbounded: var(--ff-unbounded), sans-serif;
   --font-figtree: var(--ff-figtree), sans-serif;
   --font-saira: var(--ff-saira), sans-serif;
   --font-public: var(--ff-public), sans-serif;
   --font-marcellus: var(--ff-marcellus), serif;
   --font-alegreya: var(--ff-alegreya), sans-serif;
+
+  --color-fundo: var(--c-fundo);
+  --color-superficie: var(--c-superficie);
+  --color-texto: var(--c-texto);
+  --color-texto-2: var(--c-texto-2);
+  --color-linha: var(--c-linha);
+  --color-destaque: var(--c-destaque);
+  --color-destaque-2: var(--c-destaque-2);
+  --color-sobre-destaque: var(--c-sobre-destaque);
 }
 
 @layer base {
   html {
-    scroll-padding-top: 72px;
+    /* O dock flutua no topo: âncoras param abaixo dele. */
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -27,14 +38,12 @@
   body {
     margin: 0;
     background-color: var(--c-fundo);
-    background-image: var(--fundo-textura);
     color: var(--c-texto);
     font-family: var(--f-texto);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Em telas estreitas, palavra longa em título grande quebra se não couber
-     (evita rolagem horizontal). No desktop, nunca quebra no meio. */
+  /* Em telas estreitas, palavra longa em título quebra se não couber. */
   @media (max-width: 480px) {
     h1,
     h2,
@@ -44,25 +53,54 @@
   }
 
   ::selection {
-    background: var(--c-selecao);
-    color: var(--c-selecao-texto);
+    background: var(--c-destaque);
+    color: var(--c-sobre-destaque);
   }
 
   a {
     color: inherit;
-    text-decoration-line: underline;
-    text-decoration-color: var(--c-sublinhado);
-    text-decoration-thickness: var(--sublinhado-espessura);
-    text-underline-offset: var(--sublinhado-offset);
-  }
-
-  a:hover {
-    color: var(--c-link-hover);
+    text-underline-offset: 4px;
   }
 
   :focus-visible {
-    outline: 3px solid var(--c-foco);
+    outline: 3px solid var(--c-destaque);
     outline-offset: 3px;
+  }
+
+  /* Seções recebem foco ao chegar pela paleta; o contorno fica nos controles. */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  /* O Tailwind 4 deixa a seta nos botões; aqui, todos mostram a mãozinha. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  /* O card de experiência abre deslizando, onde o navegador permite. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 280ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
@@ -73,198 +111,247 @@
   }
 }
 
-/* Foco em duas cores, para aparecer sobre qualquer seção da página. */
-@utility foco-duplo {
-  &:focus-visible {
-    outline: 3px solid var(--u-foco-a);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 8px var(--u-foco-b);
+/* Entrada suave dos blocos do topo; parada para quem pede menos movimento.
+   O atraso vem de --atraso. */
+@utility entrada {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: aparecer 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--atraso, 0ms);
   }
 }
 
-/* Moldura dupla de latão da Oficina. */
-@utility moldura {
-  border: 2px solid var(--of-latao);
-  outline: 1px solid var(--of-latao);
-  outline-offset: 5px;
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgb(34 197 94 / 0);
+  }
 }
 
-/* Multiverso: cores desalinhadas, quadros e a "travadinha" de quadro. */
-@utility desal {
-  text-shadow:
-    -2px 0 0 rgba(51, 214, 232, 0.55),
-    2px 0 0 rgba(232, 56, 79, 0.6);
+/* Grãos que se soltam do retrato no Multiverso. */
+@keyframes poeira {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-150px, -70px);
+  }
 }
 
-@utility desal-p {
-  text-shadow:
-    -1.5px 0 0 rgba(51, 214, 232, 0.55),
-    1.5px 0 0 rgba(232, 56, 79, 0.6);
+/*
+ * Emblema do universo atual (botão fixo): a cada 3 s, um gesto de até 2 s e
+ * depois descanso. Os quadros vão só até 60% do ciclo por isso. `--passo`
+ * atrasa uma peça em relação à outra. Sem movimento, as peças não aparecem.
+ */
+@layer components {
+  .emblema-onda,
+  .emblema-fumaca,
+  .emblema-engrenagem,
+  .emblema-copia {
+    opacity: 0;
+  }
+  .emblema-onda,
+  .emblema-copia {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .emblema-onda {
+    border-width: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .emblema-onda,
+    .emblema-fumaca,
+    .emblema-engrenagem,
+    .emblema-copia,
+    [class*="emblema-icone-"] {
+      animation: 3s ease-in-out calc(2s + var(--passo, 0ms)) infinite;
+    }
+    .emblema-onda {
+      animation-name: emblema-onda;
+      animation-timing-function: ease-out;
+    }
+    .emblema-fumaca {
+      animation-name: emblema-fumaca;
+    }
+    .emblema-engrenagem {
+      animation-name: emblema-engrenagem;
+    }
+    .emblema-copia {
+      animation-name: emblema-copia;
+      animation-timing-function: step-end;
+    }
+    .emblema-icone-sutil,
+    .emblema-icone-lote {
+      animation-name: emblema-balanco;
+    }
+    .emblema-icone-multiverso {
+      animation-name: emblema-travadinha;
+      animation-timing-function: step-end;
+    }
+  }
 }
 
-@utility desal-claro {
-  text-shadow:
-    -1.5px 0 0 rgba(51, 184, 200, 0.4),
-    1.5px 0 0 rgba(255, 93, 143, 0.45);
+/* Anel que se abre como onda; 1.5 é o limite para caber na tela do celular. */
+@keyframes emblema-onda {
+  0% {
+    opacity: 0.9;
+    transform: none;
+  }
+  43%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
-@utility quadro {
-  border: 3px solid #f6f0ff;
-  box-shadow:
-    -8px 6px 0 #33d6e8,
-    8px -6px 0 #e8384f;
+@keyframes emblema-fumaca {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  53%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
-@utility quadro-claro {
-  border: 3px solid #1b0f2e;
-  box-shadow:
-    -7px 6px 0 #33b8c8,
-    7px -6px 0 #ff5d8f;
+@keyframes emblema-engrenagem {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1) rotate(75deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(150deg);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(150deg);
+  }
 }
 
-@utility marca-texto {
-  background: linear-gradient(
-    transparent 62%,
-    rgba(232, 56, 79, 0.85) 62%,
-    rgba(232, 56, 79, 0.85) 88%,
-    transparent 88%
-  );
-}
-
-@keyframes trava {
+@keyframes emblema-balanco {
   0%,
-  88%,
+  47%,
   100% {
     transform: none;
-    text-shadow:
-      -2px 0 0 rgba(51, 214, 232, 0.55),
-      2px 0 0 rgba(232, 56, 79, 0.6);
   }
-  90% {
-    transform: translate(6px, -2px) skewX(-6deg);
-    text-shadow:
-      -14px 0 0 rgba(51, 214, 232, 0.9),
-      12px 0 0 rgba(232, 56, 79, 0.95);
+  10% {
+    transform: rotate(-12deg);
   }
-  93% {
-    transform: translate(-4px, 1px);
-    text-shadow:
-      9px 0 0 rgba(51, 214, 232, 0.9),
-      -8px 0 0 rgba(255, 210, 63, 0.9);
+  23% {
+    transform: rotate(9deg);
   }
-  96% {
+  37% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes emblema-copia {
+  0%,
+  33% {
+    opacity: 0.9;
+    transform: translate(calc(var(--lado, 1) * 5px), -1px);
+  }
+  10% {
+    transform: translate(calc(var(--lado, 1) * -4px), 2px);
+  }
+  20% {
+    opacity: 0;
+  }
+  43%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes emblema-travadinha {
+  0% {
+    transform: translate(-3px, 1px) skewX(-6deg);
+  }
+  10% {
+    transform: translate(3px, -1px) skewX(5deg);
+  }
+  20%,
+  43%,
+  100% {
     transform: none;
   }
-}
-
-/* O glitch fica parado para quem pede menos movimento. */
-@utility trava {
-  text-shadow:
-    -2px 0 0 rgba(51, 214, 232, 0.55),
-    2px 0 0 rgba(232, 56, 79, 0.6);
-  @media (prefers-reduced-motion: no-preference) {
-    animation: trava 4.2s steps(1) infinite;
+  33% {
+    transform: translate(-2px, 0);
   }
 }
 
-@utility sem-sublinhado {
-  text-decoration-line: none;
-}
-
-/* Trecho de conteúdo ainda não preenchido: precisa saltar aos olhos. */
-@utility pendente {
-  background: #fff3a8;
-  color: #3a2a00;
-  outline: 2px dashed #b45309;
-  outline-offset: 1px;
-  padding: 0 4px;
-  font-weight: 700;
-}
-
-/* Seção Universos: nome fatiado (copiado dos designs). */
+/* Barrinha de tempo dos carrosséis (ui/BarraDeTempo): quando acaba, troca. */
 @layer components {
-  /* Cabeçalho: um só componente, desenhado pelos tokens --cab-*. */
-  .cabecalho {
-    position: var(--cab-posicao);
-    top: 0;
-    z-index: 10;
-    background: var(--cab-fundo);
-    border-bottom: var(--cab-borda);
+  .barra {
+    transform-origin: right;
   }
-
-  .cabecalho-barra {
-    max-width: var(--cab-largura);
-    margin: 0 auto;
-    padding: var(--cab-py) clamp(12px, 4vw, 32px);
-    border-bottom: var(--cab-barra-borda);
-  }
-
-  .cabecalho-faixa {
-    height: var(--cab-faixa-altura);
-    background: var(--cab-faixa);
-  }
-
-  .cabecalho-marca {
-    font-family: var(--f-display);
-    font-size: var(--cab-marca-tamanho);
-    font-weight: var(--cab-marca-peso);
-    text-transform: var(--cab-marca-caixa);
-    letter-spacing: var(--cab-marca-espaco);
-    color: var(--cab-marca-cor);
-    text-shadow: var(--cab-marca-sombra);
-    text-decoration: none;
-  }
-
-  .cabecalho-nav {
-    font-size: var(--cab-nav-tamanho);
-    font-weight: var(--cab-nav-peso);
-    text-transform: var(--cab-nav-caixa);
-    letter-spacing: var(--cab-nav-espaco);
-  }
-
-  @media (max-width: 400px) {
-    .cabecalho-nav {
-      font-size: 14px;
+  @media (prefers-reduced-motion: no-preference) {
+    .barra {
+      animation: barra 8s linear both;
+    }
+    .barra[data-parada="true"],
+    .troca-auto:has(:focus-visible) .barra {
+      animation-play-state: paused;
+    }
+    @media (hover: hover) {
+      .troca-auto:has(.troca-leitura:hover) .barra {
+        animation-play-state: paused;
+      }
     }
   }
+}
 
-  @media (max-width: 360px) {
-    .cabecalho-nav {
-      font-size: 13px;
-      letter-spacing: min(var(--cab-nav-espaco), 0.03em);
-    }
+@keyframes barra {
+  to {
+    transform: scaleX(0);
   }
+}
 
-  .cabecalho-nav a {
-    text-decoration: none;
-  }
+/* Títulos: a fonte, o peso e o espaçamento vêm do universo. */
+@utility titulo {
+  font-family: var(--f-titulo);
+  font-weight: var(--peso-titulo);
+  letter-spacing: -0.03em;
+}
 
-  .cabecalho-nav a:not(.cabecalho-cta):hover {
-    text-decoration: underline;
-  }
+/* Trecho de conteúdo ainda não enviado: amarelo e tracejado, bem visível. */
+@utility pendente {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1.5px dashed #c9a800;
+  background: #fff4cc;
+  color: #5a4a00;
+  font-family: var(--f-texto);
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
 
-  .cabecalho-cta {
-    background: var(--cab-cta);
-    color: var(--cab-cta-texto);
-    border-radius: var(--cab-cta-raio);
-  }
-
-  .cabecalho-cta:hover {
-    color: var(--cab-cta-texto);
-  }
-
-  .titulo-universos {
-    margin: 0;
-    font-family: var(--f-display);
-    font-weight: var(--uni-titulo-peso);
-    font-size: var(--uni-titulo-tamanho);
-    line-height: 1;
-    letter-spacing: var(--uni-titulo-espaco);
-    text-transform: var(--uni-titulo-caixa);
-    color: var(--uni-titulo-cor);
-    text-shadow: var(--uni-titulo-sombra);
-  }
-
+/* Seção Universos: o nome "Kaio Cabral" fatiado em quatro quadros. Cada
+   quadro mostra um quarto do nome, no visual do seu universo. */
+@layer components {
   .fatias {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -273,12 +360,13 @@
 
   .fatia {
     display: flex;
-    flex: 1;
+    width: 100%;
+    min-width: 0;
     flex-direction: column;
     gap: 16px;
     min-height: 44px;
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
   }
 
   .fatia-quadro {
@@ -295,16 +383,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .fatia-rotulo {
-    font-size: 20px;
+    white-space: nowrap;
   }
 
   .fatia:hover .fatia-rotulo,
   .fatia:focus-visible .fatia-rotulo {
     text-decoration: underline;
     text-underline-offset: 5px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fatia-quadro > * {
+      transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .fatia:hover .fatia-motivo {
+      transform: translateY(-4px) rotate(-3deg);
+    }
   }
 
   @media (max-width: 760px) {
@@ -320,22 +414,19 @@
       display: none;
     }
     .fatia-rotulo {
-      font-size: 13px;
+      font-size: 13px !important;
+      padding-right: 6px;
+      gap: 4px !important;
     }
     .fatia-nome span {
       font-size: var(--fzm) !important;
     }
   }
 
-  /* Em 320–360px a coluna tem ~62px: o rótulo encolhe e, se precisar,
-     quebra (com hífen onde o navegador souber), sem alargar a página. */
+  /* Em 320–360px a coluna tem ~62px: o rótulo encolhe e quebra se precisar. */
   @media (max-width: 360px) {
-    .fatias > li,
-    .fatia {
-      min-width: 0;
-    }
     .fatia-rotulo {
-      font-size: 11px;
+      font-size: 11px !important;
       overflow-wrap: anywhere;
       hyphens: auto;
     }

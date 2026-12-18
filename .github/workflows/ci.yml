@@ -66,9 +66,14 @@ jobs:
       - run: pnpm test
 
   playwright:
-    name: Playwright (build + E2E + axe)
+    name: Playwright ${{ matrix.parte }}/4 (build + E2E + axe)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # A máquina do GitHub roda só 2 testes por vez: quatro delas dividem a lista.
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -79,11 +84,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       # O webServer do playwright.config.ts faz o build e sobe o site.
-      - run: pnpm test:e2e
+      - run: pnpm test:e2e --shard=${{ matrix.parte }}/4
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.parte }}
           path: |
             playwright-report/
             test-results/

@@ -1,84 +1,146 @@
-import type { PorTema } from "@/themes/ids";
-
-/** Trecho ainda não preenchido. Aparece destacado na página até ser trocado. */
+import type { TemaId } from "@/themes/ids";
+/** Trecho ainda não enviado. Aparece destacado em amarelo até ser trocado. */
 export type Pendente = { pendente: string };
 
 /** Texto que pode ter trechos pendentes no meio. */
 export type TextoComPendencia = ReadonlyArray<string | Pendente>;
+
+/** Valor conhecido ou ainda pendente. */
+export type TalvezPendente<T> = T | Pendente;
 
 export type Link = {
   rotulo: string;
   href: string;
 };
 
-export type Proporcao = "16/10" | "9/19" | "4/5";
+/** Ícones de traço dos designs (ver components/ui/Icone). */
+export type NomeIcone =
+  | "local"
+  | "maleta"
+  | "experiencia"
+  | "grade"
+  | "medalha"
+  | "documento"
+  | "check"
+  | "olho"
+  | "bandeira"
+  | "casa"
+  | "livro"
+  | "balao"
+  | "copiar"
+  | "externo"
+  | "seta-baixo"
+  | "play"
+  | "busca";
 
 export type Imagem = {
-  /** Caminho em /public (ex.: "/images/defensoria.png"). `null` mostra o placeholder. */
+  /** Caminho em /public. `null` mostra o espaço reservado. */
   src: string | null;
   alt: string;
-  /** Texto mostrado no placeholder enquanto não há imagem. */
-  rotulo: PorTema<string>;
-  proporcao: Proporcao;
-  /** Projeto a que o print pertence (a imagem leva ao link dele). */
-  projeto?: string;
+  /** Texto do espaço reservado enquanto não há imagem. */
+  rotulo: string;
 };
 
 export type Perfil = {
   nome: string;
+  apelido: string;
+  /** Linha logo abaixo do apelido. */
   cargo: string;
+  texto: string;
+  pilulas: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
+  principios: ReadonlyArray<{ icone: NomeIcone; texto: string }>;
+  /** O retrato do topo em cada universo, sem fundo. */
+  retratos: Record<TemaId, Imagem>;
+  /** Selo sobre o retrato. */
+  disponibilidade: string;
+  /** Frase do rodapé. */
+  frase: string;
   local: string;
-  frase: PorTema<string>;
-  apoio: PorTema<string>;
-  /** Linha curta exibida abaixo do nome em temas que a usam (ex.: Lote). */
-  selo: PorTema<string | null>;
-  sobre: PorTema<string>;
-  lugares: ReadonlyArray<{ sigla: string; cidade: string }>;
-  foto: Imagem;
   links: {
     github: Link;
     linkedin: Link;
     email: Link & { endereco: string };
   };
-  contato: {
-    titulo: string;
-    assinatura: PorTema<string>;
-  };
 };
 
-export type Destaque = {
-  /** Rótulo curto, usado em temas que mostram os destaques como ficha (Lote). */
+export type Numero = {
+  valor: TalvezPendente<string>;
   rotulo: string;
-  texto: PorTema<TextoComPendencia>;
+  /** Seção para onde o card leva. */
+  ancora: string;
+  ornamento: "ondas" | "ponte" | "azulejo" | "arcos";
+};
+
+export type Marco = { ano: string; texto: string };
+
+export type Organizacao = {
+  nome: string;
+  /** Sigla curta do ícone (DP, 5, K). */
+  sigla: string;
+  /** Cor do ícone. `null` usa a cor de destaque do universo. */
+  cor: string | null;
+};
+
+export type Experiencia = {
+  organizacao: Organizacao;
+  cargo: string;
+  periodo: string;
+  resumo: string;
+  /** Itens da lista; um trecho em `destaque` aparece em negrito. */
+  itens: ReadonlyArray<{ destaque?: string; texto: string }>;
+  tags: readonly string[];
+};
+
+export type ItemReadme = {
+  icone: NomeIcone;
+  rotulo: string;
+  texto: TextoComPendencia;
+};
+
+export type Readme = {
+  itens: readonly ItemReadme[];
+  paragrafo: string;
+  stack: readonly string[];
+  curriculo: TalvezPendente<Link>;
+  foto: Imagem;
 };
 
 export type Projeto = {
   id: string;
   nome: string;
-  /** Nome curto, para temas com títulos grandes (ex.: Lote). */
-  nomeCurto?: string;
-  /** Linha curta do projeto (ex.: "App interno · em uso desde 2026"). */
-  selo: PorTema<string | null>;
-  /** Etiqueta de lote/safra do tema Lote. */
-  etiquetaLote: readonly string[];
-  descricao: PorTema<string>;
-  destaques: readonly Destaque[];
+  contexto: string;
+  texto: TextoComPendencia;
   stack: readonly string[];
-  link: PorTema<Link>;
+  link: Link;
+  /** Prints do projeto: uma tela de computador ou telas de celular. */
   imagens: readonly Imagem[];
-  /** O projeto principal ganha mais espaço e telas de celular. */
+  formato: "desktop" | "celular";
   principal: boolean;
 };
 
-export type Experiencia = {
-  periodo: string;
-  cargo: PorTema<string>;
-  organizacao: string;
-  resumo: PorTema<string>;
+export type Recomendacao = {
+  empresa: Organizacao;
+  texto: string;
+  nome: string;
+  /** Cargo · relação · data. */
+  detalhe: string;
+  foto: string | null;
 };
 
-export type Formacao = {
-  curso: string;
-  instituicao: string;
-  periodo?: string;
+export type Canal = {
+  nome: TalvezPendente<string>;
+  motivo: TalvezPendente<string>;
+  tema: TalvezPendente<string>;
+  link: TalvezPendente<Link>;
+};
+
+export type Estudo = {
+  texto: string;
+  /** A capa é desenhada em código, com o título e a origem. */
+  capa: { titulo: string; origem: string };
+};
+
+export type Certificado = {
+  nome: string;
+  origem: string;
 };

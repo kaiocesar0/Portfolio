@@ -1,7 +1,10 @@
-export { perfil } from "./perfil";
-export { projetos, vitrine, PESSOAS_NA_CONFRARIA } from "./projetos";
-export { experiencia } from "./experiencia";
-export { formacao } from "./formacao";
-export { stack } from "./stack";
-export { SECOES, navegacao, titulos, universosTexto } from "./secoes";
+export { perfil, numeros } from "./perfil";
+export { trajetoria } from "./trajetoria";
+export { experiencias } from "./experiencias";
+export { readme } from "./readme";
+export { projetos, PESSOAS_NA_CONFRARIA } from "./projetos";
+export { recomendacoes, PESSOAS_QUE_RECOMENDAM } from "./recomendacoes";
+export { canais, MOSTRAR_CANAIS } from "./canais";
+export { estudo, certificados } from "./estudos";
+export { SECOES, navegacao, universosTexto, type SecaoId } from "./secoes";
 export type * from "./types";

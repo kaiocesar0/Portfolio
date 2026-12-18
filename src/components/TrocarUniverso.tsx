@@ -9,22 +9,28 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
+import { cn } from "@/lib/cn";
 import type { TemaId } from "@/themes/ids";
 import { ORDEM, registro } from "@/themes/registry";
 import { hrefDoUniverso, useTrocarUniverso } from "@/themes/useTrocarUniverso";
-import { Bolinha } from "./Bolinha";
+import { EfeitoDoEmblema } from "./decor/EfeitoDoEmblema";
+import { Avatar } from "./marca/Avatar";
 
 const CHAVE_AVISO = "universos-aviso-visto";
 const AVISO_APARECE_MS = 900;
 const AVISO_SOME_MS = 7000;
 
+/**
+ * Botão fixo que troca de universo: mostra só o atual e, ao ser acionado, os
+ * outros três sobem logo acima dele.
+ */
 export function TrocarUniverso({ tema }: { tema: TemaId }) {
   const [aberto, setAberto] = useState(false);
   const [aviso, setAviso] = useState(false);
   const { trocar, trocando } = useTrocarUniverso();
   const raiz = useRef<HTMLDivElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
-  const atualRef = useRef<HTMLAnchorElement>(null);
+  const painel = useRef<HTMLElement>(null);
   const idPainel = useId();
 
   // Quem chegou por /?universo=x já está no tema do link (o proxy gravou o
@@ -67,9 +73,9 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
     };
   }, []);
 
-  // Ao abrir, o foco vai para o universo atual dentro do painel.
+  // Ao abrir, o foco vai para o primeiro universo da lista.
   useEffect(() => {
-    if (aberto) atualRef.current?.focus();
+    if (aberto) painel.current?.querySelector("a")?.focus();
   }, [aberto]);
 
   // Clique fora fecha o painel.
@@ -105,10 +111,11 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     fechar(true);
-    if (destino !== tema) trocar(destino);
+    trocar(destino);
   }
 
   const nomeAtual = registro[tema].nome;
+  const outros = ORDEM.filter((id) => id !== tema);
 
   return (
     <div
@@ -118,44 +125,32 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
       className="fixed right-3 bottom-3 z-30 flex flex-col items-end gap-3 font-texto sm:right-5 sm:bottom-5"
     >
       <nav
+        ref={painel}
         id={idPainel}
         aria-label="Universos"
         hidden={!aberto}
-        className="w-[min(320px,calc(100vw-24px))] [border-radius:var(--u-raio-painel)] border-2 border-(--u-borda) bg-(--u-fundo) p-2 text-(--u-texto) shadow-(--u-sombra) [--c-foco:var(--u-texto)]"
+        className="text-texto"
       >
-        <ul className="flex flex-col">
-          {ORDEM.map((id) => {
-            const t = registro[id];
-            const atual = id === tema;
-            return (
-              <li key={id}>
-                <a
-                  ref={atual ? atualRef : undefined}
-                  href={hrefDoUniverso(id)}
-                  onClick={(e) => escolher(e, id)}
-                  aria-current={atual ? "true" : undefined}
-                  className="group flex min-h-11 items-start gap-3 rounded-[calc(var(--u-raio-painel)/2)] px-2.5 py-2.5 no-underline hover:bg-(--u-hover) aria-[current]:bg-(--u-hover)"
-                >
-                  <span className="mt-[-2px] shrink-0">
-                    <Bolinha tema={id} atual={atual} />
-                  </span>
-                  <span className="flex flex-col gap-0.5">
-                    <span className="flex items-center gap-2 text-[15px] font-bold group-hover:underline">
-                      {t.nome}
-                      {atual && (
-                        <span className="text-xs font-semibold opacity-90">
-                          (atual)
-                        </span>
-                      )}
-                    </span>
-                    <span className="text-[13px] leading-snug">
-                      {t.descricao}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+        <ul className="flex flex-col items-end gap-2">
+          {outros.map((id, i) => (
+            <li
+              key={id}
+              // Sobem do botão para cima, um logo depois do outro.
+              style={{ animationDelay: `${(outros.length - 1 - i) * 40}ms` }}
+              className="motion-safe:animate-[aparecer_200ms_ease-out_both]"
+            >
+              <a
+                href={hrefDoUniverso(id)}
+                onClick={(e) => escolher(e, id)}
+                className="group flex min-h-11 items-center gap-3 rounded-full border border-linha bg-superficie py-1 pr-1.5 pl-4 no-underline shadow-[0_8px_22px_rgba(0,0,0,.22)] hover:bg-fundo"
+              >
+                <span className="text-[15px] font-bold group-hover:underline">
+                  {registro[id].nome}
+                </span>
+                <Avatar tema={id} tamanho={34} />
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -164,32 +159,35 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
           role="status"
           className={
             aviso
-              ? "max-w-[220px] [border-radius:var(--u-raio-painel)] border-2 border-(--u-borda) bg-(--u-fundo) px-3 py-2 text-sm leading-snug font-semibold text-(--u-texto) shadow-(--u-sombra) motion-safe:animate-[aparecer_300ms_ease-out]"
+              ? "max-w-[220px] rounded-xl border border-linha bg-superficie px-3 py-2 text-sm leading-snug font-semibold text-texto shadow-[0_10px_28px_rgba(0,0,0,.2)] motion-safe:animate-[aparecer_300ms_ease-out]"
               : "sr-only"
           }
         >
           {aviso ? "Este portfólio tem 4 universos" : ""}
         </p>
-        <button
-          ref={botao}
-          type="button"
-          aria-label={`Trocar universo. Atual: ${nomeAtual}`}
-          aria-expanded={aberto}
-          aria-controls={idPainel}
-          aria-busy={trocando || undefined}
-          onClick={() => {
-            setAviso(false);
-            setAberto((v) => !v);
-          }}
-          className="flex min-h-12 min-w-12 cursor-pointer items-center gap-2.5 [border-radius:var(--u-raio)] border-2 border-(--u-borda) bg-(--u-fundo) py-0 pr-3 pl-3 text-[15px] font-bold text-(--u-texto) shadow-(--u-sombra) foco-duplo aria-busy:cursor-progress aria-busy:opacity-80 sm:pl-[18px]"
-        >
-          <span className="hidden sm:inline">Trocar universo</span>
-          <span className="flex gap-0.5">
-            {ORDEM.map((id) => (
-              <Bolinha key={id} tema={id} atual={id === tema} />
-            ))}
-          </span>
-        </button>
+        <div className="relative isolate">
+          {!aberto && <EfeitoDoEmblema tema={tema} />}
+          <button
+            ref={botao}
+            type="button"
+            aria-label={`Trocar universo. Atual: ${nomeAtual}`}
+            aria-expanded={aberto}
+            aria-controls={idPainel}
+            aria-busy={trocando || undefined}
+            onClick={() => {
+              setAviso(false);
+              setAberto((v) => !v);
+            }}
+            title="Trocar universo"
+            className="relative flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-full border-[1.5px] border-destaque bg-superficie p-0 shadow-[0_10px_28px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 aria-busy:cursor-progress aria-busy:opacity-80 motion-reduce:transition-none"
+          >
+            {/* 54 px num botão de 48: o desenho tem uma folga em volta, que a
+              borda redonda corta. Assim o ícone preenche o círculo. */}
+            <span className={cn("flex", !aberto && `emblema-icone-${tema}`)}>
+              <Avatar tema={tema} tamanho={54} />
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

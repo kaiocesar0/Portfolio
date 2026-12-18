@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { perfil } from "@/content";
-import { porTema, type TemaId } from "@/themes/ids";
-import { ORDEM, registro } from "@/themes/registry";
+import { TEMA_PADRAO, temaOuPadrao, type TemaId } from "@/themes/ids";
+import { SIMBOLO, SIMBOLO_PEQUENO } from "@/components/marca/caminhos";
+import { ORDEM_AVATARES, registro } from "@/themes/registry";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -31,7 +32,40 @@ const [
 ]);
 
 /** Sutil primeiro: é a prévia padrão, a que um robô sem cookie vê. */
-const IDS: TemaId[] = ["sutil", ...ORDEM.filter((t) => t !== "sutil")];
+const IDS: TemaId[] = [
+  TEMA_PADRAO,
+  ...ORDEM_AVATARES.filter((t) => t !== TEMA_PADRAO),
+];
+
+/** SVG como data URI: o next/og desenha <img> com SVG sem surpresas. */
+const svg = (conteudo: string, viewBox: string) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${conteudo}</svg>`,
+  );
+
+/** O símbolo KC do kit, nas cores do universo. */
+function simbolo(tema: TemaId) {
+  const { k, c } = registro[tema].marca;
+  return svg(
+    `<path fill="${c}" d="${SIMBOLO.c}"/><path fill="${k}" d="${SIMBOLO.k}"/>`,
+    "0 0 256 256",
+  );
+}
+
+/** Avatar do universo (KC no círculo), com anel quando é o atual. */
+function avatar(tema: TemaId, anel: string | null) {
+  const { k, c, fundo } = registro[tema].marca;
+  const e = SIMBOLO_PEQUENO.escala;
+  return svg(
+    `<circle cx="128" cy="128" r="128" fill="${fundo}"/>` +
+      `<g transform="translate(128 128) scale(${e}) translate(-128 -128)"><path fill="${c}" d="${SIMBOLO_PEQUENO.c}"/><path fill="${k}" d="${SIMBOLO_PEQUENO.k}"/></g>` +
+      (anel
+        ? `<circle cx="128" cy="128" r="144" fill="none" stroke="${anel}" stroke-width="18"/>`
+        : ""),
+    "-24 -24 304 304",
+  );
+}
 
 export function generateImageMetadata() {
   return IDS.map((id) => ({
@@ -58,7 +92,7 @@ const visuais: Record<TemaId, Visual> = {
   sutil: {
     fundo: "#ffffff",
     texto: "#0d0d0d",
-    destaque: "#0d0d0d",
+    destaque: "#0f5f73",
     display: "Unbounded",
     peso: 800,
     corpo: "Figtree",
@@ -67,7 +101,7 @@ const visuais: Record<TemaId, Visual> = {
   lote: {
     fundo: "#c8a46e",
     texto: "#2a1a0f",
-    destaque: "#152b6b",
+    destaque: "#7d1a13",
     display: "Saira Stencil One",
     peso: 400,
     corpo: "Public Sans",
@@ -96,53 +130,33 @@ const visuais: Record<TemaId, Visual> = {
   },
 };
 
-function Bolinhas({ atual, anel }: { atual: TemaId; anel: string }) {
+/** Os quatro avatares do kit, o atual com anel. */
+function Avatares({ atual, anel }: { atual: TemaId; anel: string }) {
   return (
-    <div style={{ display: "flex", gap: 12 }}>
-      {ORDEM.map((id) => {
-        const [a, b] = registro[id].cores;
-        return (
-          <div
-            key={id}
-            style={{
-              display: "flex",
-              width: 40,
-              height: 40,
-              borderRadius: 999,
-              border:
-                id === atual ? `3px solid ${anel}` : "3px solid transparent",
-              padding: 4,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                width: "100%",
-                height: "100%",
-                borderRadius: 999,
-                background: `linear-gradient(90deg, ${a} 50%, ${b} 50%)`,
-                border: "1px solid rgba(127,127,127,.5)",
-              }}
-            />
-          </div>
-        );
-      })}
+    <div style={{ display: "flex", gap: 10 }}>
+      {ORDEM_AVATARES.map((id) => (
+        <img
+          key={id}
+          src={avatar(id, id === atual ? anel : null)}
+          width={52}
+          height={52}
+          alt=""
+        />
+      ))}
     </div>
   );
 }
 
-/** Arte de canto de cada universo, fora da área do texto. */
+/** Arte de cada universo, fora da área do texto. */
 function Arte({ tema }: { tema: TemaId }) {
   if (tema === "sutil") {
-    // Sol e calçadão num SVG só, fora da área do texto.
-    const arte =
-      "data:image/svg+xml," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="o" width="160" height="56" patternUnits="userSpaceOnUse"><path d="M-40 28 Q0 6 40 28 T120 28 T200 28" fill="none" stroke="#0d0d0d" stroke-width="28"/></pattern></defs><circle cx="1045" cy="145" r="85" fill="#ffc72c"/><rect y="510" width="1200" height="120" fill="url(#o)"/></svg>`,
-      );
+    // Calçadão de Copacabana no pé da imagem, como no topo do site.
     return (
       <img
-        src={arte}
+        src={svg(
+          `<defs><pattern id="o" width="160" height="56" patternUnits="userSpaceOnUse"><path d="M-40 28 Q0 6 40 28 T120 28 T200 28" fill="none" stroke="#0d0d0d" stroke-width="28"/></pattern></defs><rect y="510" width="1200" height="120" fill="url(#o)"/>`,
+          "0 0 1200 630",
+        )}
         width={1200}
         height={630}
         alt=""
@@ -150,92 +164,29 @@ function Arte({ tema }: { tema: TemaId }) {
       />
     );
   }
-  if (tema === "lote") {
+  if (tema === "multiverso") {
     return (
       <div
         style={{
           position: "absolute",
-          right: 80,
-          top: 80,
-          width: 170,
-          height: 170,
-          borderRadius: 999,
-          border: "6px solid #7d1a13",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 16,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "#7d1a13",
-          fontFamily: "Saira Stencil One",
-          fontSize: 34,
-          transform: "rotate(-12deg)",
         }}
       >
-        RJ·MG·SC
+        <div style={{ width: "22%", background: "#33d6e8" }} />
+        <div style={{ width: "39%", background: "#e8384f" }} />
+        <div style={{ width: "39%", background: "#ffd23f" }} />
       </div>
     );
   }
-  if (tema === "oficina") {
-    return (
-      <div
-        style={{
-          position: "absolute",
-          right: -120,
-          top: -60,
-          width: 420,
-          height: 420,
-          borderRadius: 999,
-          border: "2px solid #2f5363",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            width: 300,
-            height: 300,
-            borderRadius: 999,
-            border: "2px solid #2f5363",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              width: 24,
-              height: 24,
-              borderRadius: 999,
-              background: "#2f8f9c",
-            }}
-          />
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        height: 16,
-        display: "flex",
-      }}
-    >
-      <div style={{ width: "22%", background: "#33d6e8" }} />
-      <div style={{ width: "39%", background: "#e8384f" }} />
-      <div style={{ width: "39%", background: "#ffd23f" }} />
-    </div>
-  );
+  return null;
 }
 
 export default async function Image({ id }: { id: Promise<string> }) {
-  const valor = await id;
-  const tema: TemaId = (IDS as string[]).includes(valor)
-    ? (valor as TemaId)
-    : "sutil";
+  const tema = temaOuPadrao(await id);
   const v = visuais[tema];
   const nome = v.maiusculas ? perfil.nome.toUpperCase() : perfil.nome;
   const [primeiro, segundo] = nome.split(" ");
@@ -254,6 +205,17 @@ export default async function Image({ id }: { id: Promise<string> }) {
       }}
     >
       <Arte tema={tema} />
+      <img
+        src={simbolo(tema)}
+        width={150}
+        height={150}
+        alt=""
+        style={{
+          position: "absolute",
+          right: v.moldura ? 100 : 84,
+          top: v.moldura ? 96 : 72,
+        }}
+      />
       <div
         style={{
           display: "flex",
@@ -297,9 +259,9 @@ export default async function Image({ id }: { id: Promise<string> }) {
               color: v.destaque,
             }}
           >
-            {porTema(perfil.frase, tema)}
+            {perfil.frase}
           </div>
-          <Bolinhas atual={tema} anel={v.texto} />
+          <Avatares atual={tema} anel={v.texto} />
         </div>
       </div>
     </div>,
