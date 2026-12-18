@@ -73,3 +73,55 @@ test("clicar num quadro troca de universo", async ({ page }) => {
     page.getByRole("link", { name: "Universo atual: Multiverso" }),
   ).toBeVisible();
 });
+
+test.describe("projetos no celular", () => {
+  test.skip(({ isMobile }) => !isMobile, "só no celular");
+
+  test("ficam num carrossel, com setas e contador", async ({ page }) => {
+    await abrirNoTema(page, "sutil");
+    const secao = page.locator("#projetos");
+    const cartoes = secao.getByRole("article");
+    const contador = secao.getByTestId("contador");
+    // O cartão é mais alto que a tela: o que conta é caber na largura.
+    const inteiroNaLargura = (i: number) =>
+      expect
+        .poll(async () => {
+          const c = (await cartoes.nth(i).boundingBox())!;
+          return c.x >= 0 && c.x + c.width <= 390;
+        })
+        .toBe(true);
+    const a = (await cartoes.nth(0).boundingBox())!;
+    const b = (await cartoes.nth(1).boundingBox())!;
+    expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+    // O próximo aparece na beirada, para mostrar que há mais.
+    expect(b.x).toBeLessThan(390);
+    await expect(contador).toHaveText("1 / 3");
+
+    const proximo = secao.getByRole("button", { name: "Próximo: projeto" });
+    await proximo.click();
+    await expect(contador).toHaveText("2 / 3");
+    await inteiroNaLargura(1);
+    await proximo.click();
+    await expect(contador).toHaveText("3 / 3");
+    await inteiroNaLargura(2);
+    await secao.getByRole("button", { name: "Anterior: projeto" }).click();
+    await expect(contador).toHaveText("2 / 3");
+    // A página em si não rola para o lado.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+  });
+});
+
+test("no computador os projetos ficam em bento, sem setas", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "só no computador");
+  await abrirNoTema(page, "sutil");
+  const secao = page.locator("#projetos");
+  await expect(secao.getByRole("button")).toHaveCount(0);
+  const a = (await secao.getByRole("article").nth(1).boundingBox())!;
+  const b = (await secao.getByRole("article").nth(2).boundingBox())!;
+  expect(a.x).toBeCloseTo(b.x, 0);
+});

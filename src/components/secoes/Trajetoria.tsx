@@ -1,25 +1,28 @@
 import { trajetoria } from "@/content";
 import { cn } from "@/lib/cn";
 
-/** Linha do tempo horizontal 2018 → 2026. No celular, grade de 2 colunas. */
+/**
+ * Linha do tempo horizontal 2018 → 2026. No celular ela não aparece: as
+ * experiências, logo abaixo, já contam a mesma história.
+ */
 export function Trajetoria() {
   const ultimo = trajetoria.length - 1;
   return (
     <section
       aria-label="Trajetória"
-      className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 sm:pb-[88px]"
+      className="mx-auto hidden max-w-[1240px] px-8 pb-[88px] md:block"
     >
-      <div className="relative rounded-[20px] border border-linha bg-superficie px-6 pt-7 pb-[26px] sm:px-7">
+      <div className="relative rounded-[20px] border border-linha bg-superficie px-7 pt-7 pb-[26px]">
         <div
           aria-hidden="true"
-          className="absolute top-[34px] right-[34px] left-[34px] hidden h-0.5 bg-[linear-gradient(90deg,var(--c-linha),var(--c-destaque))] sm:block"
+          className="absolute top-[34px] right-[34px] left-[34px] h-0.5 bg-[linear-gradient(90deg,var(--c-linha),var(--c-destaque))]"
         />
-        <ol className="relative m-0 grid list-none grid-cols-2 gap-x-3 gap-y-5 p-0 sm:flex sm:flex-wrap">
+        <ol className="relative m-0 flex list-none gap-x-3 p-0">
           {trajetoria.map((m, i) => (
             <li
               key={m.ano}
               aria-current={i === ultimo ? "step" : undefined}
-              className="relative min-w-[120px] flex-1 pt-[26px]"
+              className="relative min-w-0 flex-1 pt-[26px]"
             >
               <span
                 aria-hidden="true"

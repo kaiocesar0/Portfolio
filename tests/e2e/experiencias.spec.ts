@@ -83,3 +83,14 @@ test("Oficina: sem a ponte nem o azulejo do Sutil", async ({ page }) => {
   await expect(page.locator('[data-decor="ponte"]')).toHaveCount(0);
   await expect(page.locator('[data-decor="azulejo"]')).toHaveCount(0);
 });
+
+test("no celular o cartão de experiência usa a largura toda", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "só no celular");
+  await abrirNoTema(page, "sutil");
+  const cartao = page.locator("#experiencia details").first();
+  expect((await cartao.boundingBox())!.width).toBeGreaterThanOrEqual(350);
+  await expect(cartao.getByText("01", { exact: true })).toBeVisible();
+});

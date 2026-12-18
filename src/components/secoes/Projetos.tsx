@@ -2,11 +2,15 @@ import { perfil, projetos, type Projeto } from "@/content";
 import { cn } from "@/lib/cn";
 import { TextoRico } from "../TextoRico";
 import { LinkExterno } from "../LinkExterno";
+import { Carrossel } from "../ui/Carrossel";
 import { Icone } from "../ui/Icone";
 import { Imagem } from "../ui/Imagem";
 import { Pilula } from "../ui/Pilula";
 
-/** Projetos em bento: a Confraria em destaque, os outros dois ao lado. */
+/**
+ * Projetos em bento: a Confraria em destaque, os outros dois ao lado. No
+ * celular, um carrossel.
+ */
 export function Projetos() {
   return (
     <section
@@ -29,11 +33,15 @@ export function Projetos() {
           <Icone nome="externo" tamanho={15} />
         </LinkExterno>
       </div>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <Carrossel
+        item="projeto"
+        total={projetos.length}
+        className="md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-4"
+      >
         {projetos.map((p) => (
           <Cartao key={p.id} projeto={p} />
         ))}
-      </div>
+      </Carrossel>
     </section>
   );
 }
@@ -43,16 +51,16 @@ function Cartao({ projeto: p }: { projeto: Projeto }) {
     <article
       aria-labelledby={`projeto-${p.id}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[20px] border border-linha bg-superficie transition-[translate,box-shadow] hover:-translate-y-1 hover:shadow-(--sombra-cartao) motion-reduce:transition-none",
-        p.principal && "lg:row-span-2",
+        "group flex flex-col overflow-hidden rounded-[20px] border border-linha bg-superficie transition-[translate,box-shadow] motion-reduce:transition-none max-md:w-[88%] max-md:shrink-0 max-md:snap-start md:hover:-translate-y-1 md:hover:shadow-(--sombra-cartao)",
+        p.principal && "md:row-span-2",
       )}
     >
       <div
         className={cn(
           "relative overflow-hidden border-b border-linha bg-[linear-gradient(135deg,var(--c-fundo),color-mix(in_srgb,var(--c-destaque-2)_20%,var(--c-fundo)))]",
           p.principal
-            ? "aspect-[4/3] lg:aspect-auto lg:min-h-[380px] lg:flex-1"
-            : "aspect-[16/7]",
+            ? "aspect-[4/3] md:aspect-auto md:min-h-[380px] md:flex-1"
+            : "aspect-[4/3] md:aspect-[16/7]",
         )}
       >
         {p.formato === "celular" ? (
@@ -67,8 +75,8 @@ function Cartao({ projeto: p }: { projeto: Projeto }) {
       </div>
       <div
         className={cn(
-          "flex flex-col gap-2.5 px-6 pt-[22px] pb-6",
-          !p.principal && "flex-1",
+          "flex flex-col gap-2.5 px-5 pt-5 pb-4 max-md:flex-1 md:px-6 md:pt-[22px] md:pb-6",
+          !p.principal && "md:flex-1",
         )}
       >
         <span className="font-mono text-[12.5px] text-destaque">
@@ -78,7 +86,7 @@ function Cartao({ projeto: p }: { projeto: Projeto }) {
           id={`projeto-${p.id}`}
           className={cn(
             "m-0 titulo leading-[1.15] tracking-normal",
-            p.principal ? "text-[26px]" : "text-[22px]",
+            p.principal ? "text-[22px] md:text-[26px]" : "text-[22px]",
           )}
         >
           {p.nome}

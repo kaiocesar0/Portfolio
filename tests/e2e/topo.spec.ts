@@ -71,7 +71,17 @@ for (const tema of TEMAS) {
       expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
     });
 
-    test("trajetória de 2018 a 2026 com o ponto atual", async ({ page }) => {
+    test("trajetória de 2018 a 2026 com o ponto atual", async ({
+      page,
+      isMobile,
+    }) => {
+      if (isMobile) {
+        // No celular ela some: as experiências contam a mesma história.
+        await expect(
+          page.locator('section[aria-label="Trajetória"]'),
+        ).toBeHidden();
+        return;
+      }
       const lista = page
         .getByRole("region", { name: "Trajetória" })
         .getByRole("listitem");
