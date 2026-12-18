@@ -65,7 +65,7 @@ export const ORDEM: readonly TemaId[] = [
   "multiverso",
 ];
 
-/** Ordem dos mini avatares no botão "Trocar universo" (a do design). */
+/** Ordem dos avatares na paleta ⌘K e na imagem de compartilhamento. */
 export const ORDEM_AVATARES: readonly TemaId[] = [
   "sutil",
   "lote",

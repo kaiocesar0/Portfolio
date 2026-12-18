@@ -334,11 +334,7 @@ export function Paleta({ tema }: { tema: TemaId }) {
                   >
                     <span className="inline-flex w-[22px] shrink-0 justify-center text-texto-2">
                       {a.efeito?.tipo === "universo" ? (
-                        <Avatar
-                          tema={a.efeito.tema}
-                          atual={false}
-                          tamanho={22}
-                        />
+                        <Avatar tema={a.efeito.tema} tamanho={22} />
                       ) : (
                         a.icone && <Icone nome={a.icone} tamanho={18} />
                       )}

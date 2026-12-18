@@ -96,35 +96,33 @@ for (const tema of TEMAS) {
 }
 
 test.describe("trocar universo", () => {
-  test("botão com os avatares; no celular, só o atual", async ({
-    page,
-    isMobile,
-  }) => {
+  test("o botão mostra só o universo atual", async ({ page }) => {
     await abrirNoTema(page, "lote");
     const botao = page.getByRole("button", {
       name: "Trocar universo. Atual: Lote de café",
     });
     await expect(botao).toBeVisible();
-    await expect(
-      botao.locator("[data-avatar]").filter({ visible: true }),
-    ).toHaveCount(isMobile ? 1 : 4);
-    await expect(botao.locator('[data-avatar="lote"]')).toHaveAttribute(
-      "data-atual",
-      "true",
-    );
+    const icone = botao.locator("[data-avatar]");
+    await expect(icone).toHaveCount(1);
+    await expect(icone).toHaveAttribute("data-avatar", "lote");
+    // O ícone preenche o círculo, sem faixa em volta.
+    const circulo = (await botao.boundingBox())!;
+    expect(circulo.width).toBe(48);
+    expect(circulo.height).toBe(48);
+    expect((await icone.boundingBox())!.width).toBeGreaterThan(circulo.width);
   });
 
-  test("abre o painel, Esc fecha e devolve o foco", async ({
-    page,
-    isMobile,
-  }) => {
+  test("abre os outros três, Esc fecha e devolve o foco", async ({ page }) => {
     await abrirNoTema(page, "sutil");
     const botao = page.getByRole("button", { name: /^Trocar universo/ });
     await botao.click();
     const painel = page.getByRole("navigation", { name: "Universos" });
     await expect(painel).toBeVisible();
-    // No celular o atual já é o próprio botão: a lista traz os outros três.
-    await expect(painel.getByRole("link")).toHaveCount(isMobile ? 3 : 4);
+    await expect(painel.getByRole("link")).toHaveText([
+      "Lote de café",
+      "Oficina",
+      "Multiverso",
+    ]);
     await expect(painel.locator("a:focus")).toHaveCount(1);
     await page.keyboard.press("Escape");
     await expect(painel).toBeHidden();
@@ -175,10 +173,6 @@ test.describe("trocar universo", () => {
       await abrirNoTema(page, tema);
       const botao = page.getByRole("button", { name: /^Trocar universo/ });
       const fixo = (await botao.boundingBox())!;
-      expect(fixo.width).toBeLessThanOrEqual(48);
-      // O ícone preenche o círculo, sem faixa em volta.
-      const icone = botao.locator("[data-avatar]").filter({ visible: true });
-      expect((await icone.boundingBox())!.width).toBeGreaterThan(fixo.width);
       const topo = page.locator("#topo");
       for (const acao of [
         topo.getByRole("link", { name: "Ver recomendações" }),

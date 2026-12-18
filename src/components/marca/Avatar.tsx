@@ -3,17 +3,14 @@ import { registro } from "@/themes/registry";
 import { SIMBOLO_PEQUENO } from "./caminhos";
 
 /**
- * KC no círculo, nas cores de um universo (versão "pequeno" do kit, para
- * tamanhos de até 24 px). Usado no botão "Trocar universo". O atual ganha
- * um anel na cor do texto do botão.
+ * KC no círculo, nas cores de um universo (versão "pequeno" do kit). Usado no
+ * botão de trocar universo e na paleta ⌘K.
  */
 export function Avatar({
   tema,
-  atual = false,
   tamanho = 30,
 }: {
   tema: TemaId;
-  atual?: boolean;
   tamanho?: number;
 }) {
   const { k, c, fundo } = registro[tema].marca;
@@ -21,7 +18,6 @@ export function Avatar({
     <svg
       aria-hidden="true"
       data-avatar={tema}
-      data-atual={atual || undefined}
       width={tamanho}
       height={tamanho}
       viewBox="-24 -24 304 304"
@@ -34,16 +30,6 @@ export function Avatar({
         <path fill={c} d={SIMBOLO_PEQUENO.c} />
         <path fill={k} d={SIMBOLO_PEQUENO.k} />
       </g>
-      {atual && (
-        <circle
-          cx="128"
-          cy="128"
-          r="144"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="18"
-        />
-      )}
     </svg>
   );
 }

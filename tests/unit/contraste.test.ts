@@ -32,7 +32,7 @@ const pares: ReadonlyArray<readonly [string, string, number]> = [
   ["--c-sobre-destaque", "--c-destaque", 4.5],
   // Botão principal: fundo na cor do texto, letras na superfície.
   ["--c-superficie", "--c-texto", 4.5],
-  // Botão "Trocar universo": fundo na cor do texto, letras no fundo.
+  // Selo "você está aqui" e aviso de copiado: fundo na cor do texto.
   ["--c-fundo", "--c-texto", 4.5],
   // Foco e ícones em destaque, sobre o fundo e a superfície.
   ["--c-destaque", "--c-fundo", 3],
