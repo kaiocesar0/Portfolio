@@ -23,6 +23,18 @@ for (const tema of TEMAS) {
       );
       await expect(secao.getByRole("figure")).toContainText("Conan Torres");
       await expect(secao.locator("mark")).toHaveCount(0);
+      // Cinco avatares e a foto da citação, todas carregadas.
+      await secao.scrollIntoViewIfNeeded();
+      await expect(secao.locator("img")).toHaveCount(6);
+      await expect
+        .poll(() =>
+          secao
+            .locator("img")
+            .evaluateAll((fotos) =>
+              fotos.every((f) => (f as HTMLImageElement).naturalWidth > 0),
+            ),
+        )
+        .toBe(true);
       await expect(
         secao.getByRole("group", { name: "Defensoria Pública de SC" }),
       ).toBeVisible();
@@ -64,6 +76,9 @@ test.describe("carrossel de recomendações", () => {
     const contador = secao.getByTestId("contador");
     await expect(dp).toHaveAttribute("aria-pressed", "true");
     await expect(contador).toHaveText("1 / 5");
+    // O anel em volta da foto é um círculo, não uma oval.
+    const anel = (await dp.boundingBox())!;
+    expect(Math.abs(anel.width - anel.height)).toBeLessThan(1);
 
     await fl.click();
     await expect(fl).toHaveAttribute("aria-pressed", "true");
