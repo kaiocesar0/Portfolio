@@ -72,6 +72,23 @@
     cursor: pointer;
   }
 
+  /* O card de experiência abre deslizando, onde o navegador permite. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 280ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }

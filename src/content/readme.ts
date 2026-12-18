@@ -1,6 +1,6 @@
 import type { Readme } from "./types";
 
-export const readme = {
+export const readme: Readme = {
   itens: [
     {
       icone: "bandeira",
@@ -47,4 +47,4 @@ export const readme = {
     alt: "Foto real do Kaio, sem filtro",
     rotulo: "Foto real, sem filtro",
   },
-} as const satisfies Readme;
+};

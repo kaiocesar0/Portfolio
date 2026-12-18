@@ -1,0 +1,82 @@
+import { expect, test } from "@playwright/test";
+import { TEMAS, abrirNoTema } from "./ajuda";
+
+for (const tema of TEMAS) {
+  test.describe(`experiências e README no universo ${tema}`, () => {
+    test.beforeEach(async ({ page }) => {
+      await abrirNoTema(page, tema);
+    });
+
+    test("linha do tempo numerada com a primeira aberta", async ({ page }) => {
+      const secao = page.locator("#experiencia");
+      await expect(
+        secao.getByRole("heading", { level: 2, name: "Minhas experiências" }),
+      ).toBeVisible();
+      const cards = secao.locator("details");
+      await expect(cards).toHaveCount(3);
+      await expect(cards.nth(0)).toHaveAttribute("open", "");
+      await expect(cards.nth(1)).not.toHaveAttribute("open", "");
+      await expect(cards.nth(0)).toContainText("Defensoria Pública de SC");
+      await expect(cards.nth(1)).toContainText(
+        "Técnico de Operações → QA → Dev Full Stack",
+      );
+    });
+
+    test('"Mais detalhes" abre e fecha o card', async ({ page }) => {
+      const card = page.locator("#experiencia details").nth(1);
+      const resumo = card.getByText("Comecei na operação");
+      await expect(resumo).toBeHidden();
+      await card.locator("summary").click();
+      await expect(card).toHaveAttribute("open", "");
+      await expect(resumo).toBeVisible();
+      await card.locator("summary").click();
+      await expect(card).not.toHaveAttribute("open", "");
+    });
+
+    test("abre pelo teclado", async ({ page }) => {
+      const card = page.locator("#experiencia details").nth(2);
+      await card.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      await expect(card).toHaveAttribute("open", "");
+    });
+
+    test("README com o que falta em espaço reservado", async ({ page }) => {
+      const readme = page.getByRole("region", { name: "README" });
+      await expect(readme).toContainText("README.md");
+      for (const rotulo of [
+        "Construindo",
+        "Cuidando",
+        "Estudando",
+        "Fora do código",
+        "Curiosidade",
+      ])
+        await expect(
+          readme.getByText(rotulo, { exact: false }).first(),
+        ).toBeVisible();
+      await expect(readme.getByText("[o que está estudando]")).toBeVisible();
+      await expect(readme.getByText("[hobby]")).toBeVisible();
+      await expect(readme).toContainText("Notas de degustação");
+      await expect(readme).toContainText("Meu currículo em PDF");
+      await expect(readme.getByText("[PDF do currículo]")).toBeVisible();
+      await expect(
+        readme.getByRole("img", { name: /Imagem pendente/ }),
+      ).toBeVisible();
+    });
+  });
+}
+
+test("Sutil: ponte nas experiências e azulejo no README", async ({ page }) => {
+  await abrirNoTema(page, "sutil");
+  await expect(page.locator('[data-decor="ponte"]')).toHaveCount(1);
+  await expect(
+    page
+      .getByRole("region", { name: "README" })
+      .locator('[data-decor="azulejo"]'),
+  ).toHaveCount(1);
+});
+
+test("Oficina: sem a ponte nem o azulejo do Sutil", async ({ page }) => {
+  await abrirNoTema(page, "oficina");
+  await expect(page.locator('[data-decor="ponte"]')).toHaveCount(0);
+  await expect(page.locator('[data-decor="azulejo"]')).toHaveCount(0);
+});

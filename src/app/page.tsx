@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { TrocarUniverso } from "@/components/TrocarUniverso";
 import { Dock } from "@/components/dock/Dock";
 import { Contato } from "@/components/secoes/Contato";
+import { Experiencias } from "@/components/secoes/Experiencias";
+import { Readme } from "@/components/secoes/Readme";
 import { Rodape } from "@/components/secoes/Rodape";
 import { Topo } from "@/components/secoes/Topo";
 import { Trajetoria } from "@/components/secoes/Trajetoria";
@@ -88,6 +90,8 @@ export default async function Home() {
       <main>
         <Topo tema={tema} />
         <Trajetoria />
+        <Experiencias tema={tema} />
+        <Readme tema={tema} />
         {tema === "sutil" && <Contato />}
       </main>
       <Rodape tema={tema} />
