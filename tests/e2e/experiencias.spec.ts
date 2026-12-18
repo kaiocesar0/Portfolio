@@ -59,7 +59,7 @@ for (const tema of TEMAS) {
       await expect(readme).toContainText("Meu currículo em PDF");
       await expect(readme.getByText("[PDF do currículo]")).toBeVisible();
       await expect(
-        readme.getByRole("img", { name: /Imagem pendente/ }),
+        readme.getByRole("img", { name: /na foto original/ }),
       ).toBeVisible();
     });
   });

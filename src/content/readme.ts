@@ -41,10 +41,10 @@ export const readme: Readme = {
     "Playwright",
   ],
   curriculo: { pendente: "PDF do currículo" },
-  // A foto atual já aparece no topo; aqui vai uma foto real do dia a dia.
+  // A foto original; no topo ela aparece na versão de cada universo.
   foto: {
-    src: null,
-    alt: "Foto real do Kaio, sem filtro",
-    rotulo: "Foto real, sem filtro",
+    src: "/images/fotoPerfil.jpg",
+    alt: "Kaio Cabral ao ar livre, na foto original",
+    rotulo: "Foto original",
   },
 };

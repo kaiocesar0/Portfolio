@@ -106,7 +106,7 @@ Uma imagem com `src: null` aparece como espaço reservado hachurado com a etique
 
 | Onde aparece                   | Proporção | Onde editar                       |
 | ------------------------------ | --------- | --------------------------------- |
-| Foto real do README            | 4:5       | `foto` em `readme.ts`             |
+| Foto original, no README       | 4:5       | `foto` em `readme.ts`             |
 | Capa do livro ou curso         | 3:4       | `capa` em `estudos.ts`            |
 | Prints da Confraria            | 9:19      | projeto `confraria`               |
 | Prints da Defensoria e TabNews | 16:10     | projetos `defensoria` e `tabnews` |
