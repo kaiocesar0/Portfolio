@@ -22,13 +22,20 @@ export async function abrirNoTema(page: Page, tema: Tema) {
   await esperarAnimacoes(page);
 }
 
-/** Espera as animações de entrada (as finitas) terminarem. */
+/**
+ * Espera as animações de entrada (as finitas) terminarem. A barrinha dos
+ * carrosséis fica de fora: ela espera a seção aparecer na tela.
+ */
 export async function esperarAnimacoes(page: Page) {
   await page.evaluate(() =>
     Promise.all(
       document
         .getAnimations()
-        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .filter(
+          (a) =>
+            a.effect?.getTiming().iterations !== Infinity &&
+            (a as CSSAnimation).animationName !== "barra",
+        )
         .map((a) => a.finished.catch(() => undefined)),
     ),
   );

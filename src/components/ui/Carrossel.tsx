@@ -2,10 +2,14 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Seta } from "./Seta";
+import { Controles } from "./Controles";
+
+/** Tempo de cada item antes de passar ao próximo. */
+const DURACAO_MS = 7000;
 
 /**
- * No celular, uma fileira que desliza com o dedo, com setas e contador. A
+ * No celular, uma fileira que desliza com o dedo ou sozinha, com setas,
+ * contador e barrinha de tempo. A
  * partir de `md`, vira a grade definida em `className`. Sem JavaScript, a
  * fileira continua deslizando.
  *
@@ -44,7 +48,7 @@ export function Carrossel({
   };
 
   return (
-    <>
+    <div className="troca-auto">
       <div
         ref={trilho}
         onScroll={aoRolar}
@@ -56,16 +60,16 @@ export function Carrossel({
       >
         {children}
       </div>
-      <div className="mt-4 flex items-center gap-2 md:hidden">
-        <Seta rotulo={`Anterior: ${item}`} onClick={() => ir(-1)} voltar />
-        <Seta rotulo={`Próximo: ${item}`} onClick={() => ir(1)} />
-        <span
-          data-testid="contador"
-          className="ml-2 font-mono text-[12.5px] text-texto-2"
-        >
-          {atual + 1} / {total}
-        </span>
-      </div>
-    </>
+      <Controles
+        rotulos={{ anterior: `Anterior: ${item}`, proximo: `Próximo: ${item}` }}
+        atual={atual}
+        total={total}
+        duracao={DURACAO_MS}
+        regiao={trilho}
+        ir={ir}
+        aoAcabar={() => ir(1)}
+        className="mt-4 md:hidden"
+      />
+    </div>
   );
 }

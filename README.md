@@ -123,6 +123,7 @@ As imagens passam pelo `next/image`, que gera tamanhos e formatos otimizados. Ex
 - **Registro:** [`src/themes/registry.ts`](src/themes/registry.ts) tem nome, descrição, as cores do kit da marca e a cor da barra do navegador de cada universo.
 - **Arte do Migrações:** ondas, ponte, azulejo e igrejinha são componentes SVG em `src/components/decor/`.
 - **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Migrações), café com leite (Lote), moldura de latão (Oficina) e teia com a foto virando poeira (Multiverso). Cada universo tem o seu retrato em `public/images/topo-<tema>.webp`, gerado por IA a partir de fotos reais e depois recortado; os textos alternativos ficam em `retratos`, em `perfil.ts`. A poeira já vem no arquivo do Multiverso.
+- **Troca automática:** as recomendações (em todas as telas) e os projetos (no celular, onde são um carrossel) passam sozinhos quando a barrinha de `src/components/ui/Controles.tsx` enche. Nas recomendações, o tempo acompanha o tamanho do texto. Há botão de pausar, e o tempo para fora da tela.
 - **Emblema do botão:** a cada 3 s, um gesto curto do universo em `src/components/decor/EfeitoDoEmblema.tsx`: ondas (Migrações), fumacinha de café (Lote), engrenagem (Oficina) e cores desalinhadas (Multiverso). Para quando a lista está aberta.
 
 ## Marca

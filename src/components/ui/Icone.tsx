@@ -48,6 +48,7 @@ const desenhos: Record<NomeIcone, ReactNode> = {
       <circle cx="10" cy="10" r="2.5" />
     </>
   ),
+  pausa: <path d="M7 4.5v11M13 4.5v11" />,
   bandeira: <path d="M4 18V3M4 3h10l-2 3.5L14 10H4" />,
   casa: <path d="M3 9.5L10 4l7 5.5V17H3z" />,
   livro: (

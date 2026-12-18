@@ -32,6 +32,7 @@ export type NomeIcone =
   | "seta-baixo"
   | "seta"
   | "play"
+  | "pausa"
   | "busca";
 
 export type Imagem = {

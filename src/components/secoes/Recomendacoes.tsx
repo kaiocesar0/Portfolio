@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { perfil } from "@/content/perfil";
 import { PESSOAS_QUE_RECOMENDAM, recomendacoes } from "@/content/recomendacoes";
 import type { Organizacao, Recomendacao } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { LinkExterno } from "../LinkExterno";
 import { Icone } from "../ui/Icone";
-import { Seta } from "../ui/Seta";
+import { Controles } from "../ui/Controles";
 import { Sigla } from "../ui/Sigla";
 
 type Grupo = {
@@ -33,15 +33,27 @@ function agrupar(lista: readonly Recomendacao[]): Grupo[] {
 
 const GRUPOS = agrupar(recomendacoes);
 
+/** Tempo para ler com calma: cerca de 28 letras por segundo, no mínimo 8 s. */
+function tempoDeLeitura(texto: string) {
+  return Math.max(8000, texto.length * 35);
+}
+
 /**
  * Recomendações do LinkedIn: avatares agrupados por empresa à esquerda e a
- * recomendação escolhida à direita, com setas e contador.
+ * recomendação escolhida à direita, que troca sozinha depois do tempo de
+ * leitura. Todas ficam empilhadas no mesmo lugar, para a altura não mudar a
+ * cada troca e empurrar o resto da página.
  */
 export function Recomendacoes() {
   const [atual, setAtual] = useState(0);
   const total = recomendacoes.length;
-  const rec = recomendacoes[atual]!;
-  const ir = (passo: number) => setAtual((i) => (i + passo + total) % total);
+  const regiao = useRef<HTMLDivElement>(null);
+  // Leitores de tela anunciam só as trocas pedidas por quem está lendo.
+  const [sozinha, setSozinha] = useState(false);
+  const mostrar = (indice: number, automatica = false) => {
+    setSozinha(automatica);
+    setAtual((indice + total) % total);
+  };
 
   return (
     <section
@@ -64,7 +76,10 @@ export function Recomendacoes() {
           <Icone nome="externo" tamanho={14} />
         </LinkExterno>
       </div>
-      <div className="grid items-start gap-8 md:grid-cols-[300px_minmax(0,1fr)] md:gap-12">
+      <div
+        ref={regiao}
+        className="troca-auto grid items-start gap-8 md:grid-cols-[300px_minmax(0,1fr)] md:gap-12"
+      >
         <div className="flex flex-col gap-[22px] rounded-[18px] border border-linha bg-superficie p-[22px]">
           <span className="font-mono text-[13px] text-texto-2">
             {PESSOAS_QUE_RECOMENDAM} pessoas recomendam
@@ -74,11 +89,11 @@ export function Recomendacoes() {
               key={g.empresa.nome}
               grupo={g}
               atual={atual}
-              ir={setAtual}
+              ir={mostrar}
             />
           ))}
         </div>
-        <figure className="relative m-0 pt-2 pl-10 sm:pl-14">
+        <div className="relative pt-2 pl-10 sm:pl-14">
           <span
             aria-hidden="true"
             className="absolute -top-[18px] left-0 titulo text-[72px] leading-none text-destaque-2 sm:text-[96px]"
@@ -86,38 +101,48 @@ export function Recomendacoes() {
             “
           </span>
           <div
-            key={atual}
-            aria-live="polite"
-            className="motion-safe:animate-[aparecer_320ms_ease-out_both]"
+            aria-live={sozinha ? "off" : "polite"}
+            className="troca-leitura grid"
           >
-            <blockquote className="m-0 text-[clamp(19px,1.9vw,24px)] leading-relaxed">
-              {rec.texto}
-            </blockquote>
-            <figcaption className="mt-7 flex items-center gap-3.5 border-t border-linha pt-5">
-              <Foto recomendacao={rec} tamanho="size-[52px]" />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <strong>{rec.nome}</strong>
-                <span className="font-mono text-[12.5px] text-texto-2">
-                  {rec.detalhe}
-                </span>
-              </span>
-            </figcaption>
+            {recomendacoes.map((rec, i) => (
+              <figure
+                key={i}
+                className={cn(
+                  "m-0 [grid-area:1/1]",
+                  i === atual
+                    ? "motion-safe:animate-[aparecer_320ms_ease-out_both]"
+                    : "invisible",
+                )}
+              >
+                <blockquote className="m-0 text-[clamp(19px,1.9vw,24px)] leading-relaxed">
+                  {rec.texto}
+                </blockquote>
+                <figcaption className="mt-7 flex items-center gap-3.5 border-t border-linha pt-5">
+                  <Foto recomendacao={rec} tamanho="size-[52px]" />
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <strong>{rec.nome}</strong>
+                    <span className="font-mono text-[12.5px] text-texto-2">
+                      {rec.detalhe}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-          <div className="mt-6 flex items-center gap-2">
-            <Seta
-              rotulo="Recomendação anterior"
-              onClick={() => ir(-1)}
-              voltar
-            />
-            <Seta rotulo="Próxima recomendação" onClick={() => ir(1)} />
-            <span
-              data-testid="contador"
-              className="ml-2 font-mono text-[12.5px] text-texto-2"
-            >
-              {atual + 1} / {total}
-            </span>
-          </div>
-        </figure>
+          <Controles
+            rotulos={{
+              anterior: "Recomendação anterior",
+              proximo: "Próxima recomendação",
+            }}
+            atual={atual}
+            total={total}
+            duracao={tempoDeLeitura(recomendacoes[atual]!.texto)}
+            regiao={regiao}
+            ir={(passo) => mostrar(atual + passo)}
+            aoAcabar={() => mostrar(atual + 1, true)}
+            className="mt-6"
+          />
+        </div>
       </div>
     </section>
   );

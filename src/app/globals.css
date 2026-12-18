@@ -297,6 +297,34 @@
   }
 }
 
+/* Barrinha de tempo dos carrosséis (ui/Controles): quando enche, troca. */
+@layer components {
+  .barra {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .barra {
+      animation: barra 8s linear both;
+    }
+    .barra[data-parada="true"],
+    .troca-auto:has(:focus-visible:not([data-pausar])) .barra {
+      animation-play-state: paused;
+    }
+    @media (hover: hover) {
+      .troca-auto:has(.troca-leitura:hover) .barra {
+        animation-play-state: paused;
+      }
+    }
+  }
+}
+
+@keyframes barra {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Títulos: a fonte, o peso e o espaçamento vêm do universo. */
 @utility titulo {
   font-family: var(--f-titulo);
