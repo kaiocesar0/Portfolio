@@ -70,7 +70,7 @@ for (const tema of TEMAS) {
       expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
     });
 
-    test("trajetória de 2018 a 2026 com o ponto atual", async ({
+    test("trajetória de 2022 a 2026 com o ponto atual", async ({
       page,
       isMobile,
     }) => {
@@ -84,8 +84,8 @@ for (const tema of TEMAS) {
       const lista = page
         .getByRole("region", { name: "Trajetória" })
         .getByRole("listitem");
-      await expect(lista).toHaveCount(6);
-      await expect(lista.first()).toContainText("2018");
+      await expect(lista).toHaveCount(4);
+      await expect(lista.first()).toContainText("2022");
       await expect(lista.last()).toContainText("Assessor de Tecnologia");
       await expect(lista.last()).toHaveAttribute("aria-current", "step");
     });

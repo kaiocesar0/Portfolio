@@ -13,7 +13,7 @@ for (const tema of TEMAS) {
         secao.getByRole("heading", { level: 2, name: "Minhas experiências" }),
       ).toBeVisible();
       const cards = secao.locator("details");
-      await expect(cards).toHaveCount(3);
+      await expect(cards).toHaveCount(2);
       await expect(cards.nth(0)).toHaveAttribute("open", "");
       await expect(cards.nth(1)).not.toHaveAttribute("open", "");
       await expect(cards.nth(0)).toContainText("Defensoria Pública de SC");
@@ -34,7 +34,7 @@ for (const tema of TEMAS) {
     });
 
     test("abre pelo teclado", async ({ page }) => {
-      const card = page.locator("#experiencia details").nth(2);
+      const card = page.locator("#experiencia details").nth(1);
       await card.locator("summary").focus();
       await page.keyboard.press("Enter");
       await expect(card).toHaveAttribute("open", "");

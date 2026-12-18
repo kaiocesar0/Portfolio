@@ -126,8 +126,8 @@ describe("topo", () => {
 });
 
 describe("trajetória e experiências", () => {
-  it("vai de 2018 a 2026 e termina no cargo atual", () => {
-    expect(trajetoria[0]?.ano).toBe("2018");
+  it("vai de 2022 a 2026 e termina no cargo atual", () => {
+    expect(trajetoria[0]?.ano).toBe("2022");
     expect(trajetoria.at(-1)).toEqual({
       ano: "2026",
       texto: "Assessor de Tecnologia",
