@@ -93,3 +93,26 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  iphone:
+    name: Playwright iPhone (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps webkit
+      - run: pnpm test:e2e:iphone
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-iphone
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { TEMAS, abrirNoTema } from "./ajuda";
+import { TEMAS, abrirNoTema, acionar } from "./ajuda";
 
 const NOMES = {
   sutil: "Migrações",
@@ -59,55 +59,65 @@ for (const tema of TEMAS) {
   });
 }
 
-test("clicar num quadro troca de universo", async ({ page }) => {
-  await abrirNoTema(page, "sutil");
-  await page
-    .locator("#universos")
-    .getByRole("link", { name: "Entrar no universo Multiverso" })
-    .click();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-theme",
-    "multiverso",
-  );
-  await expect(
-    page.getByRole("link", { name: "Universo atual: Multiverso" }),
-  ).toBeVisible();
-});
+test(
+  "clicar num quadro troca de universo",
+  { tag: "@iphone" },
+  async ({ page, isMobile }) => {
+    await abrirNoTema(page, "sutil");
+    await acionar(
+      page
+        .locator("#universos")
+        .getByRole("link", { name: "Entrar no universo Multiverso" }),
+      isMobile,
+    );
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      "multiverso",
+    );
+    await expect(
+      page.getByRole("link", { name: "Universo atual: Multiverso" }),
+    ).toBeVisible();
+  },
+);
 
 test.describe("projetos no celular", () => {
   test.skip(({ isMobile }) => !isMobile, "só no celular");
 
-  test("ficam num carrossel que desliza com o dedo", async ({ page }) => {
-    await abrirNoTema(page, "sutil");
-    const secao = page.locator("#projetos");
-    const cartoes = secao.getByRole("article");
-    const trilho = secao.getByTestId("trilho");
-    // O cartão é mais alto que a tela: o que conta é caber na largura.
-    const inteiroNaLargura = (i: number) =>
-      expect
-        .poll(async () => {
-          const c = (await cartoes.nth(i).boundingBox())!;
-          return c.x >= 0 && c.x + c.width <= 390;
-        })
-        .toBe(true);
-    const a = (await cartoes.nth(0).boundingBox())!;
-    const b = (await cartoes.nth(1).boundingBox())!;
-    expect(Math.abs(a.y - b.y)).toBeLessThan(2);
-    // O próximo aparece na beirada, para mostrar que há mais.
-    expect(b.x).toBeLessThan(390);
-    await expect(trilho).toHaveAttribute("data-atual", "0");
-    for (const i of [1, 2]) {
-      await trilho.evaluate((el, i) => {
-        el.scrollTo({ left: (el.children[i] as HTMLElement).offsetLeft });
-      }, i);
-      await expect(trilho).toHaveAttribute("data-atual", String(i));
-      await inteiroNaLargura(i);
-    }
-    // A página em si não rola para o lado.
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(390);
-  });
+  test(
+    "ficam num carrossel que desliza com o dedo",
+    { tag: "@iphone" },
+    async ({ page }) => {
+      await abrirNoTema(page, "sutil");
+      const secao = page.locator("#projetos");
+      const cartoes = secao.getByRole("article");
+      const trilho = secao.getByTestId("trilho");
+      // O cartão é mais alto que a tela: o que conta é caber na largura.
+      const inteiroNaLargura = (i: number) =>
+        expect
+          .poll(async () => {
+            const c = (await cartoes.nth(i).boundingBox())!;
+            return c.x >= 0 && c.x + c.width <= 390;
+          })
+          .toBe(true);
+      const a = (await cartoes.nth(0).boundingBox())!;
+      const b = (await cartoes.nth(1).boundingBox())!;
+      expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+      // O próximo aparece na beirada, para mostrar que há mais.
+      expect(b.x).toBeLessThan(390);
+      await expect(trilho).toHaveAttribute("data-atual", "0");
+      for (const i of [1, 2]) {
+        await trilho.evaluate((el, i) => {
+          el.scrollTo({ left: (el.children[i] as HTMLElement).offsetLeft });
+        }, i);
+        await expect(trilho).toHaveAttribute("data-atual", String(i));
+        await inteiroNaLargura(i);
+      }
+      // A página em si não rola para o lado.
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(390);
+    },
+  );
 });
 
 test("no computador os projetos ficam em bento, sem setas", async ({

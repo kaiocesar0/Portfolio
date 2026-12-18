@@ -39,6 +39,7 @@ Para ver um universo direto: http://localhost:3000/?universo=lote (ou `sutil`, `
 | `pnpm typecheck`            | TypeScript sem emitir arquivos                                                      |
 | `pnpm test`                 | Testes de unidade (Vitest)                                                          |
 | `pnpm test:e2e`             | Testes de ponta a ponta (Playwright + axe); faz o build e sobe o site na porta 3100 |
+| `pnpm test:e2e:iphone`      | Só os testes essenciais, no WebKit (o motor do Safari), em tela de iPhone           |
 | `pnpm check`                | Lint, tipos, Vitest e build, nessa ordem                                            |
 
 ### Testes
@@ -50,6 +51,8 @@ Para ver um universo direto: http://localhost:3000/?universo=lote (ou `sutil`, `
   - Troca de universo: sem recarregar e lembrada depois do reload; também funciona sem JavaScript.
   - Paleta ⌘K: abre e fecha por teclado, foco preso, setas, Enter, copiar e-mail e trocar universo.
   - SEO: prévia certa para cada universo.
+
+- **iPhone:** os testes marcados com `@iphone` (trocar de universo, carrosséis, experiências) rodam também no WebKit. Não substitui um aparelho real. Na sua máquina, instale antes com `pnpm exec playwright install --with-deps webkit` (pede sudo); no GitHub roda sozinho.
 
 Na primeira vez, instale o navegador: `pnpm exec playwright install chromium`.
 
@@ -64,7 +67,7 @@ Na primeira vez, instale o navegador: `pnpm exec playwright install chromium`.
 
 ### CI
 
-`.github/workflows/ci.yml` roda a cada push na `main` e em pull requests, com jobs separados: **ESLint**, **Prettier**, **TypeScript**, **Vitest** e **Playwright** (build + E2E + axe), este dividido em 4 partes que rodam ao mesmo tempo. Quando o Playwright falha, os resultados ficam como artefato por 7 dias.
+`.github/workflows/ci.yml` roda a cada push na `main` e em pull requests, com jobs separados: **ESLint**, **Prettier**, **TypeScript**, **Vitest** e **Playwright** (build + E2E + axe), este dividido em 4 partes que rodam ao mesmo tempo, mais os essenciais no **WebKit**. Quando o Playwright falha, os resultados ficam como artefato por 7 dias.
 
 ## Como trocar o conteúdo
 

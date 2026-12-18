@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { TEMAS, abrirNoTema } from "./ajuda";
+import { TEMAS, abrirNoTema, acionar } from "./ajuda";
 
 const EMAIL = "kcesar0910@gmail.com";
 
@@ -10,30 +10,33 @@ for (const tema of TEMAS) {
       await abrirNoTema(page, tema);
     });
 
-    test("dock com KC, seções e contato", async ({ page }) => {
-      const dock = page.getByRole("navigation", { name: "Seções" });
-      await expect(dock).toBeVisible();
-      await expect(dock.getByRole("link", { name: "Início" })).toHaveAttribute(
-        "href",
-        "#topo",
-      );
-      for (const [nome, href] of [
-        ["Experiência", "#experiencia"],
-        ["Projetos", "#projetos"],
-        ["Recomendações", "#recomendacoes"],
-        ["Certificados", "#certificados"],
-        ["Contato", "#contato"],
-      ]) {
+    test(
+      "dock com KC, seções e contato",
+      { tag: "@iphone" },
+      async ({ page }) => {
+        const dock = page.getByRole("navigation", { name: "Seções" });
+        await expect(dock).toBeVisible();
         await expect(
-          dock.getByRole("link", { name: nome, exact: true }),
-        ).toHaveAttribute("href", href!);
-      }
-      // O dock cabe na tela.
-      const caixa = await dock.boundingBox();
-      const largura = page.viewportSize()!.width;
-      expect(caixa!.x).toBeGreaterThanOrEqual(0);
-      expect(caixa!.x + caixa!.width).toBeLessThanOrEqual(largura);
-    });
+          dock.getByRole("link", { name: "Início" }),
+        ).toHaveAttribute("href", "#topo");
+        for (const [nome, href] of [
+          ["Experiência", "#experiencia"],
+          ["Projetos", "#projetos"],
+          ["Recomendações", "#recomendacoes"],
+          ["Certificados", "#certificados"],
+          ["Contato", "#contato"],
+        ]) {
+          await expect(
+            dock.getByRole("link", { name: nome, exact: true }),
+          ).toHaveAttribute("href", href!);
+        }
+        // O dock cabe na tela.
+        const caixa = await dock.boundingBox();
+        const largura = page.viewportSize()!.width;
+        expect(caixa!.x).toBeGreaterThanOrEqual(0);
+        expect(caixa!.x + caixa!.width).toBeLessThanOrEqual(largura);
+      },
+    );
 
     test("relógio de São José no desktop, escondido no celular", async ({
       page,
@@ -74,14 +77,18 @@ for (const tema of TEMAS) {
       await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     });
 
-    test("nada passa da largura da tela", async ({ page }) => {
-      const sobra = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      );
-      expect(sobra).toBeLessThanOrEqual(0);
-    });
+    test(
+      "nada passa da largura da tela",
+      { tag: "@iphone" },
+      async ({ page }) => {
+        const sobra = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+        expect(sobra).toBeLessThanOrEqual(0);
+      },
+    );
 
     test("axe sem violações sérias", async ({ page }) => {
       const { violations } = await new AxeBuilder({ page }).analyze();
@@ -112,97 +119,119 @@ test.describe("trocar universo", () => {
     expect((await icone.boundingBox())!.width).toBeGreaterThan(circulo.width);
   });
 
-  test("abre os outros três, Esc fecha e devolve o foco", async ({ page }) => {
-    await abrirNoTema(page, "sutil");
-    const botao = page.getByRole("button", { name: /^Trocar universo/ });
-    await botao.click();
-    const painel = page.getByRole("navigation", { name: "Universos" });
-    await expect(painel).toBeVisible();
-    await expect(painel.getByRole("link")).toHaveText([
-      "Lote de café",
-      "Oficina",
-      "Multiverso",
-    ]);
-    await expect(painel.locator("a:focus")).toHaveCount(1);
-    await page.keyboard.press("Escape");
-    await expect(painel).toBeHidden();
-    await expect(botao).toBeFocused();
-  });
+  test(
+    "abre os outros três, Esc fecha e devolve o foco",
+    { tag: "@iphone" },
+    async ({ page }) => {
+      await abrirNoTema(page, "sutil");
+      const botao = page.getByRole("button", { name: /^Trocar universo/ });
+      await botao.click();
+      const painel = page.getByRole("navigation", { name: "Universos" });
+      await expect(painel).toBeVisible();
+      await expect(painel.getByRole("link")).toHaveText([
+        "Lote de café",
+        "Oficina",
+        "Multiverso",
+      ]);
+      await expect(painel.locator("a:focus")).toHaveCount(1);
+      await page.keyboard.press("Escape");
+      await expect(painel).toBeHidden();
+      await expect(botao).toBeFocused();
+    },
+  );
 
-  test("a troca vale na hora e é lembrada depois de recarregar", async ({
-    page,
-  }) => {
-    await abrirNoTema(page, "sutil");
-    await page.getByRole("button", { name: /^Trocar universo/ }).click();
-    await page
-      .getByRole("navigation", { name: "Universos" })
-      .getByRole("link", { name: /Oficina/ })
-      .click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
-  });
+  test(
+    "a troca vale na hora e é lembrada depois de recarregar",
+    { tag: "@iphone" },
+    async ({ page, isMobile }) => {
+      await abrirNoTema(page, "sutil");
+      await acionar(
+        page.getByRole("button", { name: /^Trocar universo/ }),
+        isMobile,
+      );
+      await acionar(
+        page
+          .getByRole("navigation", { name: "Universos" })
+          .getByRole("link", { name: /Oficina/ }),
+        isMobile,
+      );
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "oficina",
+      );
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "oficina",
+      );
+    },
+  );
 
-  test("no iPhone, tocar num universo troca mesmo sem o link ganhar foco", async ({
-    page,
-  }) => {
-    await abrirNoTema(page, "sutil");
-    const botao = page.getByRole("button", { name: /^Trocar universo/ });
-    await botao.click();
-    const painel = page.getByRole("navigation", { name: "Universos" });
-    await expect(painel.locator("a:focus")).toHaveCount(1);
-    // O Safari do iOS não dá foco ao link tocado: o foco só se perde, antes
-    // do clique. A lista precisa continuar aberta para o clique valer.
-    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
-    await expect(painel).toBeVisible();
-    await painel
-      .getByRole("link", { name: /Multiverso/ })
-      .click({ timeout: 5000 });
-    await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
-      "multiverso",
-    );
-  });
+  test(
+    "no iPhone, tocar num universo troca mesmo sem o link ganhar foco",
+    { tag: "@iphone" },
+    async ({ page }) => {
+      await abrirNoTema(page, "sutil");
+      const botao = page.getByRole("button", { name: /^Trocar universo/ });
+      await botao.click();
+      const painel = page.getByRole("navigation", { name: "Universos" });
+      await expect(painel.locator("a:focus")).toHaveCount(1);
+      // O Safari do iOS não dá foco ao link tocado: o foco só se perde, antes
+      // do clique. A lista precisa continuar aberta para o clique valer.
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+      await expect(painel).toBeVisible();
+      await painel
+        .getByRole("link", { name: /Multiverso/ })
+        .click({ timeout: 5000 });
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "multiverso",
+      );
+    },
+  );
 
-  test("depois do link /?universo=, a troca pelo botão não é desfeita", async ({
-    page,
-  }) => {
-    await page.goto("/?universo=lote");
-    await expect(page).toHaveURL(/\/$/);
-    await page.getByRole("button", { name: /^Trocar universo/ }).click();
-    await page
-      .getByRole("navigation", { name: "Universos" })
-      .getByRole("link", { name: /Multiverso/ })
-      .click();
-    await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
-      "multiverso",
-    );
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
-      "multiverso",
-    );
-  });
+  test(
+    "depois do link /?universo=, a troca pelo botão não é desfeita",
+    { tag: "@iphone" },
+    async ({ page }) => {
+      await page.goto("/?universo=lote");
+      await expect(page).toHaveURL(/\/$/);
+      await page.getByRole("button", { name: /^Trocar universo/ }).click();
+      await page
+        .getByRole("navigation", { name: "Universos" })
+        .getByRole("link", { name: /Multiverso/ })
+        .click();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "multiverso",
+      );
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        "multiverso",
+      );
+    },
+  );
 
   for (const tema of TEMAS) {
-    test(`no celular não cobre os botões do topo (${tema})`, async ({
-      page,
-      isMobile,
-    }) => {
-      test.skip(!isMobile, "só no celular");
-      await abrirNoTema(page, tema);
-      const botao = page.getByRole("button", { name: /^Trocar universo/ });
-      const fixo = (await botao.boundingBox())!;
-      const topo = page.locator("#topo");
-      for (const acao of [
-        topo.getByRole("link", { name: "Ver recomendações" }),
-        topo.getByRole("button", { name: /Copiar e-mail/ }),
-      ]) {
-        const caixa = (await acao.boundingBox())!;
-        expect(caixa.x + caixa.width).toBeLessThanOrEqual(fixo.x);
-      }
-    });
+    test(
+      `no celular não cobre os botões do topo (${tema})`,
+      { tag: "@iphone" },
+      async ({ page, isMobile }) => {
+        test.skip(!isMobile, "só no celular");
+        await abrirNoTema(page, tema);
+        const botao = page.getByRole("button", { name: /^Trocar universo/ });
+        const fixo = (await botao.boundingBox())!;
+        const topo = page.locator("#topo");
+        for (const acao of [
+          topo.getByRole("link", { name: "Ver recomendações" }),
+          topo.getByRole("button", { name: /Copiar e-mail/ }),
+        ]) {
+          const caixa = (await acao.boundingBox())!;
+          expect(caixa.x + caixa.width).toBeLessThanOrEqual(fixo.x);
+        }
+      },
+    );
   }
 
   for (const tema of TEMAS) {
