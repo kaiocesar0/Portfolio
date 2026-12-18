@@ -27,11 +27,24 @@ export const projetos: readonly Projeto[] = [
       rotulo: "Ver código",
       href: "https://github.com/kaiocesar0/cafe-com-geti",
     },
-    imagem: {
-      src: "/images/confraria-estoque.png",
-      alt: "Tela de estoque da Confraria do Café: café e leite em nível crítico, filtro em dia, com o próximo da vez de cada item",
-      rotulo: "Print · Confraria do Café",
-    },
+    formato: "celular",
+    imagens: [
+      {
+        src: "/images/confraria-celular.png",
+        alt: "Painel da Confraria do Café no celular: itens cadastrados, estoque baixo e itens sem estoque",
+        rotulo: "Print · Confraria do Café",
+      },
+      {
+        src: "/images/confraria-estoque.png",
+        alt: "Tela de estoque da Confraria do Café: café e leite em nível crítico, filtro em dia, com o próximo da vez de cada item",
+        rotulo: "Print · Estoque",
+      },
+      {
+        src: "/images/confraria-proximo.png",
+        alt: "Fila de contribuição do café, ordenada por quem trouxe menos e, no empate, por quem está há mais tempo sem trazer",
+        rotulo: "Print · Próximo da vez",
+      },
+    ],
   },
   {
     id: "defensoria",
@@ -46,11 +59,14 @@ export const projetos: readonly Projeto[] = [
       rotulo: "defensoria.sc.def.br",
       href: "https://defensoria.sc.def.br",
     },
-    imagem: {
-      src: "/images/defensoria-home.png",
-      alt: "Página inicial do novo site da Defensoria Pública de SC, com o destaque “Estamos de cara nova!” e os atalhos de atendimento",
-      rotulo: "Print · Site da Defensoria Pública de SC",
-    },
+    formato: "desktop",
+    imagens: [
+      {
+        src: "/images/defensoria-home.png",
+        alt: "Página inicial do novo site da Defensoria Pública de SC, com o destaque “Estamos de cara nova!” e os atalhos de atendimento",
+        rotulo: "Print · Site da Defensoria Pública de SC",
+      },
+    ],
   },
   {
     id: "tabnews",
@@ -65,10 +81,13 @@ export const projetos: readonly Projeto[] = [
       rotulo: "Ver código",
       href: "https://github.com/kaiocesar0/clone-tabnews",
     },
-    imagem: {
-      src: "/images/tabnews.png",
-      alt: "Testes do clone do TabNews no GitHub Actions: 14 suítes e 58 testes passando",
-      rotulo: "Print · Clone do TabNews",
-    },
+    formato: "desktop",
+    imagens: [
+      {
+        src: "/images/tabnews.png",
+        alt: "Testes do clone do TabNews no GitHub Actions: 14 suítes e 58 testes passando",
+        rotulo: "Print · Clone do TabNews",
+      },
+    ],
   },
 ];

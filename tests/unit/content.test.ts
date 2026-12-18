@@ -67,7 +67,7 @@ describe("conteúdo", () => {
     const imagens = [
       perfil.foto,
       readme.foto,
-      ...projetos.map((p) => p.imagem),
+      ...projetos.flatMap((p) => p.imagens),
     ];
     for (const img of imagens) {
       expect(img.alt.length).toBeGreaterThan(0);
@@ -148,6 +148,10 @@ describe("projetos", () => {
     expect(projetos.filter((p) => p.principal).map((p) => p.id)).toEqual([
       "confraria",
     ]);
+  });
+
+  it("todo projeto tem ao menos um print", () => {
+    for (const p of projetos) expect(p.imagens.length).toBeGreaterThan(0);
   });
 
   it("a Confraria mostra 15 pessoas, sem espaço reservado", () => {

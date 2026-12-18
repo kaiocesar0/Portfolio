@@ -32,8 +32,6 @@ export type NomeIcone =
   | "seta"
   | "play";
 
-export type Proporcao = "16/10" | "4/3" | "16/7" | "4/5";
-
 export type Imagem = {
   /** Caminho em /public. `null` mostra o espaço reservado. */
   src: string | null;
@@ -112,7 +110,9 @@ export type Projeto = {
   texto: TextoComPendencia;
   stack: readonly string[];
   link: Link;
-  imagem: Imagem;
+  /** Prints do projeto: uma tela de computador ou telas de celular. */
+  imagens: readonly Imagem[];
+  formato: "desktop" | "celular";
   principal: boolean;
 };
 

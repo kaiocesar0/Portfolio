@@ -3,10 +3,12 @@ import { TrocarUniverso } from "@/components/TrocarUniverso";
 import { Dock } from "@/components/dock/Dock";
 import { Contato } from "@/components/secoes/Contato";
 import { Experiencias } from "@/components/secoes/Experiencias";
+import { Projetos } from "@/components/secoes/Projetos";
 import { Readme } from "@/components/secoes/Readme";
 import { Rodape } from "@/components/secoes/Rodape";
 import { Topo } from "@/components/secoes/Topo";
 import { Trajetoria } from "@/components/secoes/Trajetoria";
+import { Universos } from "@/components/secoes/Universos";
 import { perfil } from "@/content";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
 import { pastaDosIcones, registro } from "@/themes/registry";
@@ -92,6 +94,8 @@ export default async function Home() {
         <Trajetoria />
         <Experiencias tema={tema} />
         <Readme tema={tema} />
+        <Universos tema={tema} />
+        <Projetos />
         {tema === "sutil" && <Contato />}
       </main>
       <Rodape tema={tema} />
