@@ -4,6 +4,7 @@ import type { TemaId } from "@/themes/ids";
 import { cn } from "@/lib/cn";
 import { Ponte } from "../decor/sutil/Ponte";
 import { Pilula } from "../ui/Pilula";
+import { Sigla } from "../ui/Sigla";
 
 /**
  * Linha do tempo vertical numerada. Cada experiência é um <details> com o
@@ -73,22 +74,10 @@ function Item({
       >
         <summary className="grid grid-cols-1 items-start gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
           <span className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "inline-flex size-[34px] shrink-0 items-center justify-center rounded-[9px] font-mono text-[13px] font-bold",
-                e.organizacao.cor
-                  ? "text-white"
-                  : "bg-destaque text-sobre-destaque",
-              )}
-              style={
-                e.organizacao.cor
-                  ? { background: e.organizacao.cor }
-                  : undefined
-              }
-            >
-              {e.organizacao.sigla}
-            </span>
+            <Sigla
+              organizacao={e.organizacao}
+              className="size-[34px] rounded-[9px] text-[13px]"
+            />
             <span className="flex min-w-0 flex-col">
               <span className="titulo text-[19px] leading-[1.2] tracking-normal sm:text-[22px]">
                 {e.organizacao.nome}

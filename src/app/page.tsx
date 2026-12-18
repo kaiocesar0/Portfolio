@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { TrocarUniverso } from "@/components/TrocarUniverso";
 import { Dock } from "@/components/dock/Dock";
+import { Canais } from "@/components/secoes/Canais";
 import { Contato } from "@/components/secoes/Contato";
+import { Estudos } from "@/components/secoes/Estudos";
 import { Experiencias } from "@/components/secoes/Experiencias";
 import { Projetos } from "@/components/secoes/Projetos";
 import { Readme } from "@/components/secoes/Readme";
+import { Recomendacoes } from "@/components/secoes/Recomendacoes";
 import { Rodape } from "@/components/secoes/Rodape";
 import { Topo } from "@/components/secoes/Topo";
 import { Trajetoria } from "@/components/secoes/Trajetoria";
@@ -96,6 +99,9 @@ export default async function Home() {
         <Readme tema={tema} />
         <Universos tema={tema} />
         <Projetos />
+        <Recomendacoes />
+        <Canais />
+        <Estudos />
         {tema === "sutil" && <Contato />}
       </main>
       <Rodape tema={tema} />
