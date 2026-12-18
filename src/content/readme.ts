@@ -26,7 +26,7 @@ export const readme: Readme = {
       icone: "balao",
       rotulo: "Curiosidade:",
       texto: [
-        "já morei no Rio, em BH e em Floripa, e cada lugar deixou uma cor nesta página",
+        "já morei no Rio, em BH e em Floripa, e cada lugar me moldou e deixou uma marca",
       ],
     },
   ],
