@@ -184,6 +184,29 @@ test.describe("trocar universo", () => {
     });
   }
 
+  for (const tema of TEMAS) {
+    test(`o emblema tem o efeito do universo (${tema})`, async ({ page }) => {
+      await abrirNoTema(page, tema);
+      const botao = page.getByRole("button", { name: /^Trocar universo/ });
+      const efeito = page.locator("[data-efeito]");
+      const animacoes = () =>
+        botao
+          .locator("..")
+          .evaluate((el) => el.getAnimations({ subtree: true }).length);
+      await expect(efeito).toHaveAttribute("data-efeito", tema);
+      expect(await animacoes()).toBeGreaterThan(0);
+
+      // Com a lista aberta ele já cumpriu o papel: para.
+      await botao.click();
+      await expect(efeito).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(efeito).toHaveCount(1);
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect.poll(animacoes).toBe(0);
+    });
+  }
+
   test("aviso da primeira visita aparece uma vez só", async ({ page }) => {
     await page.goto("/");
     const aviso = page.getByText("Este portfólio tem 4 universos");

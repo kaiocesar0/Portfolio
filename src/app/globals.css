@@ -139,6 +139,164 @@
   }
 }
 
+/*
+ * Emblema do universo atual (botão fixo): a cada 10 s, um gesto de até 2 s e
+ * depois descanso. Os quadros vão só até 20% do ciclo por isso. `--passo`
+ * atrasa uma peça em relação à outra. Sem movimento, as peças não aparecem.
+ */
+@layer components {
+  .emblema-onda,
+  .emblema-fumaca,
+  .emblema-engrenagem,
+  .emblema-copia {
+    opacity: 0;
+  }
+  .emblema-onda,
+  .emblema-copia {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .emblema-onda {
+    border-width: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .emblema-onda,
+    .emblema-fumaca,
+    .emblema-engrenagem,
+    .emblema-copia,
+    [class*="emblema-icone-"] {
+      animation: 10s ease-in-out calc(2s + var(--passo, 0ms)) infinite;
+    }
+    .emblema-onda {
+      animation-name: emblema-onda;
+      animation-timing-function: ease-out;
+    }
+    .emblema-fumaca {
+      animation-name: emblema-fumaca;
+    }
+    .emblema-engrenagem {
+      animation-name: emblema-engrenagem;
+    }
+    .emblema-copia {
+      animation-name: emblema-copia;
+      animation-timing-function: step-end;
+    }
+    .emblema-icone-sutil,
+    .emblema-icone-lote {
+      animation-name: emblema-balanco;
+    }
+    .emblema-icone-multiverso {
+      animation-name: emblema-travadinha;
+      animation-timing-function: step-end;
+    }
+  }
+}
+
+/* Anel que se abre como onda; 1.5 é o limite para caber na tela do celular. */
+@keyframes emblema-onda {
+  0% {
+    opacity: 0.9;
+    transform: none;
+  }
+  13%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes emblema-fumaca {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  6% {
+    opacity: 0.95;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes emblema-engrenagem {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  9% {
+    transform: scale(1) rotate(75deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1) rotate(150deg);
+  }
+  18%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(150deg);
+  }
+}
+
+@keyframes emblema-balanco {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+  3% {
+    transform: rotate(-12deg);
+  }
+  7% {
+    transform: rotate(9deg);
+  }
+  11% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes emblema-copia {
+  0%,
+  10% {
+    opacity: 0.9;
+    transform: translate(calc(var(--lado, 1) * 5px), -1px);
+  }
+  3% {
+    transform: translate(calc(var(--lado, 1) * -4px), 2px);
+  }
+  6% {
+    opacity: 0;
+  }
+  13%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes emblema-travadinha {
+  0% {
+    transform: translate(-3px, 1px) skewX(-6deg);
+  }
+  3% {
+    transform: translate(3px, -1px) skewX(5deg);
+  }
+  6%,
+  13%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: translate(-2px, 0);
+  }
+}
+
 /* Títulos: a fonte, o peso e o espaçamento vêm do universo. */
 @utility titulo {
   font-family: var(--f-titulo);

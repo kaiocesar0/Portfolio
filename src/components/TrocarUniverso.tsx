@@ -9,9 +9,11 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
+import { cn } from "@/lib/cn";
 import type { TemaId } from "@/themes/ids";
 import { ORDEM, registro } from "@/themes/registry";
 import { hrefDoUniverso, useTrocarUniverso } from "@/themes/useTrocarUniverso";
+import { EfeitoDoEmblema } from "./decor/EfeitoDoEmblema";
 import { Avatar } from "./marca/Avatar";
 
 const CHAVE_AVISO = "universos-aviso-visto";
@@ -163,24 +165,29 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
         >
           {aviso ? "Este portfólio tem 4 universos" : ""}
         </p>
-        <button
-          ref={botao}
-          type="button"
-          aria-label={`Trocar universo. Atual: ${nomeAtual}`}
-          aria-expanded={aberto}
-          aria-controls={idPainel}
-          aria-busy={trocando || undefined}
-          onClick={() => {
-            setAviso(false);
-            setAberto((v) => !v);
-          }}
-          title="Trocar universo"
-          className="flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-full border-[1.5px] border-destaque bg-superficie p-0 shadow-[0_10px_28px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 aria-busy:cursor-progress aria-busy:opacity-80 motion-reduce:transition-none"
-        >
-          {/* 54 px num botão de 48: o desenho tem uma folga em volta, que a
+        <div className="relative isolate">
+          {!aberto && <EfeitoDoEmblema tema={tema} />}
+          <button
+            ref={botao}
+            type="button"
+            aria-label={`Trocar universo. Atual: ${nomeAtual}`}
+            aria-expanded={aberto}
+            aria-controls={idPainel}
+            aria-busy={trocando || undefined}
+            onClick={() => {
+              setAviso(false);
+              setAberto((v) => !v);
+            }}
+            title="Trocar universo"
+            className="relative flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-full border-[1.5px] border-destaque bg-superficie p-0 shadow-[0_10px_28px_rgba(0,0,0,.28)] transition-transform hover:-translate-y-0.5 aria-busy:cursor-progress aria-busy:opacity-80 motion-reduce:transition-none"
+          >
+            {/* 54 px num botão de 48: o desenho tem uma folga em volta, que a
               borda redonda corta. Assim o ícone preenche o círculo. */}
-          <Avatar tema={tema} tamanho={54} />
-        </button>
+            <span className={cn("flex", !aberto && `emblema-icone-${tema}`)}>
+              <Avatar tema={tema} tamanho={54} />
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

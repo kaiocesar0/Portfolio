@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { perfil } from "../../src/content/perfil";
 import { TEMAS, abrirNoTema } from "./ajuda";
 
 for (const tema of TEMAS) {
@@ -47,7 +48,7 @@ for (const tema of TEMAS) {
       await expect(
         topo.getByRole("img", { name: /Kaio Cabral/ }),
       ).toBeVisible();
-      await expect(topo.getByText("Aberto a conversas")).toBeVisible();
+      await expect(topo.getByText(perfil.disponibilidade)).toBeVisible();
       const numeros = topo.getByRole("list", { name: "Em números" });
       await expect(numeros.getByRole("link")).toHaveCount(4);
       await expect(
@@ -127,7 +128,9 @@ for (const tema of TEMAS)
       .poll(() => foto.evaluate((i: HTMLImageElement) => i.naturalWidth))
       .toBeGreaterThan(0);
     const quadro = (await retrato.boundingBox())!;
-    const selo = (await retrato.getByText("Aberto a conversas").boundingBox())!;
+    const selo = (await retrato
+      .getByText(perfil.disponibilidade)
+      .boundingBox())!;
     expect(selo.x).toBeGreaterThan(quadro.x);
     expect(selo.x + selo.width).toBeLessThan(quadro.x + quadro.width);
   });

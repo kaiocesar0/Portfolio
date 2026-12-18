@@ -23,7 +23,7 @@ function encaixe(x: number, y: number, largura: number): CSSProperties {
 }
 
 /**
- * Retrato com o selo "Aberto a conversas". O enquadramento é o mesmo nos
+ * Retrato com o selo de disponibilidade. O enquadramento é o mesmo nos
  * quatro universos; o personagem e a arte em volta são de cada um:
  * calçadão, café com leite, moldura de latão e, no Multiverso, o ombro
  * virando poeira diante da teia.
