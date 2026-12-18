@@ -64,7 +64,7 @@ Na primeira vez, instale o navegador: `pnpm exec playwright install chromium`.
 
 ### CI
 
-`.github/workflows/ci.yml` roda a cada push na `main` e em pull requests, com jobs separados: **ESLint**, **Prettier**, **TypeScript**, **Vitest** e **Playwright** (build + E2E + axe). Quando o Playwright falha, os resultados ficam como artefato por 7 dias.
+`.github/workflows/ci.yml` roda a cada push na `main` e em pull requests, com jobs separados: **ESLint**, **Prettier**, **TypeScript**, **Vitest** e **Playwright** (build + E2E + axe), este dividido em 4 partes que rodam ao mesmo tempo. Quando o Playwright falha, os resultados ficam como artefato por 7 dias.
 
 ## Como trocar o conteúdo
 
