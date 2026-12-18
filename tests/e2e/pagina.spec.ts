@@ -9,7 +9,6 @@ const ORDEM = [
   "universos",
   "projetos",
   "recomendacoes",
-  "canais",
   "certificados",
 ];
 
@@ -52,20 +51,10 @@ for (const tema of TEMAS) {
     });
 
     test("o que falta aparece como espaço reservado", async ({ page }) => {
-      for (const texto of [
-        "[o que está estudando]",
-        "[hobby]",
-        "[PDF do currículo]",
-        "[Canal 2]",
-        "[O que está estudando agora]",
-        "[instituição · ano]",
-      ])
-        await expect(
-          page.locator("main").getByText(texto, { exact: true }).first(),
-        ).toBeVisible();
+      // Só falta o PDF do currículo.
       const reservados = page.locator("main [data-pendente]");
-      expect(await reservados.count()).toBeGreaterThan(10);
-      await expect(reservados.first()).toHaveCSS(
+      await expect(reservados).toHaveText(["[PDF do currículo]"]);
+      await expect(reservados).toHaveCSS(
         "background-color",
         "rgb(255, 244, 204)",
       );

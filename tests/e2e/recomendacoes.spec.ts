@@ -31,27 +31,19 @@ for (const tema of TEMAS) {
       ).toBeVisible();
     });
 
-    test("canais e estudos", async ({ page }) => {
-      const canais = page.locator("#canais");
-      await expect(
-        canais.getByRole("heading", { name: "Canais que me formaram" }),
-      ).toBeVisible();
-      await expect(canais.getByRole("article")).toHaveCount(3);
-      await expect(
-        canais.getByRole("link", { name: /Visitar canal/ }),
-      ).toHaveAttribute("href", "https://www.youtube.com/@FilipeDeschamps");
-      await expect(canais.getByText("[Canal 2]")).toBeVisible();
+    test("estudos e certificados, com os canais ocultos", async ({ page }) => {
+      // Oculta até os outros canais chegarem (MOSTRAR_CANAIS).
+      await expect(page.locator("#canais")).toHaveCount(0);
 
       const estudos = page.locator("#certificados");
       await expect(
         estudos.getByRole("heading", { name: "Como estou estudando" }),
       ).toBeVisible();
-      await expect(
-        estudos.getByText("[O que está estudando agora]"),
-      ).toBeVisible();
+      await expect(estudos.getByText(/curso de IA/)).toBeVisible();
       const lista = estudos.getByRole("list", { name: "Certificados" });
       await expect(lista.getByRole("listitem")).toHaveCount(5);
       await expect(lista).toContainText("curso.dev · 2026");
+      await expect(lista).toContainText("Anthropic · 2026");
     });
   });
 }

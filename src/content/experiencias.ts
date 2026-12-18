@@ -24,7 +24,7 @@ export const experiencias: readonly Experiencia[] = [
           "UI/UX e front-end dos sistemas internos usados por defensores e servidores",
       },
     ],
-    tags: ["Laravel", "React", "TypeScript", "Tailwind"],
+    tags: ["WordPress", "Laravel", "React", "TypeScript", "Tailwind"],
   },
   {
     organizacao: fivelabs,

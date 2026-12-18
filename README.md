@@ -79,7 +79,7 @@ Todo o texto está em arquivos TypeScript tipados em [`src/content/`](src/conten
 | `readme.ts`        | O cartão README, a stack e o link do currículo                           |
 | `projetos.ts`      | Os projetos, os prints e o número de pessoas da Confraria                |
 | `recomendacoes.ts` | Recomendações do LinkedIn                                                |
-| `canais.ts`        | Canais que me formaram                                                   |
+| `canais.ts`        | Canais que me formaram; a seção só aparece com `MOSTRAR_CANAIS = true`   |
 | `estudos.ts`       | "Como estou estudando" e os certificados                                 |
 | `secoes.ts`        | Ícones do dock e o texto da seção de universos                           |
 
@@ -107,7 +107,6 @@ Uma imagem com `src: null` aparece como espaço reservado hachurado com a etique
 | Onde aparece                   | Proporção | Onde editar                       |
 | ------------------------------ | --------- | --------------------------------- |
 | Foto original, no README       | 4:5       | `foto` em `readme.ts`             |
-| Capa do livro ou curso         | 3:4       | `capa` em `estudos.ts`            |
 | Prints da Confraria            | 9:19      | projeto `confraria`               |
 | Prints da Defensoria e TabNews | 16:10     | projetos `defensoria` e `tabnews` |
 

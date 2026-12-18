@@ -136,11 +136,12 @@ export type Canal = {
 };
 
 export type Estudo = {
-  texto: TextoComPendencia;
-  capa: Imagem;
+  texto: string;
+  /** A capa é desenhada em código, com o título e a origem. */
+  capa: { titulo: string; origem: string };
 };
 
 export type Certificado = {
   nome: string;
-  origem: TalvezPendente<string>;
+  origem: string;
 };

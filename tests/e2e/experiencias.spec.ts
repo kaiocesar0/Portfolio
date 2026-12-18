@@ -53,8 +53,10 @@ for (const tema of TEMAS) {
         await expect(
           readme.getByText(rotulo, { exact: false }).first(),
         ).toBeVisible();
-      await expect(readme.getByText("[o que está estudando]")).toBeVisible();
-      await expect(readme.getByText("[hobby]")).toBeVisible();
+      await expect(readme.getByText("IA para quem programa")).toBeVisible();
+      await expect(
+        readme.getByText(/games e brincar com a minha filha/),
+      ).toBeVisible();
       await expect(readme).toContainText("Notas de degustação");
       await expect(readme).toContainText("Meu currículo em PDF");
       await expect(readme.getByText("[PDF do currículo]")).toBeVisible();

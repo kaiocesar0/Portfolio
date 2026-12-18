@@ -7,6 +7,9 @@ const reservado = (n: number): Canal => ({
   link: { pendente: "link do canal" },
 });
 
+/** A seção fica oculta até os canais 2 e 3 chegarem. */
+export const MOSTRAR_CANAIS: boolean = false;
+
 export const canais: readonly Canal[] = [
   {
     nome: "Filipe Deschamps",

@@ -15,12 +15,12 @@ export const readme: Readme = {
     {
       icone: "livro",
       rotulo: "Estudando",
-      texto: [{ pendente: "o que está estudando" }],
+      texto: ["IA para quem programa, no curso.dev"],
     },
     {
       icone: "olho",
       rotulo: "Fora do código:",
-      texto: ["arte, design e ", { pendente: "hobby" }],
+      texto: ["arte, design, games e brincar com a minha filha"],
     },
     {
       icone: "balao",

@@ -1,26 +1,22 @@
 import type { Certificado, Estudo } from "./types";
 
 export const estudo: Estudo = {
-  texto: [
-    "Concluí a formação Full Stack do curso.dev em dezembro de 2026. ",
-    { pendente: "O que está estudando agora" },
-  ],
-  capa: {
-    src: null,
-    alt: "Capa do livro ou curso que estou estudando",
-    rotulo: "Capa do livro ou curso",
-  },
+  texto:
+    "Concluí a formação Full Stack do curso.dev em dezembro de 2026. Agora estou no curso de IA, também do curso.dev.",
+  capa: { titulo: "IA", origem: "curso.dev" },
 };
 
-const origemPendente = { pendente: "instituição · ano" };
-
+/** Do mais recente para o mais antigo. */
 export const certificados: readonly Certificado[] = [
   { nome: "Desenvolvimento Web Full Stack", origem: "curso.dev · 2026" },
-  { nome: "JavaScript e HTML: lógica de programação", origem: "Alura · 2024" },
+  { nome: "Claude 101", origem: "Anthropic · 2026" },
   {
     nome: "PHP: conceitos, lidando com dados, loops e mais",
     origem: "Alura · 2024",
   },
-  { nome: "Fundamentos de Python 3 · Mundo 01", origem: origemPendente },
-  { nome: "Algoritmo", origem: origemPendente },
+  { nome: "JavaScript e HTML: lógica de programação", origem: "Alura · 2024" },
+  {
+    nome: "Quality Assurance: plano de teste e gestão de bugs",
+    origem: "Alura · 2023",
+  },
 ];

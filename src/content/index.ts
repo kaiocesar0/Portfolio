@@ -4,7 +4,7 @@ export { experiencias } from "./experiencias";
 export { readme } from "./readme";
 export { projetos, PESSOAS_NA_CONFRARIA } from "./projetos";
 export { recomendacoes, PESSOAS_QUE_RECOMENDAM } from "./recomendacoes";
-export { canais } from "./canais";
+export { canais, MOSTRAR_CANAIS } from "./canais";
 export { estudo, certificados } from "./estudos";
 export { SECOES, navegacao, universosTexto, type SecaoId } from "./secoes";
 export type * from "./types";

@@ -1,8 +1,5 @@
 import { certificados, estudo } from "@/content";
-import { TextoRico } from "../TextoRico";
 import { Icone } from "../ui/Icone";
-import { Imagem } from "../ui/Imagem";
-import { Talvez } from "../ui/Pendente";
 
 /** "Como estou estudando" no destaque do universo, e os certificados. */
 export function Estudos() {
@@ -19,11 +16,18 @@ export function Estudos() {
         <h2 className="m-0 titulo text-[32px] leading-[1.1]">
           Como estou estudando
         </h2>
-        <p className="m-0 text-[17px] leading-[1.55]">
-          <TextoRico texto={estudo.texto} />
-        </p>
-        <div className="relative mt-auto aspect-[3/4] w-[120px] rotate-[4deg] self-end overflow-hidden rounded-md border border-current/35 bg-current/13 shadow-[8px_10px_24px_rgba(0,0,0,.25)]">
-          <Imagem imagem={estudo.capa} sizes="120px" />
+        <p className="m-0 text-[17px] leading-[1.55]">{estudo.texto}</p>
+        <div
+          aria-hidden="true"
+          className="mt-auto flex aspect-[3/4] w-[120px] rotate-[4deg] flex-col justify-between self-end rounded-md border border-linha bg-superficie p-3 text-texto shadow-[8px_10px_24px_rgba(0,0,0,.25)]"
+        >
+          <span className="h-1.5 w-8 rounded-full bg-destaque" />
+          <span className="titulo text-[52px] leading-none">
+            {estudo.capa.titulo}
+          </span>
+          <span className="font-mono text-[11.5px] text-texto-2">
+            {estudo.capa.origem}
+          </span>
         </div>
       </div>
       <div>
@@ -52,7 +56,7 @@ export function Estudos() {
                 {c.nome}
               </span>
               <span className="font-mono text-[12.5px] text-texto-2">
-                <Talvez valor={c.origem}>{(o) => o}</Talvez>
+                {c.origem}
               </span>
             </li>
           ))}

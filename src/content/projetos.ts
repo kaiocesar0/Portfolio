@@ -54,7 +54,7 @@ export const projetos: readonly Projeto[] = [
     texto: [
       "Feito do zero sobre o Design System institucional, com foco em acessibilidade e performance.",
     ],
-    stack: ["Laravel", "Tailwind"],
+    stack: ["WordPress"],
     link: {
       rotulo: "defensoria.sc.def.br",
       href: "https://defensoria.sc.def.br",

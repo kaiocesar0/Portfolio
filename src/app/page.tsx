@@ -13,7 +13,7 @@ import { Rodape } from "@/components/secoes/Rodape";
 import { Topo } from "@/components/secoes/Topo";
 import { Trajetoria } from "@/components/secoes/Trajetoria";
 import { Universos } from "@/components/secoes/Universos";
-import { perfil } from "@/content";
+import { MOSTRAR_CANAIS, perfil } from "@/content";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
 import { pastaDosIcones, registro } from "@/themes/registry";
 import { lerTema } from "@/themes/servidor";
@@ -101,7 +101,7 @@ export default async function Home() {
         <Universos tema={tema} />
         <Projetos />
         <Recomendacoes />
-        <Canais />
+        {MOSTRAR_CANAIS && <Canais />}
         <Estudos />
         {tema === "sutil" && <Contato />}
       </main>
