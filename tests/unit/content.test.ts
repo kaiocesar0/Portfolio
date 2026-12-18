@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as conteudo from "@/content";
@@ -46,8 +46,20 @@ describe("conteúdo", () => {
     );
   });
 
-  it("só usa links https, mailto ou âncoras", () => {
+  it("o currículo existe e não tem telefone", () => {
+    const { curriculo } = readme;
+    if ("pendente" in curriculo) throw new Error("currículo pendente");
+    expect(existsSync(join(process.cwd(), "public", curriculo.href))).toBe(
+      true,
+    );
+    const fonte = readFileSync("scripts/curriculo.html", "utf8");
+    expect(fonte).not.toMatch(/tel:|whatsapp|wa\.me/i);
+    expect(fonte).not.toMatch(/\(?\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}/);
+  });
+
+  it("só usa links https, mailto ou âncoras, fora o currículo", () => {
     for (const href of coletar(conteudo, "href")) {
+      if (href === "/curriculo-kaio-cabral.pdf") continue;
       expect(href).toMatch(/^(https:\/\/|mailto:|#)/);
     }
   });
@@ -172,10 +184,6 @@ describe("conteúdo que ainda não chegou fica reservado", () => {
   it("o primeiro canal é o Filipe Deschamps; os outros são reservados", () => {
     expect(canais[0]?.nome).toBe("Filipe Deschamps");
     for (const c of canais.slice(1)) expect(c.nome).toHaveProperty("pendente");
-  });
-
-  it("o currículo em PDF fica reservado", () => {
-    expect(readme.curriculo).toHaveProperty("pendente");
   });
 });
 

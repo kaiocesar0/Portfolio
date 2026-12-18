@@ -40,7 +40,11 @@ export const readme: Readme = {
     "Tailwind",
     "Playwright",
   ],
-  curriculo: { pendente: "PDF do currículo" },
+  // Gerado por `pnpm curriculo`, a partir de scripts/curriculo.html.
+  curriculo: {
+    rotulo: "Meu currículo em PDF",
+    href: "/curriculo-kaio-cabral.pdf",
+  },
   // A foto original; no topo ela aparece na versão de cada universo.
   foto: {
     src: "/images/fotoPerfil.jpg",

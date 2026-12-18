@@ -87,12 +87,14 @@ Todo o texto está em arquivos TypeScript tipados em [`src/content/`](src/conten
 
 ```ts
 // antes
-curriculo: { pendente: "PDF do currículo" },
+nome: { pendente: "Canal 2" },
 // depois
-curriculo: { rotulo: "Meu currículo em PDF", href: "/curriculo.pdf" },
+nome: "Nome do canal",
 ```
 
 **Recomendações.** Cada item de `recomendacoes` tem empresa, texto, nome, detalhe e foto; os avatares são agrupados por empresa na ordem da lista. O número do topo, o contador e o "pessoas recomendam" saem da lista. Nas longas, use só frases originais e marque o corte com "[…]".
+
+**Currículo.** Edite `scripts/curriculo.html` e rode `pnpm curriculo`: ele refaz `public/curriculo-kaio-cabral.pdf` e falha se passar de uma página. Mudou experiência ou projeto no site? Atualize aqui também.
 
 **Telefone:** não publique. Um teste falha se aparecer um número com cara de telefone ou um link `tel:`.
 

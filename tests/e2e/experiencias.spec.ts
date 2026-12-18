@@ -58,8 +58,9 @@ for (const tema of TEMAS) {
         readme.getByText(/games e brincar com a minha filha/),
       ).toBeVisible();
       await expect(readme).toContainText("Notas de degustação");
-      await expect(readme).toContainText("Meu currículo em PDF");
-      await expect(readme.getByText("[PDF do currículo]")).toBeVisible();
+      await expect(
+        readme.getByRole("link", { name: "Meu currículo em PDF" }),
+      ).toHaveAttribute("href", "/curriculo-kaio-cabral.pdf");
       await expect(
         readme.getByRole("img", { name: /na foto original/ }),
       ).toBeVisible();

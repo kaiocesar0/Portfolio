@@ -11,6 +11,7 @@
     "lint": "pnpm lint:eslint && pnpm format:check",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
+    "curriculo": "node scripts/curriculo.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

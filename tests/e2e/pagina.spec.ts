@@ -50,14 +50,9 @@ for (const tema of TEMAS) {
       expect(pequenos).toEqual([]);
     });
 
-    test("o que falta aparece como espaço reservado", async ({ page }) => {
-      // Só falta o PDF do currículo.
-      const reservados = page.locator("main [data-pendente]");
-      await expect(reservados).toHaveText(["[PDF do currículo]"]);
-      await expect(reservados).toHaveCSS(
-        "background-color",
-        "rgb(255, 244, 204)",
-      );
+    test("nada ficou como espaço reservado", async ({ page }) => {
+      await expect(page.locator("main [data-pendente]")).toHaveCount(0);
+      await expect(page.locator("main mark")).toHaveCount(0);
     });
   });
 }

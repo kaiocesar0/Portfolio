@@ -78,11 +78,13 @@ test.describe("paleta ⌘K", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
   });
 
-  test("currículo pendente aparece desabilitado", async ({ page }) => {
+  test("baixa o currículo em PDF", async ({ page }) => {
     await atalho(page);
-    const cv = page.getByRole("option", { name: /Baixar currículo/ });
-    await expect(cv).toHaveAttribute("aria-disabled", "true");
-    await expect(cv.getByText("[PDF do currículo]")).toBeVisible();
+    const baixado = page.waitForEvent("download");
+    await page.getByRole("option", { name: /Baixar currículo/ }).click();
+    expect((await baixado).suggestedFilename()).toBe(
+      "curriculo-kaio-cabral.pdf",
+    );
   });
 
   test("o botão do dock abre a paleta", async ({ page, isMobile }) => {
