@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE_TEMA, UM_ANO } from "@/themes/cookie";
-import { TEMA_PADRAO, ehTema } from "@/themes/ids";
+import { COOKIE_TEMA, OPCOES_DO_COOKIE } from "@/themes/cookie";
+import { ehTema, temaOuPadrao } from "@/themes/ids";
 import { pastaDosIcones } from "@/themes/registry";
 
 /**
@@ -22,11 +22,7 @@ export function proxy(request: NextRequest) {
   cabecalhos.set("cookie", [...outros, `${COOKIE_TEMA}=${tema}`].join("; "));
 
   const resposta = NextResponse.next({ request: { headers: cabecalhos } });
-  resposta.cookies.set(COOKIE_TEMA, tema, {
-    path: "/",
-    maxAge: UM_ANO,
-    sameSite: "lax",
-  });
+  resposta.cookies.set(COOKIE_TEMA, tema, OPCOES_DO_COOKIE);
   return resposta;
 }
 
@@ -36,7 +32,7 @@ export function proxy(request: NextRequest) {
  */
 function favicon(request: NextRequest) {
   const valor = request.cookies.get(COOKIE_TEMA)?.value;
-  const tema = ehTema(valor) ? valor : TEMA_PADRAO;
+  const tema = temaOuPadrao(valor);
   return NextResponse.rewrite(
     new URL(`${pastaDosIcones(tema)}/favicon.ico`, request.url),
   );

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { perfil } from "@/content";
-import type { TemaId } from "@/themes/ids";
+import { TEMA_PADRAO, temaOuPadrao, type TemaId } from "@/themes/ids";
 import { SIMBOLO, SIMBOLO_PEQUENO } from "@/components/marca/caminhos";
 import { ORDEM_AVATARES, registro } from "@/themes/registry";
 
@@ -32,7 +32,10 @@ const [
 ]);
 
 /** Sutil primeiro: é a prévia padrão, a que um robô sem cookie vê. */
-const IDS: TemaId[] = ["sutil", ...ORDEM_AVATARES.filter((t) => t !== "sutil")];
+const IDS: TemaId[] = [
+  TEMA_PADRAO,
+  ...ORDEM_AVATARES.filter((t) => t !== TEMA_PADRAO),
+];
 
 /** SVG como data URI: o next/og desenha <img> com SVG sem surpresas. */
 const svg = (conteudo: string, viewBox: string) =>
@@ -183,10 +186,7 @@ function Arte({ tema }: { tema: TemaId }) {
 }
 
 export default async function Image({ id }: { id: Promise<string> }) {
-  const valor = await id;
-  const tema: TemaId = (IDS as string[]).includes(valor)
-    ? (valor as TemaId)
-    : "sutil";
+  const tema = temaOuPadrao(await id);
   const v = visuais[tema];
   const nome = v.maiusculas ? perfil.nome.toUpperCase() : perfil.nome;
   const [primeiro, segundo] = nome.split(" ");

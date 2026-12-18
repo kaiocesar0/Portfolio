@@ -24,7 +24,7 @@ export function Imagem({
         alt={imagem.alt}
         fill
         sizes={sizes}
-        priority={prioridade}
+        preload={prioridade}
         className={cn("object-cover", className)}
       />
     );

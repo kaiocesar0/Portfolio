@@ -126,7 +126,9 @@ export function Recomendacoes() {
               data-testid="contador"
               className="ml-2 font-mono text-[12.5px] text-texto-2"
             >
-              {atual + 1} / <Total />
+              {atual + 1} /{" "}
+              {/* As setas percorrem a lista: o contador conta a lista. */}
+              {TOTAL_RECOMENDACOES === null ? <Pendente texto="Nº" /> : total}
             </span>
           </div>
         </figure>

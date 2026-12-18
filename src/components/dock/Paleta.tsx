@@ -9,6 +9,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import type { SecaoId } from "@/content/secoes";
 import type { NomeIcone } from "@/content/types";
 import { perfil } from "@/content/perfil";
 import { readme } from "@/content/readme";
@@ -24,7 +25,7 @@ type Grupo = "Seções" | "Ações" | "Universos";
 
 /** O que a ação faz ao ser executada. */
 type Efeito =
-  | { tipo: "secao"; id: string }
+  | { tipo: "secao"; id: SecaoId }
   | { tipo: "copiar" }
   | { tipo: "baixar"; href: string }
   | { tipo: "universo"; tema: TemaId };
@@ -81,7 +82,7 @@ function listarAcoes(tema: TemaId): Acao[] {
   ];
 }
 
-const SECOES: ReadonlyArray<[id: string, rotulo: string, icone: NomeIcone]> = [
+const SECOES: ReadonlyArray<[id: SecaoId, rotulo: string, icone: NomeIcone]> = [
   ["topo", "Início", "casa"],
   ["experiencia", "Experiências", "experiencia"],
   ["universos", "Universos", "olho"],
@@ -100,7 +101,7 @@ function normalizar(texto: string) {
 }
 
 /** Rola até a seção e põe o foco nela, como um link de âncora faria. */
-function irPara(id: string) {
+function irPara(id: SecaoId) {
   const alvo = document.getElementById(id);
   if (!alvo) return;
   history.pushState(null, "", `#${id}`);

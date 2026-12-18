@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE_TEMA, UM_ANO } from "@/themes/cookie";
+import { COOKIE_TEMA, OPCOES_DO_COOKIE } from "@/themes/cookie";
 import { ehTema } from "@/themes/ids";
 
 /**
@@ -13,11 +13,7 @@ export async function GET(
 ) {
   const { tema } = await params;
   if (ehTema(tema)) {
-    (await cookies()).set(COOKIE_TEMA, tema, {
-      path: "/",
-      maxAge: UM_ANO,
-      sameSite: "lax",
-    });
+    (await cookies()).set(COOKIE_TEMA, tema, OPCOES_DO_COOKIE);
   }
   return NextResponse.redirect(new URL("/", request.url), 303);
 }
