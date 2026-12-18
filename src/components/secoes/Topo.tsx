@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { numeros, perfil } from "@/content";
+import { cn } from "@/lib/cn";
 import type { TemaId } from "@/themes/ids";
 import { Faixa } from "../decor/Faixa";
 import { Ondas } from "../decor/sutil/Ondas";
@@ -142,20 +143,19 @@ export function Topo({ tema }: { tema: TemaId }) {
 /**
  * Retrato com o selo "Aberto a conversas". No Sutil, a foto fica num arco
  * sobre as ondas do calçadão do Rio, com o sol no canto. Nos outros
- * universos, a foto se funde ao fundo da página.
+ * universos, a foto preenche o quadro: 5:4 é o mais largo em que ela cabe
+ * do cabelo ao queixo.
  */
 function Retrato({ tema }: { tema: TemaId }) {
   const sutil = tema === "sutil";
   return (
     <div
       data-testid="retrato"
-      className="relative aspect-[16/11] entrada overflow-hidden rounded-[20px] border border-linha bg-superficie"
-      style={{
-        ...atraso(120),
-        background: sutil
-          ? undefined
-          : "radial-gradient(120% 90% at 75% 40%, color-mix(in srgb, var(--c-destaque-2) 33%, transparent) 0%, var(--c-superficie) 70%)",
-      }}
+      className={cn(
+        "relative entrada overflow-hidden rounded-[20px] border border-linha bg-superficie",
+        sutil ? "aspect-[16/11]" : "aspect-[5/4]",
+      )}
+      style={atraso(120)}
     >
       {sutil ? (
         <>
@@ -175,24 +175,12 @@ function Retrato({ tema }: { tema: TemaId }) {
           </div>
         </>
       ) : (
-        <>
-          <div className="absolute inset-y-0 right-[6%] w-[58%] [mask-image:linear-gradient(90deg,transparent,#000_38%,#000_86%,transparent)]">
-            <Imagem
-              imagem={perfil.foto}
-              sizes="(min-width: 1024px) 320px, 58vw"
-              className="object-[center_22%]"
-              prioridade
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, var(--c-fundo) 0%, color-mix(in srgb, var(--c-fundo) 80%, transparent) 18%, transparent 48%), linear-gradient(0deg, var(--c-fundo) 0%, transparent 30%)",
-            }}
-          />
-        </>
+        <Imagem
+          imagem={perfil.foto}
+          sizes="(min-width: 1024px) 570px, 100vw"
+          className="object-[center_13%]"
+          prioridade
+        />
       )}
       <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-2 rounded-full border border-linha bg-superficie px-3 py-[7px] font-mono text-[12.5px] font-bold text-texto shadow-[0_4px_14px_rgba(0,0,0,.12)]">
         <span

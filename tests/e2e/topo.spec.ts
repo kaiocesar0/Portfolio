@@ -93,6 +93,17 @@ test("Sutil: o retrato fica sobre as ondas do calçadão, com o sol", async ({
   await expect(retrato.locator('[data-decor="sol"]')).toHaveCount(1);
 });
 
+for (const tema of TEMAS.filter((t) => t !== "sutil"))
+  test(`${tema}: a foto preenche o quadro, sem sobras`, async ({ page }) => {
+    await abrirNoTema(page, tema);
+    const retrato = page.getByTestId("retrato");
+    const quadro = (await retrato.boundingBox())!;
+    const foto = (await retrato.getByRole("img").boundingBox())!;
+    // 2 px de folga: a borda de 1 px em cada lado.
+    expect(quadro.width - foto.width).toBeLessThanOrEqual(2.5);
+    expect(quadro.height - foto.height).toBeLessThanOrEqual(2.5);
+  });
+
 test("Lote: sem as ondas do Sutil", async ({ page }) => {
   await abrirNoTema(page, "lote");
   await expect(
