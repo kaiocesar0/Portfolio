@@ -10,7 +10,9 @@ export const readme: Readme = {
     {
       icone: "casa",
       rotulo: "Cuidando",
-      texto: ["do site oficial e do Design System da Defensoria"],
+      texto: [
+        "do site oficial, dos designs, do PROEX e do SIES, tudo na Defensoria, e da minha carreira",
+      ],
     },
     {
       icone: "livro",

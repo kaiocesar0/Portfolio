@@ -15,9 +15,7 @@ for (const tema of TEMAS) {
       await expect(
         topo.getByRole("heading", { level: 1, name: "Kaio Cabral" }),
       ).toBeVisible();
-      await expect(topo).toContainText(
-        "a.k.a. o dev da Confraria do Café · código, café e arte",
-      );
+      await expect(topo).toContainText(perfil.apelido);
       await expect(topo).toContainText(
         "Dev Full Stack e Assessor de Tecnologia na Defensoria Pública de Santa Catarina.",
       );

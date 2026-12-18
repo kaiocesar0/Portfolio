@@ -3,7 +3,7 @@ import type { Numero, Perfil } from "./types";
 
 export const perfil = {
   nome: "Kaio Cabral",
-  apelido: "a.k.a. o dev da Confraria do Café · código, café e arte",
+  apelido: "a.k.a. o dev carioca · código, café e arte",
   cargo:
     "Dev Full Stack e Assessor de Tecnologia na Defensoria Pública de Santa Catarina.",
   texto:
@@ -23,7 +23,7 @@ export const perfil = {
     sutil: {
       src: "/images/topo-sutil.webp",
       alt: "Retrato ilustrado de Kaio Cabral, de óculos e camisa de linho branca",
-      rotulo: "Retrato do Sutil",
+      rotulo: "Retrato do Migrações",
     },
     lote: {
       src: "/images/topo-lote.webp",

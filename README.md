@@ -2,12 +2,12 @@
 
 Portfólio pessoal de dev full stack: quem eu sou, onde trabalhei, o que construí e o que dizem do meu trabalho, numa página só. A mesma página existe em **4 universos**, que trocam cores, fontes e alguns ornamentos; o conteúdo é igual em todos.
 
-| Universo           | Estética                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------ |
-| **Sutil** (padrão) | Claro e limpo, com os lugares onde morei: calçadão do Rio, azulejo da Pampulha, ponte de Floripa |
-| **Lote de café**   | Saca de café, kraft e carimbo                                                                    |
-| **Oficina**        | Azul-petróleo escuro, latão e serifa                                                             |
-| **Multiverso**     | Noite urbana com cores desalinhadas                                                              |
+| Universo                           | Estética                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Migrações** (padrão, id `sutil`) | Claro e limpo, com os lugares onde morei: calçadão do Rio, azulejo da Pampulha, ponte de Floripa |
+| **Lote de café**                   | Saca de café, kraft e carimbo                                                                    |
+| **Oficina**                        | Azul-petróleo escuro, latão e serifa                                                             |
+| **Multiverso**                     | Noite urbana com cores desalinhadas                                                              |
 
 O visitante troca de universo pelo botão fixo com o ícone do universo atual, que abre os outros três, pelos quadros da seção "4 universos, pensados por mim." ou pela paleta ⌘K. A escolha fica num cookie lido no servidor, então a página já chega no tema certo, sem piscar.
 
@@ -121,9 +121,9 @@ As imagens passam pelo `next/image`, que gera tamanhos e formatos otimizados. Ex
 - **Link compartilhável:** `/?universo=<tema>`. O `src/proxy.ts` aplica o tema já na primeira resposta, inclusive para o robô que monta a prévia do link.
 - **Tokens:** cores, fontes, pesos e sombras ficam em [`src/themes/tokens.css`](src/themes/tokens.css), um bloco por tema. A página tem uma estrutura só; os universos mudam os tokens. Texto na cor de destaque só vai sobre a superfície, onde o contraste passa de 4,5:1 em todos os temas.
 - **Registro:** [`src/themes/registry.ts`](src/themes/registry.ts) tem nome, descrição, as cores do kit da marca e a cor da barra do navegador de cada universo.
-- **Arte do Sutil:** ondas, ponte, azulejo e igrejinha são componentes SVG em `src/components/decor/`.
-- **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Sutil), café com leite (Lote), moldura de latão (Oficina) e teia com a foto virando poeira (Multiverso). Cada universo tem o seu retrato em `public/images/topo-<tema>.webp`, gerado por IA a partir de fotos reais e depois recortado; os textos alternativos ficam em `retratos`, em `perfil.ts`. A poeira já vem no arquivo do Multiverso.
-- **Emblema do botão:** a cada 3 s, um gesto curto do universo em `src/components/decor/EfeitoDoEmblema.tsx`: ondas (Sutil), fumacinha de café (Lote), engrenagem (Oficina) e cores desalinhadas (Multiverso). Para quando a lista está aberta.
+- **Arte do Migrações:** ondas, ponte, azulejo e igrejinha são componentes SVG em `src/components/decor/`.
+- **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Migrações), café com leite (Lote), moldura de latão (Oficina) e teia com a foto virando poeira (Multiverso). Cada universo tem o seu retrato em `public/images/topo-<tema>.webp`, gerado por IA a partir de fotos reais e depois recortado; os textos alternativos ficam em `retratos`, em `perfil.ts`. A poeira já vem no arquivo do Multiverso.
+- **Emblema do botão:** a cada 3 s, um gesto curto do universo em `src/components/decor/EfeitoDoEmblema.tsx`: ondas (Migrações), fumacinha de café (Lote), engrenagem (Oficina) e cores desalinhadas (Multiverso). Para quando a lista está aberta.
 
 ## Marca
 
@@ -132,7 +132,7 @@ O kit em `portfolio-v2/marca/` foi copiado sem mudanças para `public/marca/` (u
 ## Prévia do link (Open Graph) e SEO
 
 - Uma imagem 1200×630 por universo, gerada no build em `/opengraph-image/<tema>` (`src/app/opengraph-image.tsx`), com o símbolo KC e os quatro avatares do kit.
-- A página usa a prévia do tema em que foi aberta; sem cookie, a do Sutil.
+- A página usa a prévia do tema em que foi aberta; sem cookie, a do Migrações.
 - Também ficam prontos: título, descrição, Twitter card, JSON-LD de `Person` (sem telefone), canônico, `robots.txt` e `sitemap.xml`.
 
 ## Deploy na Vercel

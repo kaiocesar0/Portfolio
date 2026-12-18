@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { TEMAS, abrirNoTema } from "./ajuda";
 
 const NOMES = {
-  sutil: "Sutil",
+  sutil: "Migrações",
   lote: "Lote de café",
   oficina: "Oficina",
   multiverso: "Multiverso",

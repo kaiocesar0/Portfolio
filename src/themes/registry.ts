@@ -30,9 +30,10 @@ export const registro = {
   },
   sutil: {
     id: "sutil",
-    nome: "Sutil",
+    // O id continua "sutil": está no cookie, nos links e nos arquivos.
+    nome: "Migrações",
     descricao:
-      "Calçadão do Rio, azulejo da Pampulha e a ponte de Floripa, só no fundo. Tem uma igrejinha escondida.",
+      "Calçadão do Rio, azulejo da Pampulha e ponte de Floripa. Minhas migrações, contadas pelas cidades onde morei.",
     marca: { k: "#111111", c: "#0f5f73", fundo: "#f6f4ee" },
     corDaBarra: "#ffffff",
     esquema: "light",
@@ -50,7 +51,7 @@ export const registro = {
     id: "multiverso",
     nome: "Multiverso",
     descricao:
-      "Noite na cidade, cores desalinhadas e uma travadinha de quadro de vez em quando.",
+      "Teias, cidade à noite e cores desalinhadas. O cinema que me inspira, com um Kaio para cada universo.",
     marca: { k: "#f6f0ff", c: "#e8384f", fundo: "#140a26" },
     corDaBarra: "#140a26",
     esquema: "dark",
