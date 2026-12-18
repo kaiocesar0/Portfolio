@@ -2,7 +2,7 @@ import { trajetoria } from "@/content";
 import { cn } from "@/lib/cn";
 
 /**
- * Linha do tempo horizontal 2018 → 2026. No celular ela não aparece: as
+ * Linha do tempo horizontal 2022 → 2026. No celular ela não aparece: as
  * experiências, logo abaixo, já contam a mesma história.
  */
 export function Trajetoria() {

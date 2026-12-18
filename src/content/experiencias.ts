@@ -1,4 +1,4 @@
-import { antes, defensoria, fivelabs } from "./organizacoes";
+import { defensoria, fivelabs } from "./organizacoes";
 import type { Experiencia } from "./types";
 
 /** Da mais recente para a mais antiga. A primeira começa aberta. */
@@ -49,16 +49,5 @@ export const experiencias: readonly Experiencia[] = [
       },
     ],
     tags: ["Node.js", "React", "WebSockets", "Qlik", "Playwright"],
-  },
-  {
-    organizacao: antes,
-    cargo: "Antes da tecnologia",
-    periodo: "2018 – 2022",
-    resumo: "Coordenei mais de 20 pessoas como fiscal de caixa no Grupo Koch.",
-    itens: [
-      { texto: "Assistente administrativo na COPASA, em Belo Horizonte" },
-      { texto: "Jovem aprendiz na Supermix" },
-    ],
-    tags: [],
   },
 ];
