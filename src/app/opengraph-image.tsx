@@ -3,7 +3,11 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { perfil } from "@/content";
 import { TEMA_PADRAO, temaOuPadrao, type TemaId } from "@/themes/ids";
-import { SIMBOLO, SIMBOLO_PEQUENO } from "@/components/marca/caminhos";
+import {
+  PEQUENO_NO_DISCO,
+  SIMBOLO,
+  SIMBOLO_PEQUENO,
+} from "@/components/marca/caminhos";
 import { ORDEM_AVATARES, registro } from "@/themes/registry";
 
 export const size = { width: 1200, height: 630 };
@@ -56,10 +60,9 @@ function simbolo(tema: TemaId) {
 /** Avatar do universo (KC no círculo), com anel quando é o atual. */
 function avatar(tema: TemaId, anel: string | null) {
   const { k, c, fundo } = registro[tema].marca;
-  const e = SIMBOLO_PEQUENO.escala;
   return svg(
     `<circle cx="128" cy="128" r="128" fill="${fundo}"/>` +
-      `<g transform="translate(128 128) scale(${e}) translate(-128 -128)"><path fill="${c}" d="${SIMBOLO_PEQUENO.c}"/><path fill="${k}" d="${SIMBOLO_PEQUENO.k}"/></g>` +
+      `<g transform="${PEQUENO_NO_DISCO}"><path fill="${c}" d="${SIMBOLO_PEQUENO.c}"/><path fill="${k}" d="${SIMBOLO_PEQUENO.k}"/></g>` +
       (anel
         ? `<circle cx="128" cy="128" r="144" fill="none" stroke="${anel}" stroke-width="18"/>`
         : ""),

@@ -25,14 +25,14 @@ export function LinkUniverso({
   className,
   children,
 }: Props) {
-  const { trocar, trocando } = useTrocarUniverso();
+  const { trocar, destino } = useTrocarUniverso();
   return (
     <a
       href={hrefDoUniverso(tema)}
       aria-label={rotulo}
       aria-describedby={descritoPor}
       aria-current={atual ? "true" : undefined}
-      aria-busy={trocando || undefined}
+      aria-busy={destino === tema || undefined}
       className={className}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

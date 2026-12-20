@@ -31,18 +31,15 @@ export function Experiencias({ tema }: { tema: TemaId }) {
         >
           Minhas experiências
         </h2>
-        <ol className="relative m-0 list-none p-0">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "absolute top-5 bottom-10 left-[35px] w-0.5 max-sm:hidden",
-              sutil
-                ? "bg-white/40"
-                : "bg-[linear-gradient(var(--c-destaque),var(--c-linha))]",
-            )}
-          />
+        <ol className="m-0 list-none p-0">
           {experiencias.map((e, i) => (
-            <Item key={e.organizacao.nome} experiencia={e} indice={i} />
+            <Item
+              key={e.organizacao.nome}
+              experiencia={e}
+              indice={i}
+              ultimo={i === experiencias.length - 1}
+              sutil={sutil}
+            />
           ))}
         </ol>
       </section>
@@ -53,15 +50,35 @@ export function Experiencias({ tema }: { tema: TemaId }) {
 function Item({
   experiencia: e,
   indice,
+  ultimo,
+  sutil,
 }: {
   experiencia: Experiencia;
   indice: number;
+  ultimo: boolean;
+  sutil: boolean;
 }) {
   const primeiro = indice === 0;
   const numero = String(indice + 1).padStart(2, "0");
   return (
     <li className="relative pb-3.5 sm:grid sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-x-5 sm:pb-7">
+      {/* Do centro deste número ao centro do próximo; o último não tem. */}
+      {!ultimo && (
+        <span
+          data-testid="ligacao"
+          aria-hidden="true"
+          className={cn(
+            "absolute top-5 -bottom-5 left-[27px] w-0.5 max-sm:hidden",
+            sutil
+              ? "bg-white/40"
+              : primeiro
+                ? "bg-[linear-gradient(var(--c-destaque),var(--c-linha))]"
+                : "bg-linha",
+          )}
+        />
+      )}
       <span
+        data-testid="numero"
         aria-hidden="true"
         className={cn(
           "relative z-[1] ml-2 inline-flex size-10 items-center justify-center rounded-full border-2 bg-superficie font-mono text-[13px] font-bold text-texto max-sm:hidden",

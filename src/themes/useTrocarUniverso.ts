@@ -1,25 +1,21 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { cookieDoTema } from "./cookie";
+import { createContext, useContext } from "react";
 import type { TemaId } from "./ids";
 
-/**
- * Grava o cookie e pede ao servidor a página no novo tema, sem recarregar.
- * O <html data-theme> e a estrutura de cada seção chegam juntos na mesma
- * atualização, então a página nunca mostra metade de um tema.
- */
+type TrocaDeUniverso = {
+  trocar: (tema: TemaId) => void;
+  /** Universo que está entrando, durante a transição. */
+  destino: TemaId | null;
+};
+
+/** Preenchido pelo ProvedorDaTroca, no layout. */
+export const ContextoDaTroca = createContext<TrocaDeUniverso | null>(null);
+
 export function useTrocarUniverso() {
-  const router = useRouter();
-  const [trocando, iniciar] = useTransition();
-
-  function trocar(tema: TemaId) {
-    document.cookie = cookieDoTema(tema);
-    iniciar(() => router.refresh());
-  }
-
-  return { trocar, trocando };
+  const troca = useContext(ContextoDaTroca);
+  if (!troca) throw new Error("useTrocarUniverso fora do ProvedorDaTroca");
+  return troca;
 }
 
 export function hrefDoUniverso(tema: TemaId) {

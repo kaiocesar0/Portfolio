@@ -22,8 +22,7 @@ export const registro = {
   lote: {
     id: "lote",
     nome: "Lote de café",
-    descricao:
-      "Sacas, carimbos e papel kraft. O café que move o setor e virou a Confraria.",
+    descricao: "Sacas, carimbos e papel kraft. O café que move o setor.",
     marca: { k: "#2a1a0f", c: "#7d1a13", fundo: "#c8a46e" },
     corDaBarra: "#c8a46e",
     esquema: "light",
@@ -40,18 +39,19 @@ export const registro = {
   },
   oficina: {
     id: "oficina",
-    nome: "Oficina",
+    // Os ids "oficina" e "multiverso" também continuam, pelo mesmo motivo.
+    nome: "Games",
     descricao:
-      "Latão, engrenagens e luz de lampião. Software feito com cuidado de artesão.",
+      "Latão, engrenagens e luz de lampião. Os mundos dos games que me inspiram a construir.",
     marca: { k: "#efe3cf", c: "#d4a24c", fundo: "#10202a" },
     corDaBarra: "#10202a",
     esquema: "dark",
   },
   multiverso: {
     id: "multiverso",
-    nome: "Multiverso",
+    nome: "Cinema",
     descricao:
-      "Teias, cidade à noite e cores desalinhadas. O cinema que me inspira, com um Kaio para cada universo.",
+      "Teias, cidade à noite e cores desalinhadas. Como os super-heróis do cinema: não importa a pancada, a gente levanta e se supera.",
     marca: { k: "#f6f0ff", c: "#e8384f", fundo: "#140a26" },
     corDaBarra: "#140a26",
     esquema: "dark",

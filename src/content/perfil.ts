@@ -33,12 +33,12 @@ export const perfil = {
     oficina: {
       src: "/images/topo-oficina.webp",
       alt: "Retrato pintado de Kaio Cabral como inventor, de jaqueta de couro e lenço mostarda",
-      rotulo: "Retrato da Oficina",
+      rotulo: "Retrato do Games",
     },
     multiverso: {
       src: "/images/topo-multiverso.webp",
       alt: "Retrato de Kaio Cabral em traje tecnológico preto, com o ombro virando poeira",
-      rotulo: "Retrato do Multiverso",
+      rotulo: "Retrato do Cinema",
     },
   },
   disponibilidade: "Sempre pronto",

@@ -72,7 +72,7 @@ test.describe("paleta ⌘K", () => {
 
   test("troca de universo", async ({ page }) => {
     await atalho(page);
-    await page.getByRole("option", { name: "Universo Oficina" }).click();
+    await page.getByRole("option", { name: "Universo Games" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "oficina");

@@ -14,6 +14,13 @@ export const SIMBOLO_PEQUENO = {
   escala: 1.04,
 } as const;
 
+/**
+ * Põe o símbolo pequeno num disco de 256 x 256. O arco do C tem o centro em
+ * x = 142, e não em 128: é ele que vai para o meio, para a folga entre o C e
+ * a borda ser a mesma em toda a volta.
+ */
+export const PEQUENO_NO_DISCO = `translate(128 128) scale(${SIMBOLO_PEQUENO.escala}) translate(-142 -128)`;
+
 /** Assinatura horizontal: símbolo + "kaio.cabral". */
 export const ASSINATURA = {
   viewBox: "0 0 1062 256",

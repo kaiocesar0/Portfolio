@@ -26,4 +26,4 @@ export const navegacao: ReadonlyArray<{
 ];
 
 export const universosTexto =
-  "O mesmo portfólio em quatro estéticas. Cada uma nasceu de algo que me move: café, os lugares onde morei, ofício e cinema. Escolha a sua, o conteúdo é o mesmo em todas.";
+  "O mesmo portfólio em quatro estéticas. Cada uma nasceu de algo que me move: café, os lugares onde morei, games e cinema. Escolha a sua, o conteúdo é o mesmo em todas.";

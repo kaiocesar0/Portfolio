@@ -22,6 +22,29 @@ for (const tema of TEMAS) {
       );
     });
 
+    test("a linha liga o centro de um número ao do próximo e para no último", async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, "no celular não há linha");
+      const secao = page.locator("#experiencia");
+      const numeros = secao.getByTestId("numero");
+      const ligacoes = secao.getByTestId("ligacao");
+      const total = await numeros.count();
+      await expect(ligacoes).toHaveCount(total - 1);
+      const centro = async (i: number) => {
+        const c = (await numeros.nth(i).boundingBox())!;
+        return { x: c.x + c.width / 2, y: c.y + c.height / 2 };
+      };
+      for (let i = 0; i < total - 1; i++) {
+        const linha = (await ligacoes.nth(i).boundingBox())!;
+        const [de, ate] = [await centro(i), await centro(i + 1)];
+        expect(linha.x + linha.width / 2).toBeCloseTo(de.x, 1);
+        expect(linha.y).toBeCloseTo(de.y, 1);
+        expect(linha.y + linha.height).toBeCloseTo(ate.y, 1);
+      }
+    });
+
     test(
       '"Mais detalhes" abre e fecha o card',
       { tag: "@iphone" },
