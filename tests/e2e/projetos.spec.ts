@@ -4,8 +4,8 @@ import { TEMAS, abrirNoTema, acionar } from "./ajuda";
 const NOMES = {
   sutil: "Migrações",
   lote: "Lote de café",
-  oficina: "Oficina",
-  multiverso: "Multiverso",
+  oficina: "Games",
+  multiverso: "Cinema",
 } as const;
 
 for (const tema of TEMAS) {
@@ -67,7 +67,7 @@ test(
     await acionar(
       page
         .locator("#universos")
-        .getByRole("link", { name: "Entrar no universo Multiverso" }),
+        .getByRole("link", { name: "Entrar no universo Cinema" }),
       isMobile,
     );
     await expect(page.locator("html")).toHaveAttribute(
@@ -75,7 +75,7 @@ test(
       "multiverso",
     );
     await expect(
-      page.getByRole("link", { name: "Universo atual: Multiverso" }),
+      page.getByRole("link", { name: "Universo atual: Cinema" }),
     ).toBeVisible();
   },
 );

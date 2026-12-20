@@ -137,8 +137,8 @@ test.describe("trocar universo", () => {
       await expect(painel).toBeVisible();
       await expect(painel.getByRole("link")).toHaveText([
         "Lote de café",
-        "Oficina",
-        "Multiverso",
+        "Games",
+        "Cinema",
       ]);
       await expect(painel.locator("a:focus")).toHaveCount(1);
       await page.keyboard.press("Escape");
@@ -159,7 +159,7 @@ test.describe("trocar universo", () => {
       await acionar(
         page
           .getByRole("navigation", { name: "Universos" })
-          .getByRole("link", { name: /Oficina/ }),
+          .getByRole("link", { name: /Games/ }),
         isMobile,
       );
       await expect(page.locator("html")).toHaveAttribute(
@@ -188,7 +188,7 @@ test.describe("trocar universo", () => {
       await page.evaluate(() => (document.activeElement as HTMLElement).blur());
       await expect(painel).toBeVisible();
       await painel
-        .getByRole("link", { name: /Multiverso/ })
+        .getByRole("link", { name: /Cinema/ })
         .click({ timeout: 5000 });
       await expect(page.locator("html")).toHaveAttribute(
         "data-theme",
@@ -206,7 +206,7 @@ test.describe("trocar universo", () => {
       await page.getByRole("button", { name: /^Trocar universo/ }).click();
       await page
         .getByRole("navigation", { name: "Universos" })
-        .getByRole("link", { name: /Multiverso/ })
+        .getByRole("link", { name: /Cinema/ })
         .click();
       await expect(page.locator("html")).toHaveAttribute(
         "data-theme",

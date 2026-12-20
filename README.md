@@ -6,8 +6,8 @@ Portfólio pessoal de dev full stack: quem eu sou, onde trabalhei, o que constru
 | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **Migrações** (padrão, id `sutil`) | Claro e limpo, com os lugares onde morei: calçadão do Rio, azulejo da Pampulha, ponte de Floripa |
 | **Lote de café**                   | Saca de café, kraft e carimbo                                                                    |
-| **Oficina**                        | Azul-petróleo escuro, latão e serifa                                                             |
-| **Multiverso**                     | Noite urbana com cores desalinhadas                                                              |
+| **Games** (id `oficina`)           | Azul-petróleo escuro, latão e serifa                                                             |
+| **Cinema** (id `multiverso`)       | Noite urbana com cores desalinhadas                                                              |
 
 O visitante troca de universo pelo botão fixo com o ícone do universo atual, que abre os outros três, pelos quadros da seção "4 universos, pensados por mim." ou pela paleta ⌘K. A escolha fica num cookie lido no servidor, então a página já chega no tema certo, sem piscar.
 
@@ -125,9 +125,11 @@ As imagens passam pelo `next/image`, que gera tamanhos e formatos otimizados. Ex
 - **Tokens:** cores, fontes, pesos e sombras ficam em [`src/themes/tokens.css`](src/themes/tokens.css), um bloco por tema. A página tem uma estrutura só; os universos mudam os tokens. Texto na cor de destaque só vai sobre a superfície, onde o contraste passa de 4,5:1 em todos os temas.
 - **Registro:** [`src/themes/registry.ts`](src/themes/registry.ts) tem nome, descrição, as cores do kit da marca e a cor da barra do navegador de cada universo.
 - **Arte do Migrações:** ondas, ponte, azulejo e igrejinha são componentes SVG em `src/components/decor/`.
-- **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Migrações), café com leite (Lote), moldura de latão (Oficina) e teia com a foto virando poeira (Multiverso). Cada universo tem o seu retrato em `public/images/topo-<tema>.webp`, gerado por IA a partir de fotos reais e depois recortado; os textos alternativos ficam em `retratos`, em `perfil.ts`. A poeira já vem no arquivo do Multiverso.
+- **Retrato do topo:** `src/components/secoes/Retrato.tsx`, com uma arte por universo: calçadão (Migrações), café com leite (Lote), moldura de latão (Games) e teia com a foto virando poeira (Cinema). Cada universo tem o seu retrato em `public/images/topo-<tema>.webp`, gerado por IA a partir de fotos reais e depois recortado; os textos alternativos ficam em `retratos`, em `perfil.ts`. A poeira já vem no arquivo do Cinema.
 - **Troca automática:** as recomendações (em todas as telas) e os projetos (no celular, onde são um carrossel) passam sozinhos quando a barrinha de `src/components/ui/BarraDeTempo.tsx` acaba. Nas recomendações, o tempo acompanha o tamanho do texto, e os avatares escolhem uma. O tempo para fora da tela, com o dedo em cima, com o mouse no texto e com o foco do teclado.
-- **Emblema do botão:** a cada 3 s, um gesto curto do universo em `src/components/decor/EfeitoDoEmblema.tsx`: ondas (Migrações), fumacinha de café (Lote), engrenagem (Oficina) e cores desalinhadas (Multiverso). Para quando a lista está aberta.
+- **Troca de universo:** cada destino entra com a sua cena, em `src/components/transicao/`: a teia puxa a página (Cinema), o portão fecha e abre (Games), o café enche a tela (Lote) e um bando de gaivotas traz o tema (Migrações). A busca no servidor acontece durante o primeiro gesto, com a tela ainda viva, e a página sempre abre no topo. Com "menos movimento" ligado no aparelho, ou sem a View Transitions API, a troca é direta.
+- **Som das trocas:** `src/components/transicao/som.ts`, com um botão para desligar na lista de universos. A origem e a licença dos arquivos estão em [`public/sons/LEIA-ME.md`](public/sons/LEIA-ME.md).
+- **Emblema do botão:** a cada 3 s, um gesto curto do universo em `src/components/decor/EfeitoDoEmblema.tsx`: ondas (Migrações), fumacinha de café (Lote), engrenagem (Games) e cores desalinhadas (Cinema). Para quando a lista está aberta.
 
 ## Marca
 
