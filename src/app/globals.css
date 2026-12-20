@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../themes/tokens.css";
+@import "../components/transicao/transicao.css";
 
 @theme inline {
   --font-titulo: var(--f-titulo);

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ProvedorDaTroca } from "@/components/transicao/ProvedorDaTroca";
 import { DESCRICAO, URL_DO_SITE } from "@/lib/site";
 import { registro } from "@/themes/registry";
 import { lerTema } from "@/themes/servidor";
@@ -41,7 +42,9 @@ export default async function RootLayout({
   const tema = await lerTema();
   return (
     <html lang="pt-BR" data-theme={tema} className={variaveisDeFonte}>
-      <body>{children}</body>
+      <body>
+        <ProvedorDaTroca>{children}</ProvedorDaTroca>
+      </body>
     </html>
   );
 }

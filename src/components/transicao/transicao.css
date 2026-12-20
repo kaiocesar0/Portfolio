@@ -1,0 +1,616 @@
+/*
+ * Troca de universo. Em `preparar`, um gesto curto que começa no clique; em
+ * `entrar`, a página nova (::view-transition-new) entra por cima da atual
+ * (::view-transition-old) com o enfeite da cena na borda. A Oficina não usa
+ * as duas páginas: o portão fecha, a página troca atrás dele, e ele abre.
+ *
+ * Para não parecer que a tela travou:
+ * - `entrar` começa no quadro e na velocidade em que `preparar` termina;
+ * - o que se repete (asas, ondas, roda) roda nas duas fases, sem recomeçar,
+ *   e mantém a tela viva se a rede demorar;
+ * - as curvas arrancam devagar e freiam devagar.
+ *
+ * A página e o enfeite da borda têm os mesmos tempos e curva: mudou um, mude
+ * o outro. Toda animação finita leva `both`.
+ */
+:root {
+  --multi-borda: clamp(40px, 8vh, 80px);
+  --lote-fita: clamp(34px, 6vh, 54px);
+  --sutil-faixa: clamp(24px, 4vw, 60px);
+  --sutil-fila: calc(var(--sutil-faixa) * 2.5 + 32px);
+  --entra-multiverso: 950ms cubic-bezier(0.42, 0, 0.3, 1) both;
+  --entra-lote: 1200ms cubic-bezier(0.32, 0.18, 0.42, 1) both;
+  --entra-sutil: 1150ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+/* O navegador traz um esmaecer pronto; aqui cada universo tem o seu. */
+::view-transition {
+  background: var(--c-fundo);
+}
+::view-transition-group(root),
+::view-transition-group(cena),
+::view-transition-new(cena) {
+  animation: none;
+}
+::view-transition-old(cena) {
+  display: none;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(cena) {
+  mix-blend-mode: normal;
+}
+
+/* Enquanto a página entra só o topo aparece. Da terceira seção em diante tudo
+   dorme, e o navegador não gasta a troca recalculando a página inteira. Em
+   telas muito altas ela pode aparecer, então fica acordada. */
+@media (max-height: 1100px) {
+  [data-trocando] :is(main > section:nth-of-type(n + 3), footer) {
+    content-visibility: hidden;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+@layer components {
+  .cena {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    view-transition-name: cena;
+  }
+
+  /* ---------- Multiverso ---------- */
+  .multi-puxada {
+    position: absolute;
+    inset: 0;
+    transform: translateY(calc(100% + var(--multi-borda)));
+  }
+  .multi-fios {
+    position: absolute;
+    bottom: calc(100% + var(--multi-borda) - 4px);
+    width: 100%;
+    height: 100%;
+  }
+  .multi-borda {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    width: 100%;
+    height: var(--multi-borda);
+  }
+  .multi-borda-ciano {
+    translate: -7px -5px;
+  }
+  .multi-borda-rosa {
+    translate: 7px -3px;
+  }
+  .multi-no {
+    position: absolute;
+    top: calc(var(--multi-borda) * -1);
+    width: 56px;
+    height: 56px;
+    translate: -50% -50%;
+    animation: multi-aperta 700ms ease-in-out infinite alternate;
+  }
+  [data-fase="preparar"] .multi-fios {
+    animation: multi-disparo 300ms cubic-bezier(0.35, 0.1, 0.6, 1) both;
+  }
+  /* O nó só existe quando o fio chega embaixo. */
+  [data-fase="preparar"] .multi-no {
+    animation:
+      multi-aperta 700ms ease-in-out infinite alternate,
+      multi-gruda 140ms 250ms ease-out both;
+  }
+  [data-fase="entrar"] .multi-puxada {
+    animation: multi-sobe var(--entra-multiverso);
+  }
+
+  /* ---------- Lote ---------- */
+  /* Tudo anda preso à superfície do café: o alto de `.lote-nivel`. */
+  .lote-nivel {
+    position: absolute;
+    inset: 0;
+    transform: translateY(80%);
+  }
+  .lote-jorro {
+    --largura: clamp(26px, 5vmin, 52px);
+    position: absolute;
+    bottom: calc(100% - 0.9vmin);
+    left: calc(50% - var(--largura) / 2);
+    width: var(--largura);
+    height: 130%;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(
+      90deg,
+      #2f1809,
+      #6b3a1c 28%,
+      #b9793f 42%,
+      #5d3119 58%,
+      #2f1809
+    );
+    animation: lote-escorre 420ms ease-in-out infinite alternate;
+  }
+  /* A espuma que se abre onde o jorro bate. */
+  .lote-encontro {
+    position: absolute;
+    top: -1.6vmin;
+    left: calc(50% - 11vmin);
+    width: 22vmin;
+    height: 4vmin;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      #6b3a1c 30%,
+      #b9793f 48%,
+      #f3e2b8 72%,
+      rgb(243 226 184 / 0)
+    );
+    animation: lote-borbulha 360ms ease-in-out infinite alternate;
+  }
+  .lote-pingo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-radius: 50%;
+    background: #6b3a1c;
+    animation: lote-respinga 620ms linear infinite;
+  }
+  /* Café fechado logo abaixo da superfície; mais ao fundo, clareia até virar
+     a página. */
+  .lote-corpo {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 85%;
+    background: linear-gradient(
+      #4a2814,
+      #3a1e0e 40%,
+      rgb(107 58 28 / 0.8) 66%,
+      rgb(185 121 63 / 0)
+    );
+  }
+  .lote-fita {
+    position: absolute;
+    left: 0;
+    width: max(200%, 1400px);
+    height: var(--lote-fita);
+    animation: lote-balanca 2600ms linear infinite;
+  }
+  /* As bases retas e a borda da página ficam em 0, atrás da fita de café. */
+  .lote-espuma {
+    top: calc(var(--lote-fita) * -1.35);
+    height: calc(var(--lote-fita) * 1.35);
+  }
+  .lote-creme {
+    top: calc(var(--lote-fita) * -0.95);
+    height: calc(var(--lote-fita) * 0.95);
+    animation-duration: 3400ms;
+    animation-direction: reverse;
+  }
+  .lote-cafe {
+    top: calc(var(--lote-fita) * -0.5);
+  }
+  .lote-grao {
+    position: absolute;
+    top: calc(var(--lote-fita) * -0.85);
+    width: clamp(36px, 4vw, 54px);
+    animation: lote-boia 1400ms ease-in-out infinite;
+  }
+  [data-fase="preparar"] .lote-nivel {
+    animation: lote-serve 620ms linear both;
+  }
+  /* Só respinga depois que o jorro bate. */
+  [data-fase="preparar"] .lote-pingos {
+    animation: lote-surge 300ms step-end both;
+  }
+  [data-fase="preparar"] .lote-jorro {
+    animation:
+      lote-escorre 420ms ease-in-out infinite alternate,
+      lote-cai 300ms ease-in both;
+  }
+  [data-fase="entrar"] .lote-corpo {
+    animation: lote-clareia var(--entra-lote);
+  }
+  [data-fase="entrar"] .lote-nivel {
+    animation: lote-sobe var(--entra-lote);
+  }
+
+  /* ---------- Migrações ---------- */
+  .sutil-fila {
+    position: absolute;
+    inset: 0;
+    transform: translateX(calc(100% + var(--sutil-fila)));
+  }
+  .sutil-faixa {
+    position: absolute;
+    top: 0;
+    right: calc(100% + var(--sutil-faixa) * 1.5);
+    width: var(--sutil-faixa);
+    height: 100%;
+  }
+  .sutil-faixa:nth-child(2) {
+    right: calc(100% + var(--sutil-faixa) * 0.5);
+  }
+  .sutil-mar {
+    right: calc(100% - 1px);
+    width: calc(var(--sutil-faixa) * 0.5 + 2px);
+    background: #0f5f73;
+  }
+  .sutil-beira {
+    position: absolute;
+    top: 0;
+    right: calc(100% - 1px);
+    width: 32px;
+    height: 100%;
+  }
+  .sutil-bando {
+    position: absolute;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    height: 76%;
+    transform: translateX(78%);
+  }
+  .sutil-ave {
+    position: absolute;
+    width: calc(clamp(84px, 11vw, 168px) * var(--escala));
+    animation: sutil-plana 900ms var(--passo) ease-in-out infinite alternate;
+  }
+  /* A origem é o ponto (0, 0) do desenho, e o ombro está logo acima dele. O
+     viewBox começa em 0 porque os navegadores divergem quando não começa. */
+  .sutil-asa {
+    transform-box: view-box;
+    transform-origin: 0 -3px;
+    animation: sutil-bate 280ms var(--passo) cubic-bezier(0.65, 0, 0.35, 1)
+      infinite alternate;
+  }
+  .sutil-asa-longe {
+    animation-delay: calc(var(--passo) - 70ms);
+  }
+  [data-fase="preparar"] .sutil-bando {
+    animation: sutil-desponta 380ms linear both;
+  }
+  [data-fase="entrar"] .sutil-bando {
+    animation: sutil-voa 1150ms cubic-bezier(0.4, 0.2, 0.6, 0.85) both;
+  }
+  [data-fase="entrar"] .sutil-fila {
+    animation: sutil-chega var(--entra-sutil);
+  }
+
+  /* ---------- Oficina ---------- */
+  .oficina-folha {
+    --porta: clamp(250px, 64vmin, 560px);
+    --lado: -1;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    overflow: hidden;
+  }
+  .oficina-direita {
+    --lado: 1;
+    left: 50%;
+  }
+  .oficina-chapa {
+    position: absolute;
+    inset: 0;
+    border: solid #c08a35;
+    border-width: 0 10px 0 0;
+    background:
+      radial-gradient(circle, #e2b65f 3px, #3d2a0e 4px 5px, transparent 6px)
+        12px 12px / 96px 96px,
+      repeating-linear-gradient(
+        transparent 0 190px,
+        #0c1a23 190px 193px,
+        #2c4554 193px 195px
+      ),
+      linear-gradient(90deg, #10202a, #1d3644);
+    box-shadow: inset -14px 0 0 -2px #3d2a0e;
+  }
+  .oficina-direita .oficina-chapa {
+    transform: scaleX(-1);
+  }
+  .oficina-porta {
+    position: absolute;
+    top: calc(50% - var(--porta) / 2);
+    left: calc(100% - var(--porta) / 2);
+    width: var(--porta);
+    height: var(--porta);
+  }
+  .oficina-direita .oficina-porta {
+    left: calc(var(--porta) / -2);
+  }
+  .oficina-porta svg {
+    position: absolute;
+    inset: 0;
+  }
+  .oficina-roda {
+    animation: oficina-catraca 1100ms infinite;
+  }
+  .oficina-fresta {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 60px);
+    width: 120px;
+    background: linear-gradient(
+      90deg,
+      rgb(255 226 160 / 0),
+      rgb(255 226 160 / 0.9),
+      rgb(255 226 160 / 0)
+    );
+    opacity: 0;
+  }
+  .oficina-luz {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle,
+      rgb(255 226 160 / 0.9),
+      rgb(212 162 76 / 0.5) 35%,
+      rgb(212 162 76 / 0) 75%
+    );
+    opacity: 0;
+  }
+  [data-fase="preparar"] .oficina-folha {
+    animation: oficina-fecha 640ms both;
+  }
+  [data-fase="preparar"] .oficina-fresta {
+    animation: oficina-encosta 460ms 440ms ease-out both;
+  }
+  [data-fase="entrar"] .oficina-folha {
+    animation: oficina-abre 860ms cubic-bezier(0.5, 0, 0.25, 1) both;
+  }
+  [data-fase="entrar"] .oficina-luz {
+    animation: oficina-acende 900ms ease-out both;
+  }
+}
+
+/* A página atual e a nova, por universo de destino. */
+[data-theme="multiverso"]::view-transition-old(root) {
+  animation: multi-esvanece var(--entra-multiverso);
+}
+[data-theme="multiverso"]::view-transition-new(root) {
+  animation: multi-sobe var(--entra-multiverso);
+}
+[data-theme="lote"]::view-transition-old(root) {
+  animation: lote-apaga var(--entra-lote);
+}
+[data-theme="lote"]::view-transition-new(root) {
+  animation: lote-pagina var(--entra-lote);
+}
+[data-theme="sutil"]::view-transition-old(root) {
+  animation: sutil-parte var(--entra-sutil);
+}
+[data-theme="sutil"]::view-transition-new(root) {
+  animation: sutil-chega var(--entra-sutil);
+}
+
+@keyframes multi-disparo {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes multi-aperta {
+  to {
+    transform: scale(1.14);
+  }
+}
+@keyframes multi-gruda {
+  from {
+    scale: 0;
+  }
+  60% {
+    scale: 1.35;
+  }
+}
+@keyframes multi-sobe {
+  from {
+    transform: translateY(calc(100% + var(--multi-borda)));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes multi-esvanece {
+  to {
+    opacity: 0;
+    transform: translateY(-24%) scale(0.96);
+  }
+}
+
+@keyframes lote-cai {
+  from {
+    translate: 0 -100%;
+  }
+}
+@keyframes lote-escorre {
+  from {
+    transform: scaleX(0.86);
+  }
+  to {
+    transform: scaleX(1.1);
+  }
+}
+@keyframes lote-surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lote-borbulha {
+  from {
+    transform: scale(0.82, 0.8);
+  }
+  to {
+    transform: scale(1.12, 1.15);
+  }
+}
+/* Sobe e cai em arco: o lado anda igual, a altura freia e acelera. */
+@keyframes lote-respinga {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--lado) * 0.5), calc(var(--alto) * 0.78));
+  }
+  50% {
+    transform: translate(var(--lado), var(--alto));
+  }
+  75% {
+    transform: translate(calc(var(--lado) * 1.5), calc(var(--alto) * 0.72));
+  }
+  100% {
+    transform: translate(calc(var(--lado) * 2), 2vmin);
+  }
+}
+/* O jorro bate no fundo da tela, e só então o nível começa a subir. */
+@keyframes lote-serve {
+  0%,
+  42% {
+    transform: translateY(calc(100% + var(--lote-fita) * 1.4));
+  }
+  100% {
+    transform: translateY(80%);
+  }
+}
+@keyframes lote-sobe {
+  from {
+    transform: translateY(80%);
+  }
+  to {
+    transform: translateY(calc(var(--lote-fita) * -1));
+  }
+}
+/* O alto da página nova acompanha `lote-sobe`. */
+@keyframes lote-pagina {
+  from {
+    clip-path: inset(80% 0 0);
+  }
+  to {
+    clip-path: inset(calc(var(--lote-fita) * -1) 0 0);
+  }
+}
+@keyframes lote-clareia {
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes lote-apaga {
+  to {
+    opacity: 0.35;
+  }
+}
+/* 1/4 do desenho é um período da onda: emenda sem salto. */
+@keyframes lote-balanca {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@keyframes lote-boia {
+  50% {
+    transform: translateY(-9px) rotate(20deg);
+  }
+}
+
+@keyframes sutil-desponta {
+  from {
+    transform: translateX(101%);
+  }
+}
+@keyframes sutil-voa {
+  from {
+    transform: translateX(78%);
+  }
+  to {
+    transform: translateX(-78%);
+  }
+}
+@keyframes sutil-plana {
+  from {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(9px) rotate(3deg);
+  }
+}
+@keyframes sutil-bate {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.6);
+  }
+}
+@keyframes sutil-chega {
+  from {
+    transform: translateX(calc(100% + var(--sutil-fila)));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sutil-parte {
+  to {
+    opacity: 0.3;
+    transform: translateX(-30%);
+  }
+}
+
+/* Fecha, encosta com um recuo mínimo e assenta. */
+@keyframes oficina-fecha {
+  0% {
+    transform: translateX(calc(var(--lado) * 101%));
+    animation-timing-function: cubic-bezier(0.4, 0.1, 0.8, 0.8);
+  }
+  72% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  84% {
+    transform: translateX(calc(var(--lado) * 1.2%));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: none;
+  }
+}
+/* Dois dentes por volta do ciclo, como uma catraca de cofre. */
+@keyframes oficina-catraca {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1.15);
+  }
+  50% {
+    transform: rotate(30deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1.15);
+  }
+  100% {
+    transform: rotate(60deg);
+  }
+}
+@keyframes oficina-encosta {
+  15% {
+    opacity: 1;
+  }
+}
+@keyframes oficina-abre {
+  to {
+    transform: translateX(calc(var(--lado) * 101%));
+  }
+}
+@keyframes oficina-acende {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

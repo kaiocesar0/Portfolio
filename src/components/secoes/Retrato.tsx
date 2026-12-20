@@ -7,6 +7,7 @@ import { GraosSoltos, Teia } from "../decor/multiverso/Teia";
 import { FundoDaOficina, JANELA, Moldura } from "../decor/oficina/Moldura";
 import { Ondas } from "../decor/sutil/Ondas";
 import { Imagem } from "../ui/Imagem";
+import { TAMANHOS_DO_RETRATO } from "./tamanhosDoRetrato";
 
 /** Medida do desenho (640 x 440, a mesma proporção do quadro) em %. */
 const px = (v: number) => `${((v / 640) * 100).toFixed(3)}%`;
@@ -73,7 +74,7 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
       <div className="absolute top-[12%] right-[32%] bottom-0 left-[10%] overflow-hidden rounded-t-[18px] border-[10px] border-b-0 border-white bg-[linear-gradient(180deg,#bfe0f5,#5fa3cf)]">
         <Imagem
           imagem={perfil.retratos.sutil}
-          sizes="(min-width: 1024px) 330px, 60vw"
+          sizes={TAMANHOS_DO_RETRATO.sutil}
           className="top-[4%]! object-top"
           prioridade
         />
@@ -97,7 +98,7 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
       >
         <Imagem
           imagem={perfil.retratos.lote}
-          sizes="(min-width: 1024px) 330px, 60vw"
+          sizes={TAMANHOS_DO_RETRATO.lote}
           prioridade
         />
       </div>
@@ -125,7 +126,7 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
           <div className="absolute" style={encaixe(166, 62, 308)}>
             <Imagem
               imagem={perfil.retratos.oficina}
-              sizes="(min-width: 1024px) 320px, 58vw"
+              sizes={TAMANHOS_DO_RETRATO.oficina}
               prioridade
             />
           </div>
@@ -139,7 +140,7 @@ const ARTES: Record<TemaId, () => React.ReactNode> = {
       <Teia className="absolute inset-0" />
       <Imagem
         imagem={perfil.retratos.multiverso}
-        sizes="(min-width: 1024px) 560px, 100vw"
+        sizes={TAMANHOS_DO_RETRATO.multiverso}
         prioridade
       />
       <GraosSoltos className="absolute inset-0" />

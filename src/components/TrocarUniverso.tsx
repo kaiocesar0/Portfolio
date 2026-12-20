@@ -15,6 +15,7 @@ import { ORDEM, registro } from "@/themes/registry";
 import { hrefDoUniverso, useTrocarUniverso } from "@/themes/useTrocarUniverso";
 import { EfeitoDoEmblema } from "./decor/EfeitoDoEmblema";
 import { Avatar } from "./marca/Avatar";
+import { alternarSom, useSomLigado } from "./transicao/som";
 
 const CHAVE_AVISO = "universos-aviso-visto";
 const AVISO_APARECE_MS = 900;
@@ -27,7 +28,8 @@ const AVISO_SOME_MS = 7000;
 export function TrocarUniverso({ tema }: { tema: TemaId }) {
   const [aberto, setAberto] = useState(false);
   const [aviso, setAviso] = useState(false);
-  const { trocar, trocando } = useTrocarUniverso();
+  const { trocar, destino } = useTrocarUniverso();
+  const somLigado = useSomLigado();
   const raiz = useRef<HTMLDivElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
   const painel = useRef<HTMLElement>(null);
@@ -110,12 +112,12 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
     }
   }
 
-  function escolher(e: MouseEvent<HTMLAnchorElement>, destino: TemaId) {
+  function escolher(e: MouseEvent<HTMLAnchorElement>, escolhido: TemaId) {
     // Sem JS, o link leva a /universo/<tema>, que grava o cookie no servidor.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     fechar(true);
-    trocar(destino);
+    trocar(escolhido);
   }
 
   const nomeAtual = registro[tema].nome;
@@ -124,6 +126,7 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
   return (
     <div
       ref={raiz}
+      data-trocador
       onKeyDown={aoTeclar}
       onBlur={aoSairDoFoco}
       className="fixed right-3 bottom-3 z-30 flex flex-col items-end gap-3 font-texto sm:right-5 sm:bottom-5"
@@ -155,6 +158,33 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
               </a>
             </li>
           ))}
+          <li className="motion-safe:animate-[aparecer_200ms_ease-out_both]">
+            <button
+              type="button"
+              onClick={alternarSom}
+              className="flex min-h-11 items-center gap-2.5 rounded-full border border-linha bg-superficie px-4 text-[14px] font-semibold shadow-[0_8px_22px_rgba(0,0,0,.22)] hover:bg-fundo"
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 8v4h3l4 3.5v-11L6 8z" />
+                {somLigado ? (
+                  <path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a6.8 6.8 0 0 1 0 9.6" />
+                ) : (
+                  <path d="M13.5 8l4 4M17.5 8l-4 4" />
+                )}
+              </svg>
+              {somLigado ? "Som ligado" : "Som desligado"}
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -177,7 +207,7 @@ export function TrocarUniverso({ tema }: { tema: TemaId }) {
             aria-label={`Trocar universo. Atual: ${nomeAtual}`}
             aria-expanded={aberto}
             aria-controls={idPainel}
-            aria-busy={trocando || undefined}
+            aria-busy={destino !== null || undefined}
             onClick={() => {
               setAviso(false);
               setAberto((v) => !v);
