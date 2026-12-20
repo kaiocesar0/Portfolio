@@ -117,6 +117,13 @@ test.describe("trocar universo", () => {
     expect(circulo.width).toBe(48);
     expect(circulo.height).toBe(48);
     expect((await icone.boundingBox())!.width).toBeGreaterThan(circulo.width);
+    // O C é concêntrico com o círculo: a folga à esquerda é igual à de cima.
+    const folga = await icone.evaluate((svg) => {
+      const disco = svg.querySelector("circle")!.getBoundingClientRect();
+      const c = svg.querySelector("path")!.getBoundingClientRect();
+      return { esquerda: c.left - disco.left, cima: c.top - disco.top };
+    });
+    expect(Math.abs(folga.esquerda - folga.cima)).toBeLessThan(0.1);
   });
 
   test(

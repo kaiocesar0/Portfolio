@@ -1,6 +1,6 @@
 import type { TemaId } from "@/themes/ids";
 import { registro } from "@/themes/registry";
-import { SIMBOLO_PEQUENO } from "./caminhos";
+import { PEQUENO_NO_DISCO, SIMBOLO_PEQUENO } from "./caminhos";
 
 /**
  * KC no círculo, nas cores de um universo (versão "pequeno" do kit). Usado no
@@ -24,9 +24,7 @@ export function Avatar({
       style={{ flex: "none" }}
     >
       <circle cx="128" cy="128" r="128" fill={fundo} />
-      <g
-        transform={`translate(128 128) scale(${SIMBOLO_PEQUENO.escala}) translate(-128 -128)`}
-      >
+      <g transform={PEQUENO_NO_DISCO}>
         <path fill={c} d={SIMBOLO_PEQUENO.c} />
         <path fill={k} d={SIMBOLO_PEQUENO.k} />
       </g>
